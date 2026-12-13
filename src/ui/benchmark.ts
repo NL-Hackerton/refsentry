@@ -47,7 +47,8 @@ let loaded: Promise<Summary> | null = null;
 export async function renderBenchmark(root: HTMLElement): Promise<void> {
   if (root.dataset.ready) return;
   root.innerHTML = '<p class="muted">Loading benchmark…</p>';
-  loaded ??= fetch(`${import.meta.env.BASE_URL}benchmark.json`).then((r) => {
+  // Revalidate on every visit: results are regenerated whenever the benchmark is re-run.
+  loaded ??= fetch(`${import.meta.env.BASE_URL}benchmark.json`, { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json() as Promise<Summary>;
   });
