@@ -58,7 +58,7 @@ export function guessTitle(raw: string): string {
     raw.match(/(?:^|[.,]\s)\?((?:[^?]| \? ){12,300}?)\?(?=[.,]?(?:\s|$))/);
   if (quoted) return quoted[1];
   // Repair missing spaces after sentence dots ("Ng.Dynamic pooling") so segments split correctly.
-  const s = raw.replace(URL_RE, ' ').replace(/(?<=[a-z]{2})\.(?=[A-Z][a-z])/g, '. ');
+  const s = raw.replace(URL_RE, ' ').replace(/(?<=[A-Za-z][a-z])\.(?=[A-Z][a-z])/g, '. ');
   const afterYear = s.match(/\((?:19|20)\d{2}[a-z]?(?:,[^)]*)?\)\.?\s*(.+)/);
   if (afterYear) {
     const cut = cutVenue(afterYear[1]);

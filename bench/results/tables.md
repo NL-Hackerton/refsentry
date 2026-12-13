@@ -20,7 +20,7 @@ Same P3 references after error analysis of the held-out run. Not held-out any mo
 
 | Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
 |---|---|---|---|---|---|---|
-| **RefSentry** | 28 | 0 | 3 | 34 | 100% (88%–100%) | 8% (3%–21%) |
+| **RefSentry** | 28 | 0 | 1 | 36 | 100% (88%–100%) | 3% (0%–14%) |
 | CheckIfExist | 25 | 3 | 17 | 20 | 89% (73%–96%) | 46% (31%–62%) |
 | HalluCiteChecker | 18 | 10 | 0 | 37 | 64% (46%–79%) | 0% (0%–9%) |
 | Hallucinator | 26 | 2 | 17 | 20 | 93% (77%–98%) | 46% (31%–62%) |
@@ -28,7 +28,7 @@ Same P3 references after error analysis of the held-out run. Not held-out any mo
 | RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
 | bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
 
-Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 14%.
+Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 8%.
 
 ### Development set (P1–P2)
 
@@ -65,7 +65,7 @@ Each variant switches off one component. The rows below the reference point run 
 
 | Variant | Change | Caught | False alarms | Recall | False-positive rate (95% CI) |
 |---|---|---|---|---|---|
-| Full engine (with OpenAlex fallback) | P1–P3 combined, current engine | 34/36 | 4/68 | 94% | 6% (2%–14%) |
+| Full engine (with OpenAlex fallback) | P1–P3 combined, current engine | 34/36 | 2/68 | 94% | 3% (1%–10%) |
 | Crossref + DataCite only (no OpenAlex fallback) | reference point for the rows below | 35/36 | 9/68 | 97% | 13% (7%–23%) |
 | query Crossref with the extracted title only | instead of the whole citation string | 35/36 | 9/68 | 97% | 13% (7%–23%) |
 | parse-first: extracted title only, compared with record title | instead of reverse verification against the whole citation | 35/36 | 10/68 | 97% | 15% (8%–25%) |

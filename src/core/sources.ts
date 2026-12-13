@@ -168,6 +168,28 @@ export class Sources {
     return ((res.body as Json).results ?? []).map((w: Json) => openalexToCandidate(w, false));
   }
 
+  /**
+   * Title lookup through OpenAlex autocomplete, then full records by ID. Both endpoints are free of OpenAlex's
+   * per-IP daily budget (unlike full-text search), so this path keeps working for every visitor.
+   */
+  async lookupOpenAlexTitle(title: string, rows = 3): Promise<Candidate[]> {
+    // Autocomplete needs real apostrophes ("don't"); encoding-damaged ones arrive as "?" between letters.
+    const q = encodeURIComponent(title.replace(/(?<=\w)\?(?=\w)/g, "'").replace(/[“”"?]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200));
+    if (!q) return [];
+    const res = await this.get(`${OPENALEX}/autocomplete/works?q=${q}`);
+    if (res.status !== 200) return [];
+    const ids: string[] = ((res.body as Json).results ?? [])
+      .slice(0, rows)
+      .map((r: Json) => String(r.id ?? '').replace('https://openalex.org/', ''))
+      .filter((id: string) => /^W\d+$/.test(id));
+    const out: Candidate[] = [];
+    for (const id of ids) {
+      const w = await this.get(`${OPENALEX}/works/${id}?select=id,doi,display_name,publication_year,authorships,primary_location,biblio,type`);
+      if (w.status === 200) out.push(openalexToCandidate(w.body as Json, false));
+    }
+    return out;
+  }
+
   async huggingface(repo: string): Promise<Candidate | null> {
     const [kind, rest] = repo.startsWith('datasets/') || repo.startsWith('spaces/')
       ? [repo.split('/')[0], repo.split('/').slice(1).join('/')]

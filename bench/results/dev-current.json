@@ -9,6 +9,7 @@
   "problematic": 8,
   "options": {
     "mode": "raw",
+    "titleCheck": "reverse",
     "nonScholarly": true,
     "openAlex": true
   },
@@ -1088,10 +1089,10 @@
       "id": "P2_R10",
       "label": "problematic",
       "status": "verified",
-      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2512.00001.",
+      "summary": "Matches OpenAlex record https://doi.org/10.5281/zenodo.15758633.",
       "match": {
         "source": "openalex",
-        "id": "W4416932006",
+        "id": "W6893108629",
         "title": "Identifying and extracting Data Access Statements from full-text academic articles"
       },
       "checks": [

@@ -8,17 +8,40 @@
   "problematic": 28,
   "options": {
     "mode": "raw",
+    "titleCheck": "reverse",
     "nonScholarly": true,
     "openAlex": true
   },
   "status_counts": {
-    "verified": 32,
+    "verified": 34,
     "mismatch": 9,
-    "not_found": 22,
+    "not_found": 20,
     "unverifiable": 2
   },
   "refsentry": {
     "flag_mismatch_or_not_found": {
+      "tp": 28,
+      "fp": 1,
+      "fn": 0,
+      "tn": 36,
+      "recall": 1,
+      "recall_ci": [
+        0.8793527963418923,
+        1
+      ],
+      "precision": 0.9655172413793104,
+      "precision_ci": [
+        0.8282410893529976,
+        0.9938869433859677
+      ],
+      "false_positive_rate": 0.02702702702702703,
+      "false_positive_rate_ci": [
+        0.004786851054907726,
+        0.13824378437563367
+      ],
+      "f1": 0.9824561403508771
+    },
+    "flag_everything_not_verified": {
       "tp": 28,
       "fp": 3,
       "fn": 0,
@@ -39,28 +62,6 @@
         0.2130099249850153
       ],
       "f1": 0.9491525423728813
-    },
-    "flag_everything_not_verified": {
-      "tp": 28,
-      "fp": 5,
-      "fn": 0,
-      "tn": 32,
-      "recall": 1,
-      "recall_ci": [
-        0.8793527963418923,
-        1
-      ],
-      "precision": 0.8484848484848485,
-      "precision_ci": [
-        0.6907978686153953,
-        0.9334964074203904
-      ],
-      "false_positive_rate": 0.13513513513513514,
-      "false_positive_rate_ci": [
-        0.059132072625076235,
-        0.2797772747070557
-      ],
-      "f1": 0.9180327868852458
     }
   },
   "tools": {
@@ -1269,29 +1270,28 @@
     {
       "id": "P3_R38",
       "label": "verified",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2402.08733.",
+      "match": {
+        "source": "openalex",
+        "id": "W4391835415",
+        "title": "Experts Don't Cheat: Learning What You Don't Know By Predicting Pairs"
+      },
       "checks": [
         {
           "field": "title",
-          "result": "mismatch",
-          "detail": "19% of the record title appears in the citation: “You don&rsquo;t know what you&rsquo;ve got till it&rsquo;s gone: the changing landscape of UK learned society publishing”"
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Experts Don't Cheat: Learning What You Don't Know By Predicting Pairs”"
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 2 author(s); not in the citation: Malcolmson; first name differs for Johnson (cited “Daniel”, record “Rob”)."
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
           "result": "match",
           "detail": "Year 2024 matches."
-        },
-        {
-          "field": "venue",
-          "result": "partial",
-          "detail": "Record venue: “Insights”."
         }
       ],
       "source_errors": []
@@ -1710,29 +1710,38 @@
     {
       "id": "P3_R51",
       "label": "verified",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://openalex.org/W2103305545.",
+      "match": {
+        "source": "openalex",
+        "id": "W2103305545",
+        "title": "Dynamic Pooling and Unfolding Recursive Autoencoders for Paraphrase Detection"
+      },
       "checks": [
         {
           "field": "title",
-          "result": "mismatch",
-          "detail": "38% of the record title appears in the citation: “Chunking based malayalam paraphrase identification using unfolding recursive autoencoders”"
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Dynamic Pooling and Unfolding Recursive Autoencoders for Paraphrase Detection”"
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 3 author(s); not in the citation: Praveena, Kumar, Soman."
+          "result": "match",
+          "detail": "All 5 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2011, record says 2017."
+          "result": "match",
+          "detail": "Year 2011 matches."
         },
         {
           "field": "pages",
-          "result": "mismatch",
-          "detail": "Citation pages 801–809, record pages 922–928."
+          "result": "match",
+          "detail": "Pages 801–809 match."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 24 matches."
         }
       ],
       "source_errors": []

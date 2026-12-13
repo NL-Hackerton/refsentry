@@ -10,6 +10,7 @@
   "problematic": 36,
   "options": {
     "mode": "raw",
+    "titleCheck": "reverse",
     "nonScholarly": false,
     "openAlex": false
   },

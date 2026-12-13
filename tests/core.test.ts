@@ -20,6 +20,9 @@ class FakeSources extends Sources {
   override async searchOpenAlex() {
     return [];
   }
+  override async lookupOpenAlexTitle() {
+    return [];
+  }
   override async huggingface() {
     return null;
   }

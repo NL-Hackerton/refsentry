@@ -272,8 +272,14 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   let scored = rank(pool, raw, rawTokens, titleGuess, titleText);
   const confirmed = () => scored.some((s) => isTitleMatch(s) && !authorConflict(s));
   if ((opts.openAlex ?? true) && !confirmed()) {
-    pool.push(...((await guard(sources.searchOpenAlex(titleGuess))) ?? []));
+    // Free path first (autocomplete + records by ID), then full-text search, which spends a small per-IP daily
+    // budget. The search is a best-effort extra: when its quota is exhausted the verdict rests on the other sources.
+    pool.push(...((await guard(sources.lookupOpenAlexTitle(titleGuess))) ?? []));
     scored = rank(pool, raw, rawTokens, titleGuess, titleText);
+    if (!confirmed()) {
+      pool.push(...((await sources.searchOpenAlex(titleGuess).catch(() => [])) ?? []));
+      scored = rank(pool, raw, rawTokens, titleGuess, titleText);
+    }
   }
 
   const result = (status: Status, summary: string, checks: FieldCheck[] = [], match?: Candidate): VerifyResult => ({
