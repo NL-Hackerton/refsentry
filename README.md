@@ -73,7 +73,7 @@ Requires Node 20+ and [Bun](https://bun.sh) for tests and benchmarks.
 ## Limitations
 
 - Coverage is bounded by the registries: unindexed workshop papers, very new papers and many non-English venues can be reported as "Not found". The verdict is a prompt to look, not proof of misconduct.
-- OpenAlex limits anonymous use to a small daily budget per IP address; when it is exhausted, affected references are shown as "Can't check automatically" with the reason.
+- OpenAlex full-text search has a small anonymous daily budget per IP address. RefSentry uses it only as a last resort after the free autocomplete lookup; when it is exhausted, the verdict rests on Crossref, DataCite and OpenAlex autocomplete. GitHub's anonymous API allows 60 lookups per hour per IP.
 - RefSentry checks that a reference exists and is described correctly. It does not check whether the cited work supports the sentence that cites it.
 - The benchmark is small (104 manually verified references); see [BENCHMARK.md](BENCHMARK.md) for confidence intervals and failure analysis.
 

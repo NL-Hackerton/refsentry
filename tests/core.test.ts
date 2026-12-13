@@ -150,8 +150,8 @@ describe('http resilience', () => {
     const r = await verifyReference('A. Author. A paper that may or may not exist. In Proceedings of Something, 2024.', { sources });
     expect(r.status).toBe('unverifiable');
     expect(r.sourceErrors.length).toBeGreaterThan(0);
-    // One request per host before the breaker opens (Crossref search, then OpenAlex search).
-    expect(calls).toBeLessThanOrEqual(2);
+    // One request per endpoint family before its breaker opens: Crossref search, OpenAlex autocomplete, OpenAlex search.
+    expect(calls).toBeLessThanOrEqual(3);
     http.resetBreaker();
     await expect(http.getJson('https://api.crossref.org/works?query=x')).rejects.toThrow('quota');
   });

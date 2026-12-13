@@ -352,6 +352,12 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
     return result('mismatch', `A work with this title exists, but none of its authors appear in the citation.`, fieldChecks(conflict, raw, years, etAl), conflict.c);
   }
 
+  // A template identifier is decisive on its own, even when a source could not be reached.
+  if (placeholder) {
+    return result('not_found', `Uses a placeholder identifier (“${placeholder}”) and matches no record — typical of generated text.`, [
+      { field: 'identifier', result: 'mismatch', detail: `Placeholder identifier “${placeholder}”.` },
+    ]);
+  }
   if (sourceErrors.length && (!best || best.titleCov < TITLE_CLOSE)) {
     return result('unverifiable', `Could not reach ${sourceErrors.length} source(s); try again later.`);
   }
@@ -368,11 +374,6 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
     return result('mismatch', `Closest record has a different title: “${best.c.title}”.`, checks, best.c);
   }
 
-  if (placeholder) {
-    return result('not_found', `Uses a placeholder identifier (“${placeholder}”) and matches no record — typical of generated text.`, [
-      { field: 'identifier', result: 'mismatch', detail: `Placeholder identifier “${placeholder}”.` },
-    ]);
-  }
   return result('not_found', 'No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.', best ? fieldChecks(best, raw, years, etAl) : []);
 }
 

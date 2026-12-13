@@ -63,8 +63,12 @@ export class Http {
       const c = cached as { status: number; body: unknown };
       return { status: c.status, body: c.body, cached: true };
     }
-    const host = new URL(url).host;
-    const downUntil = this.downUntil.get(host) ?? 0;
+    const u = new URL(url);
+    const host = u.host;
+    // Breaker scope: one endpoint family per host. Quotas differ per endpoint (OpenAlex full-text search is metered,
+    // its autocomplete and record lookups are not), so an exhausted search must not block the free endpoints.
+    const scope = `${host}/${u.pathname.split('/')[1] ?? ''}${u.searchParams.has('search') ? '?search' : ''}`;
+    const downUntil = this.downUntil.get(scope) ?? 0;
     if (Date.now() < downUntil) throw new SourceUnavailableError(host, 'temporarily unavailable (recent failures or quota exhausted)');
     let lastReason = 'unknown error';
     for (let attempt = 0; attempt <= this.opts.retries; attempt++) {
@@ -101,7 +105,7 @@ export class Http {
       }
     }
     // Circuit breaker: after a host has failed every retry, skip it for five minutes instead of stalling each reference.
-    this.downUntil.set(host, Date.now() + 5 * 60_000);
+    this.downUntil.set(scope, Date.now() + 5 * 60_000);
     throw new SourceUnavailableError(host, lastReason);
   }
 
