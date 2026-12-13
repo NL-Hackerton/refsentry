@@ -3,7 +3,7 @@
 **Catch fabricated references before your reviewers do.** RefSentry checks every entry of a bibliography against Crossref, DataCite, OpenAlex, Hugging Face and GitHub — in your browser, with no account and no install — and shows, field by field, why each reference passes or fails.
 
 - **Live demo:** https://nl-hackerton.github.io/refsentry/
-- **Demo video (1:44):** https://youtu.be/q-xW4owGCpY
+- **Demo video (1:54):** https://youtu.be/PNkfnI_U3Jw
 - **Benchmark:** [BENCHMARK.md](BENCHMARK.md) · in-app "Benchmark" tab
 
 ## The problem
@@ -148,6 +148,7 @@ Requires Node 20+ and [Bun](https://bun.sh) for tests and benchmarks.
 | [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org) | Build | MIT, Apache-2.0 |
 | Badalova & Mayr (2026), *Manual Reference Verification Dataset*, [doi:10.5281/zenodo.24762550](https://doi.org/10.5281/zenodo.24762550) | Benchmark data and the outputs of six existing tools | CC BY 4.0 |
 | GPTZero, [NeurIPS 2025 hallucination table](https://gptzero.me/news/neurips) | Additional unseen fabricated references for evaluation | Quoted for evaluation with attribution |
+| Reference lists of five papers: Badalova & Mayr (arXiv:2607.22693), Tian et al. (EMNLP 2023), arXiv 2612.12966, 2612.17303, 2612.17321 | Unseen correct references for evaluation (`bench/data/unseen-real*.json`) | Quoted for evaluation with attribution |
 
 <p>Table 4. Third-party resources</p>
 
