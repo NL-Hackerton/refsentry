@@ -152,13 +152,13 @@ async function main() {
 
   // "gptzero": 87 fabricated references from GPTZero's NeurIPS 2025 table, disjoint from the Badalova & Mayr documents.
   const gptzero = split === 'gptzero';
-  // "unseen-real": reference lists of two published papers never used in development, presumed correct; flags are
-  // adjudicated by hand afterwards (bench/data/unseen-real-adjudication.json).
-  const unseenReal = split === 'unseen-real';
+  // "unseen-real", "unseen-real-2": reference lists of published papers never used in development, presumed correct;
+  // flags are adjudicated by hand afterwards (bench/data/<split>-adjudication.json).
+  const unseenReal = split.startsWith('unseen-real');
   const external = gptzero || unseenReal;
   const docs = split === 'dev' ? DEV_DOCS : split === 'test' ? TEST_DOCS : [...DEV_DOCS, ...TEST_DOCS];
   const extFile: { items: { reference: string; document_id?: string; reference_number?: string }[] } = external
-    ? JSON.parse(readFileSync(join(here, gptzero ? 'data/gptzero_neurips2025.json' : 'data/unseen-real.json'), 'utf8'))
+    ? JSON.parse(readFileSync(join(here, gptzero ? 'data/gptzero_neurips2025.json' : `data/${split}.json`), 'utf8'))
     : { items: [] };
   const rows: Row[] = external
     ? extFile.items.map((it, i) => ({

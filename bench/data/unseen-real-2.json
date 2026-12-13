@@ -1,0 +1,1067 @@
+{
+ "note": "Complete reference lists of three arXiv preprints from December 2026 in three fields, chosen from the newest arXiv listings (cs.DL, cs.LG) after all development was finished, extracted from their PDFs with bench/pdfsplit.mjs. Presumed correct; every reference RefSentry flags is checked by hand (unseen-real-2-adjudication.json), and a flagged reference that turns out to be wrong counts as a correct detection.",
+ "documents": [
+  {
+   "id": "B1",
+   "title": "arXiv:2612.12966v1 (cs.DL, December 2026), \"Who Co-authors Intensively? Dyadic Lifecycle Patterns of Co-authorship Intensity\"",
+   "url": "https://arxiv.org/abs/2612.12966v1"
+  },
+  {
+   "id": "B2",
+   "title": "arXiv:2612.17303v1 (cs.LG, December 2026), \"Random Splits Overstate Knowledge Tracing\"",
+   "url": "https://arxiv.org/abs/2612.17303v1"
+  },
+  {
+   "id": "B3",
+   "title": "arXiv:2612.17321v1 (cs.LG/stat, December 2026), \"A reliable AI-powered Kaplan-Meier estimator\"",
+   "url": "https://arxiv.org/abs/2612.17321v1"
+  }
+ ],
+ "items": [
+  {
+   "document_id": "B1",
+   "reference_number": "R1",
+   "reference": "Stefan Wuchty, Benjamin F. Jones, and Brian Uzzi. The increasing dominance of teams in production of knowledge. Science , 316(5827):1036–1039, 2007."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R2",
+   "reference": "Vincent Larivi` ere, Yves Gingras, Cassidy R. Sugimoto, and Andrew Tsou. Team size matters: Collaboration and scientific impact since 1900. Journal of the Association for Information Science and Technology , 66(7):1323–1332, 2015."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R3",
+   "reference": "J. Sylvan Katz and Ben R. Martin. What is research collaboration? Research Policy , 26(1):1–18, 1997."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R4",
+   "reference": "Grit Laudel. What do we measure by co-authorships? Research Evaluation , 11(1):3–15, 2002."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R5",
+   "reference": "Michael Kahn. Co-authorship as a proxy for collaboration: A cautionary tale. Science and Public Policy , 45(1):117–123, 2018."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R6",
+   "reference": "Wolfgang Gl¨ anzel and Andr´ as Schubert. Analysing scientific networks through co-authorship. In Henk F. Moed, Wolfgang Gl¨ anzel, and Ulrich Schmoch, editors, Handbook of Quantitative Science and Technology Research , pages 257–276. Springer, Dordrecht, 2004."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R7",
+   "reference": "Sooho Lee and Barry Bozeman. The impact of research collaboration on scientific productivity. Social Studies of Science , 35(5):673–702, 2005."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R8",
+   "reference": "Marjan Cugmas, Anuˇ ska Ferligoj, and Luka Kronegger. The stability of co-authorship structures. Scientometrics , 106(1):163–186, 2016."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R9",
+   "reference": "Valerio Arnaboldi, Robin I. M. Dunbar, Andrea Passarella, and Marco Conti. Analysis of co-authorship ego networks. In International Conference and School on Network Science , pages 82–96. Springer, 2016."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R10",
+   "reference": "Alireza Abbasi, J¨ orn Altmann, and Liaquat Hossain. Identifying the effects of co-authorship networks on the performance of scholars: A correlation and regression analysis of performance measures and social network analysis measures. Journal of Informetrics , 5(4):594–607, 2011."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R11",
+   "reference": "Itai Yanai and Martin J. Lercher. It takes two to think. Nature Biotechnology , 42(1):18–19, 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R12",
+   "reference": "Gerard Salton and Michael J. McGill. Introduction to Modern Information Retrieval . McGraw-Hill, New York, 1983."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R13",
+   "reference": "Terttu Luukkonen, Robert J. W. Tijssen, Olle Persson, and Gunnar Sivertsen. The measurement of international scientific collaboration. Scientometrics , 28(1):15–36, 1993."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R14",
+   "reference": "Alain Barrat, Marc Barth´ elemy, Romualdo Pastor-Satorras, and Alessandro Vespignani. The architecture of complex weighted networks. Proceedings of the National Academy of Sciences , 101(11):3747–3752, 2004."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R15",
+   "reference": "Xiaoming Liu, Johan Bollen, Michael L. Nelson, and Herbert Van de Sompel. Co-authorship networks in the digital library research community. Information Processing & Management , 41(6):1462–1480, 2005."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R16",
+   "reference": "Samuel F. Way, Allison C. Morgan, Aaron Clauset, and Daniel B. Larremore. The misleading narrative of the canonical faculty productivity trajectory. Proceedings of the National Academy of Sciences , 114(44):E9216– E9223, 2017."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R17",
+   "reference": "Amit Bengiat, Teddy Lazebnik, Philipp Mayr, and Ariel Rosenfeld. Bi-national academic funding and collaboration dynamics: The case of the German-Israeli Foundation. Scientometrics , 131(10):6881–6908, 2026."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R18",
+   "reference": "Erin Leahey. From sole investigator to team scientist: Trends in the practice and study of research collaboration. Annual Review of Sociology , 42(1):81–100, 2016."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R19",
+   "reference": "Zaida Chinchilla-Rodr´ ıguez, Yi Bu, Nicol´ as Robinson-Garc´ ıa, and Cassidy R. Sugimoto. An empirical review of the different variants of the probabilistic affinity index as applied to scientific collaboration. Scientometrics , 126(2):1775–1795, 2021."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R20",
+   "reference": "Wei Wang, Jing Ren, Mubarak Alrashoud, Feng Xia, Mengyi Mao, and Amr Tolba. Early-stage reciprocity in sustainable scientific collaboration. Journal of Informetrics , 14(3):101041, 2020."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R21",
+   "reference": "Mark E. J. Newman. Scientific collaboration networks. II. shortest paths, weighted networks, and centrality. Physical Review E , 64(1):016132, 2001."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R22",
+   "reference": "Antonio Perianes-Rodriguez, Ludo Waltman, and Nees Jan van Eck. Constructing bibliometric networks: A comparison between full and fractional counting. Journal of Informetrics , 10(4):1178–1195, 2016."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R23",
+   "reference": "Loet Leydesdorff. On the normalization and visualization of author co-citation data: Salton’s cosine versus the jaccard index. Journal of the American Society for Information Science and Technology , 59(1):77–85, 2008."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R24",
+   "reference": "Nees Jan van Eck and Ludo Waltman. How to normalize cooccurrence data? An analysis of some well-known similarity measures. Journal of the American Society for Information Science and Technology , 60(8):1635– 1651, 2009."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R25",
+   "reference": "Nataliya Matveeva, Vladimir Batagelj, and Anuˇ ska Ferligoj. Scientific collaboration of post-soviet countries: the effects of different network normalizations. Scientometrics , 128(8):4219–4242, 2023."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R26",
+   "reference": "Hamid Bouabid. Empirical comparative study of similarity indexes in scientometrics co-authorship analysis. Malaysian Journal of Library and Information Science , 29(2):61–75, 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R27",
+   "reference": "Albert-L´ aszl´ o Barab´ asi, Hawoong Jeong, Zolt´ an N´ eda, Erzs´ ebet Ravasz, Andr´ as Schubert, and Tam´ as Vicsek. Evolution of the social network of scientific collaborations. Physica A: Statistical Mechanics and its Applications , 311(3–4):590–614, 2002."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R28",
+   "reference": "Emre Sarig¨ ol, Ren´ e Pfitzner, Ingo Scholtes, Antonios Garas, and Frank Schweitzer. Predicting scientific success based on coauthorship networks. EPJ Data Science , 3(1):9, 2014."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R29",
+   "reference": "Linus Dahlander and Daniel A. McFarland. Ties that last: Tie formation and persistence in research collaborations over time. Administrative Science Quarterly , 58(1):69–110, 2013."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R30",
+   "reference": "Yi Bu, Ying Ding, Xingkun Liang, and Dakota S. Murray. Understanding persistent scientific collaboration. Journal of the Association for Information Science and Technology , 69(3):438–448, 2018."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R31",
+   "reference": "Yi Bu, Dakota S. Murray, Ying Ding, Yong Huang, and Yiming Zhao. Measuring the stability of scientific collaboration. Scientometrics , 114(2):463–479, 2018."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R32",
+   "reference": "Alexander Michael Petersen. Quantifying the impact of weak, strong, and super ties in scientific careers. Proceedings of the National Academy of Sciences , 112(34):E4671–E4680, 2015."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R33",
+   "reference": "Michele A. Brand˜ ao, Pedro O. S. Vaz de Melo, and Mirella M. Moro. Tie strength dynamics over temporal co-authorship social networks. In Proceedings of the International Conference on Web Intelligence (WI ’17) , pages 306–313. ACM, 2017."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R34",
+   "reference": "Ariel Rosenfeld and Oleg Maksimov. Should young computer scientists stop collaborating with their doctoral advisors? Communications of the ACM , 65(10):66–72, 2022."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R35",
+   "reference": "Marjan Cugmas, Franc Mali, and Luka Kronegger. Longitudinal patterns of scientific collaboration in doctoral studies. Scientometrics , 129(2), 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R36",
+   "reference": "Teddy Lazebnik and Ariel Rosenfeld. How lonely or influential is the lone wolf? An analysis of individual scholars’ solo-authorship dynamics. Scientometrics , 130(5):3053–3069, 2025."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R37",
+   "reference": "Wei Wang, Shuo Yu, Teshome Megersa Bekele, Xiangjie Kong, and Feng Xia. Scientific collaboration patterns vary with scholars’ academic ages. Scientometrics , 112:329–343, 2017."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R38",
+   "reference": "Giovanni Abramo, Ciriaco Andrea D’Angelo, and Gianluca Murgia. Variation in research collaboration patterns across academic ranks. Scientometrics , 98(3):2275–2294, 2014."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R39",
+   "reference": "Weihua Li, Tomaso Aste, Fabio Caccioli, and Giacomo Livan. Early coauthorship with top scientists predicts success in academic careers. Nature Communications , 10:5170, 2019."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R40",
+   "reference": "Vedran Sekara, Pierre Deville, Sebastian E. Ahnert, Albert-L´ aszl´ o Barab´ asi, Roberta Sinatra, and Sune Lehmann. The chaperone effect in scientific publishing. Proceedings of the National Academy of Sciences , 115(50):12603–12607, 2018."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R41",
+   "reference": "Tehmina Amjad, Ying Ding, Jian Xu, Chenwei Zhang, Ali Daud, Jie Tang, and Min Song. Standing on the shoulders of giants. Journal of Informetrics , 11(1):307–323, 2017."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R42",
+   "reference": "Mengjiao Qi, An Zeng, Menghui Li, Ying Fan, and Zengru Di. Standing on the shoulders of giants: the effect of outstanding scientists on young collaborators’ careers. Scientometrics , 111(3):1839–1850, 2017."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R43",
+   "reference": "Leo A. Goodman. Snowball sampling. The Annals of Mathematical Statistics , 32(1):148–170, 1961."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R44",
+   "reference": "Hodayah Zargari, Ariel Rosenfeld, and Avshalom Elmalech. Online self-presentation: Examining gender differences in academic scholars’ personal web-pages. iConference 2023 Proceedings , 2023."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R45",
+   "reference": "Ariel Alexi, Teddy Lazebnik, and Ariel Rosenfeld. The scientometrics and reciprocality underlying coauthorship panels in Google Scholar profiles. Scientometrics , 129(6):3303–3313, 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R46",
+   "reference": "Mark E. J. Newman. The structure of scientific collaboration networks. Proceedings of the National Academy of Sciences , 98(2):404–409, 2001."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R47",
+   "reference": "Ian Robinson, Jim Webber, and Emil Eifrem. Graph Databases: New Opportunities for Connected Data . O’Reilly Media, 2nd edition, 2015."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R48",
+   "reference": "Jason Priem, Heather Piwowar, and Richard Orr. Openalex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv preprint arXiv:2205.01833 , 2022."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R49",
+   "reference": "Robert G. Brown. Statistical Forecasting for Inventory Control . McGraw-Hill, New York, 1959."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R50",
+   "reference": "Charles C. Holt. Forecasting seasonals and trends by exponentially weighted moving averages. International Journal of Forecasting , 20(1):5–10, 2004. Originally published in 1957 as ONR Research Memorandum No. 52."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R51",
+   "reference": "Everette S. Gardner Jr. Exponential smoothing: The state of the art. Journal of Forecasting , 4(1):1–28, 1985."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R52",
+   "reference": "Gueorgi Kossinets. Effects of missing data in social networks. Social Networks , 28(3):247–268, 2006."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R53",
+   "reference": "Sang Hoon Lee, Pan-Jun Kim, and Hawoong Jeong. Statistical properties of sampled networks. Physical Review E , 73(1):016102, 2006."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R54",
+   "reference": "Juan Pablo Alperin, Jason Portenoy, Kyle Demes, Vincent Larivi` ere, and Stefanie Haustein. An analysis of the suitability of OpenAlex for bibliometric analyses, 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R55",
+   "reference": "Chi Wang, Jiawei Han, Yuntao Jia, Jie Tang, Duo Zhang, Yintao Yu, and Jingyi Guo. Mining advisor-advisee relationships from research publication networks. In Proceedings of the 16th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , pages 203–212, 2010."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R56",
+   "reference": "Qing Ke, Lizhen Liang, Ying Ding, Stephen V. David, and Daniel E. Acuna. A dataset of mentorship in bioscience with semantic and demographic estimations. Scientific Data , 9(1):467, 2022."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R57",
+   "reference": "Guido Van Rossum and Fred L. Drake. Python Reference Manual . Centrum voor Wiskunde en Informatica, Amsterdam, 1995."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R58",
+   "reference": "Staˇ sa Milojevi´ c, Filippo Radicchi, and John P. Walsh. Changing demographics of scientific careers: The rise of the temporary workforce. Proceedings of the National Academy of Sciences , 115(50):12616–12623, 2018."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R59",
+   "reference": "Saeed Aghabozorgi, Ali Seyed Shirkhorshidi, and Teh Ying Wah. Time-series clustering – a decade review. Information Systems , 53:16–38, 2015."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R60",
+   "reference": "Hiroaki Sakoe and Seibi Chiba. Dynamic programming algorithm optimization for spoken word recognition. IEEE Transactions on Acoustics, Speech, and Signal Processing , 26(1):43–49, 1978."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R61",
+   "reference": "Franc ¸ois Petitjean, Alain Ketterlin, and Pierre Ganc ¸arski. A global averaging method for dynamic time warping, with applications to clustering. Pattern Recognition , 44(3):678–693, 2011."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R62",
+   "reference": "Romain Tavenard, Johann Faouzi, Gilles Vandewiele, Felix Divo, Guillaume Androz, Chester Holtz, Marie Payne, Roman Yurchak, Marc Rußwurm, Kushal Kolar, and Eli Woods. Tslearn, a machine learning toolkit for time series data. Journal of Machine Learning Research , 21(118):1–6, 2020."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R63",
+   "reference": "Purnima Bholowalia and Arvind Kumar. Ebk-means: A clustering technique based on elbow method and k-means in wsn. International Journal of Computer Applications , 105:17–24, 2014."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R64",
+   "reference": "William H. Kruskal and W. Allen Wallis. Use of ranks in one-criterion variance analysis. Journal of the American Statistical Association , 47(260):583–621, 1952."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R65",
+   "reference": "Leo Breiman, Jerome H. Friedman, Richard A. Olshen, and Charles J. Stone. Classification and Regression Trees . Wadsworth, Belmont, CA, 1984."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R66",
+   "reference": "Teddy Lazebnik and Svetlana Bunimovich-Mendrazitsky. Decision tree post-pruning without loss of accuracy using the SAT-PP algorithm with an empirical evaluation on clinical data. Data & Knowledge Engineering , 145:102173, 2023."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R67",
+   "reference": "David W. Hosmer, Stanley Lemeshow, and Rodney X. Sturdivant. Applied Logistic Regression . Wiley, Hoboken, NJ, 3 edition, 2013."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R68",
+   "reference": "Ron Kohavi. A study of cross-validation and bootstrap for accuracy estimation and model selection. In Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI) , pages 1137–1143, 1995."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R69",
+   "reference": "Daniel McFadden. Conditional logit analysis of qualitative choice behavior. In Paul Zarembka, editor, Frontiers in Econometrics , pages 105–142. Academic Press, New York, 1974."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R70",
+   "reference": "Mike Thelwall and Nabeil Maflahi. Research coauthorship 1900–2020: Continuous, universal, and ongoing expansion. Quantitative Science Studies , 3(2):331–344, 2022."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R71",
+   "reference": "Lingfei Wu, Dashun Wang, and James A. Evans. Large teams develop and small teams disrupt science and technology. Nature , 566(7744):378–382, 2019."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R72",
+   "reference": "Daniela Defazio, Andy Lockett, and Mike Wright. Funding incentives, collaborative dynamics and scientific productivity: Evidence from the EU framework program. Research Policy , 38(2):293–305, 2009."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R73",
+   "reference": "Vincent Larivi` ere, David Pontille, and Cassidy R. Sugimoto. Investigating the division of scientific labor using the Contributor Roles Taxonomy (CRediT). Quantitative Science Studies , 2(1):111–128, 2021."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R74",
+   "reference": "Mike Thelwall. Large publishing consortia produce higher citation impact research but coauthor contributions are hard to evaluate. Quantitative Science Studies , 1(1):290–302, 2020."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R75",
+   "reference": "Lorena Delgado-Quir´ os and Jos´ e Luis Ortega. Completeness degree of publication metadata in eight freeaccess scholarly databases. Quantitative Science Studies , 5(1):31–49, 2024."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R76",
+   "reference": "Stephen V. David and Benjamin Y. Hayden. Neurotree: A collaborative, graphical database of the academic genealogy of neuroscience. PLoS ONE , 7(10):e46608, 2012."
+  },
+  {
+   "document_id": "B1",
+   "reference_number": "R77",
+   "reference": "Yair Mundlak. On the pooling of time series and cross section data. Econometrica , 46(1):69–85, 1978. A Measuring Co-authored Output: Detailed For depth-0 and depth-1 researchers, whose co-authors were all retrieved, the in-graph output is complete; in fact, it tends to exceed the number of co-authored publications in their retrieved records (median ratio 1 . 21 for depth-1 researchers), a discrepancy addressed by the corrections below. For depth-2 researchers, in contrast, the in-graph output amounted to a median of only 6 . 5% of the co-authored publications in their records in the dyad’s start year. This median was computed on a stratified random sample of 20 , 763 dyads with at least five active years, drawn before the exclusion of the advisor–advisee pairs. For 86% of these researchers, the in-graph output amounted to less than half of them. Since depth-2 researchers are typically paired with a depth-0 or depth-1 partner, and since intensity depends on the square root of each partner’s output, this underestimate inflates the initial intensity of √ such a dyad by a factor of about four ( 1 / 0 . 065 ≈ 3 . 9 ). Across all the dyads, the in-graph output yields a median career-wide intensity about eight times higher than the corrected output (Figure 9). To estimate the completeness of the records, we drew a sample of researchers consisting of all 89 seed researchers and random samples of 3 , 000 depth-1 researchers (out of 24 , 419 ) and 10 , 000 depth-2 researchers. For each of them, we selected up to 20 co-authorship edges at random and checked, for every co-authored publication stored on these edges, whether it appears in the researcher’s own record, matching by OpenAlex work identifier or by normalized title (of at least 15 characters). The share found, p ˆ ( P, d ) , was computed for each BFS depth d and Figure 9: Distribution of the career-wide intensity across all dyads with the corrected output (blue) and with the in-graph output (black), on a logarithmic scale. The dashed lines mark the medians. each of seven publication periods P (before 1990, 1990–1999, 2000–2004, 2005–2009, 2010–2014, 2015–2019, and 2020 onward), and each co-authored publication of a depth- d researcher published in period P was counted with weight 1 / p ˆ ( P, d ) . Of the 164 , 759 co-authored publications checked, 80 . 0% were found. The share found was lowest for publications from 2000–2004 ( 55 . 1 – 71 . 6% , depending on depth) and highest for those published before 1990 or from 2020 onward ( 81 . 0 – 87 . 1% ), and it was highest for depth-2 researchers in every period, so that the weights ranged from 1 . 15 to 1 . 82 . The only cell with fewer than 200 checks (depth-0 publications before 1990) was assigned the share pooled over all depths in that period, and p ˆ was bounded from below by 0 . 25 , a bound that was not reached in any cell. Since every co-authorship edge corresponds to at least one observed publication, the corrected output is not allowed to fall below the in-graph output. The corrected output was estimated from the co-authorship edges alone and was not calibrated against any external count. As a validation, we compared it, before the in-graph lower bound was applied, with the number of co-authored publications that OpenAlex reports for each researcher, excluding researchers for whom this number is zero. For depth-2 researchers, who make up 99 . 2% of the network, the median ratio is 1 . 05 ; for depth-1 and depth-0 researchers it is lower ( 0 . 88 and 0 . 79 ). These researchers are more prolific (a median of 31 and 95 coauthored entries in their records, compared with 18 at depth 2). A larger share of their entries are also duplicates ( 4 . 5% and 9 . 9% at the median, compared with none at depth 2), which our correction removes but the count reported by OpenAlex presumably includes. Measuring each partner’s output from their own record also removes the dependence of the lifecycle patterns on the round of the expansion. With the in-graph output, HI dyads make up 4 . 5% of the dyads of a depth-1 and a depth-2 researcher, which account for 88% of the τ = 5 sample, but only 0 . 5% of those of two depth-1 researchers. The larger of the two partners’ BFS depths is accordingly associated with the cluster (Kruskal–Wallis η = 0 . 022 ). With the corrected output, HI dyads make up 1 . 9% of both groups, and the association nearly vanishes ( η = 0 . 002 ). B Lifecycle Clustering: Details B.1 Selection of the number of clusters For each value of τ , the number of lifecycle clusters was selected with the elbow method. We computed the DTW inertia of time-series k -means for k ∈ { 1 , . . . , 8 } on a random subsample of 5 , 000 trajectories and selected the k whose point on the inertia curve lies farthest from the straight line joining the curve’s endpoints ( k = 1 and k = 8 ). We refer to this distance as the elbow distance . The final model was then refitted on all the trajectories with the selected k . For all three thresholds, the criterion selects k = 3 (Figure 10); with five active years, three clusters reduce the DTW inertia by 78% relative to a single cluster, whereas each additional cluster yields only a small further reduction. Since, as shown in Section 4.2, the clusters differ mainly in level, the choice between adjacent values of k can be close (Table 4). Repeating the scan for τ = 5 on ten random subsamples of 5 , 000 trajectories, the criterion selects three clusters in nine of them and two in the tenth, by a margin of 4 . 6% . With the full sample, including the identified advisor–advisee pairs, it selects three clusters in all ten. (a) τ = 5 (b) τ = 8 (c) τ = 10 Figure 10: Elbow scans for the selection of the number of lifecycle clusters. The circle marks the selected number of clusters. B.2 Clusters with at least eight and ten active years With at least τ = 8 and 10 active years, 52 , 645 and 26 , 290 dyads qualify, of which 19 . 6% and 18 . 5% are identified as advisor–advisee pairs, leaving 42 , 310 and 21 , 434 dyads. The elbow criterion again selects three clusters with the same shape and order (Figures 11 and 12). LI contains 78 . 9% and 77 . 3% of the dyads, starts at 0 . 009 , peaks at 0 . 020 and 0 . 023 at relationship years 10 and 11 , and then remains nearly flat (declines of 2% and 1% ). MI ( 18 . 8% and 20 . 5% ) starts at 0 . 060 and 0 . 064 , peaks at 0 . 110 and 0 . 120 at relationship years 8 and 9 , and declines by 13% and 9% . HI ( 2 . 3% in both) starts at 0 . 264 and 0 . 295 , peaks at 0 . 304 and 0 . 332 at relationship year 5 , and declines by 27% and 25% , to 0 . 222 and 0 . 251 at relationship year 15 . 25 , 146 ( 59 . 4% ) and 15 , 440 ( 72 . 0% ) of these dyads have complete trajectories. Figure 11: Lifecycle clusters of the dyads with at least eight active years. Lines show the mean smoothed intensity, and shaded areas show ± 1 standard deviation. Figure 12: Lifecycle clusters of the dyads with at least ten active years. Lines show the mean smoothed intensity, and shaded areas show ± 1 standard deviation. C Final Intensity and Relationship Length The final intensity of a dyad is Eq. (3) at its end year, e = min { Y , ℓ , ℓ } , where ℓ is the year of i ’s last ij max i j i ij publication if i is retired (Section 3.5.2). The relationship length , e ij − t + 1 , counts the years from the start year to the end year, whether or not the partners still publish together. Of the 5 , 476 , 564 dyads with at least one co-authored publication up to their end year, 25 . 3% ended because a partner retired; overall, 32 . 6% of the researchers met the retirement criterion. The final intensity is log-normally distributed ( R = 0 . 998 ; median 0 . 0015 ) and varies little with the length of the relationship (Figure 13). Dyads that lasted between 2 and 16 years have median final intensities between 0 . 0011 and 0 . 0016 , and relationships of more than two decades reach medians of only 0 . 0016 – 0 . 0024 . The single exception is the one-year relationship ( 11 . 8% of the dyads), whose median is 0 . 0042 . Dyads that ended with a partner’s retirement have a higher final intensity (median 0 . 0042 ) than those still active at the data cutoff ( 0 . 0012 ). Figure 13: Distribution of the final intensity by relationship length (lengths of 25 years or more are pooled). The white line marks the median of each row. D Robustness Analyses D.1 Minimum number of active years Thresholds of active years. The main clustering, without the identified pairs, was repeated for every threshold from three to fifteen active years, with the procedure of the main analysis and the number of clusters selected by the elbow criterion (Table 4). For every threshold from four to fifteen, the criterion selects three clusters, ordered by level as in the main analysis, with an earlier peak and a steeper decline at a higher level (Figure 14a). For the thresholds with a clustering of the full sample ( τ = 5 , 8 , and 10 ), 96 . 8 – 99 . 4% of the dyads retain the label they have in that clustering (adjusted Rand index 0 . 86 – 0 . 99 ), and no dyad moves between LI and HI. As the threshold increases, the peaks occur later and the declines become shallower (Figures 11 and 12); with eleven or more active years, the LI trajectory is still rising at relationship year 15 . The elbow distance of the selected number of clusters exceeds that of the runner-up by 2 . 3 – 11 . 0% . With three active years, the criterion selects four clusters by a narrow margin (the elbow distance of three clusters is 1 . 9% lower). The four clusters are ordered by level and resemble those of the four-cluster solution with five active years. Their mean initial intensities are 0 . 005 , 0 . 040 , 0 . 132 , and 0 . 431 , their peaks occur at relationship years 8 , 6 , 5 , and 0 , and their declines from the peak to relationship year 15 amount to 7% , 27% , 34% , and 50% (Figure 14b). Compared with five active years, the peaks occur earlier and the declines of the three upper clusters are steeper, the reverse of the change with eight and ten active years. This presumably happens because more of these dyads stop publishing together early, after which their intensity declines as both partners’ output keeps growing. Table 4: Lifecycle clustering by the minimum number of active years, τ . Removed: share of the dyads identified as advisor–advisee pairs; Runner-up: the next-best k and how much lower its elbow distance is. τ Removed (%) Dyads k Runner-up 3 23.3 452,025 4 k = 3 , 1 . 9% lower 4 23.1 243,162 3 k = 2 , 6 . 6% lower 5 22.6 145,604 3 k = 2 , 8 . 1% lower 6 21.7 92,905 3 k = 4 , 11 . 0% lower 7 20.5 61,652 3 k = 2 , 5 . 5% lower 8 19.6 42,310 3 k = 2 , 6 . 5% lower 9 19.0 29,782 3 k = 2 , 4 . 2% lower 10 18.5 21,434 3 k = 4 , 10 . 4% lower 11 18.2 15,784 3 k = 2 , 8 . 1% lower 12 18.1 11,751 3 k = 2 , 6 . 9% lower 13 18.2 8,840 3 k = 2 , 6 . 1% lower 14 18.1 6,617 3 k = 2 , 2 . 3% lower 15 18.3 4,938 3 k = 2 , 6 . 6% lower Consecutive active years. The threshold counts active years regardless of the gaps between them. To test whether the patterns depend on dyads whose active years are spread over long periods, we retained the 130 , 522 dyads with at least five active years ( 69 . 4% of all such dyads) that have five active years within some six consecutive years of their history. These dyads have at most one year without a co-authored publication between their active years. We then removed the 30 , 298 of them identified as advisor–advisee pairs. On the remaining 100 , 224 dyads, the elbow criterion selects three clusters (by a margin of 5 . 5% ). Of the LI dyads, 98 . 5% retain the label they have in the clustering of the full sample, as do 99% of the MI and all of the HI dyads (adjusted Rand index 0 . 94 ). The clusters follow the same course (Figure 14c). The LI trajectory rises by 145% and then declines by 4% , the MI trajectory rises by 78% until relationship year 7 and then declines by 19% , and the HI trajectory rises by 22% until relationship year 5 and then declines by 30% . D.2 Trajectory length, time warping, and period Re-clustering only the 58 , 776 dyads with complete trajectories ( 40 . 4% of the sustained dyads) with the same procedure again selects three clusters (the elbow distance of four clusters is 9 . 3% lower) and reproduces the three patterns (Figure 15). Overall, 94 . 1% of these dyads retain their label (adjusted Rand index 0 . 80 , normalized mutual information 0 . 72 ). Ordinary Euclidean k -means, which involves no time warping, yields similar results ( 93 . 3% agreement, adjusted Rand index 0 . 77 ), and the two re-clusterings agree with each other on 98 . 2% of the dyads (adjusted Rand index 0 . 94 ). All reassignments are between adjacent clusters, and nearly all of them to the lower one, with 21 . 2% of the MI dyads moving to LI and 25 . 9% of the HI dyads to MI; no dyad moves between LI and HI. The mean trajectories of the new clusters lie above those of the corresponding original clusters (Figure 15). Agreement is similar in every start decade with at least 100 such dyads, from the 1960s to the 2010s ( 89 . 5 – 95 . 4% ; adjusted Rand index 0 . 70 – 0 . 80 ). In the complete trajectories, the LI trajectory rises by 71% until (a) Five active years (b) Three active years (c) Five active years within six consecutive years Figure 14: Lifecycle clusters without the identified advisor–advisee pairs (solid). In (a) and (c), the dashed lines show the clusters of the same dyads in the clustering of the full sample. a peak at relationship year 8 and then declines by 12% . The MI trajectory rises by 57% until relationship year 7 and declines by 22% , and the HI trajectory rises by only 11% until relationship year 4 and declines by 36% by relationship year 15 . D.3 Smoothing parameter and number of clusters The clustering was repeated with α ∈ { 0 . 1 , 0 . 5 , 1 } and with k = 4 . Each of these models was fitted on a random sample of 30 , 000 dyads and then used to assign all 145 , 604 dyads to clusters. A model fitted in the same manner with α = 0 . 3 serves as a baseline that separates the effect of α from the effect of fitting on a sample. The clusters do not depend on the degree of smoothing. With α = 0 . 1 , 0 . 5 , and 1 (no smoothing), the elbow criterion again selects three clusters, and 95 . 3% , 98 . 4% , and 97 . 9% of the dyads retain their label (adjusted Rand index 0 . 80 , 0 . 94 , and 0 . 94 ). For comparison, 99 . 3% retain their label in a model fitted in the same manner with α = 0 . 3 (adjusted Rand index 0 . 97 ). All reassignments are between adjacent clusters, and the share of HI dyads ranges from 1 . 4% to 2 . 6% (Figure 16a–d). The degree of smoothing shifts the timing of the trajectories, and their order remains the same. Without smoothing, the peaks occur at relationship years 3 – 5 , and LI dyads, too, decline after Figure 15: Mean trajectories of the dyads with complete trajectories under the original assignment (solid) and after re-clustering these dyads alone with DTW (dashed) and Euclidean (dotted) k -means. their peak, by 15% , compared with 35% for MI and 42% for HI dyads. With stronger smoothing ( α = 0 . 1 ), the declines are shallower, the LI and MI trajectories peak later, and the LI trajectory is still rising at relationship year 15 , whereas the HI trajectory barely changes until its peak at relationship year 3 . Under every value of α , a higher level goes with an earlier peak and a steeper decline. Finally, a fourth cluster divides the dyads by level rather than revealing a new shape (Figure 16e). Each original cluster is split between two adjacent ones (adjusted Rand index 0 . 68 with the three-cluster solution). The mean initial intensities of the four clusters are 0 . 005 , 0 . 036 , 0 . 112 , and 0 . 364 , their peaks occur at relationship years 9 , 7 , 6 , and 3 , and their declines from the peak to relationship year 15 amount to 5% , 19% , 27% , and 38% . D.4 Measure of co-authored output The lifecycle trajectories were rebuilt, and the clustering repeated, with two alternative measures of each partner’s co-authored output: the corrected output without the completeness weights, i.e., the de-duplicated number of co-authored publications with the same in-graph lower bound, and the in-graph output. As for the smoothing parameter, each model was fitted on a random sample of 30 , 000 dyads and then used to assign all 145 , 604 dyads. A model refitted in the same manner with the corrected output serves as a baseline; with it, 99 . 5% of the dyads retain their label (adjusted Rand index 0 . 98 ). The lifecycle clusters do not depend on the completeness weights of the corrected output. Rebuilding the trajectories with the corrected output without these weights raises the initial intensity by a median of 13% . The elbow criterion again selects three clusters, 98 . 4% of the dyads retain their label (adjusted Rand index 0 . 93 ), and no dyad moves between LI and HI. The mean trajectories are nearly identical, with peaks at relationship years 9 , 7 , and 4 and declines of 5% , 22% , and 33% (Figure 17b). With the in-graph output, in contrast, the initial intensity is a median of 5 . 4 times higher. The elbow criterion again selects three clusters ordered in the same way (peaks at relationship years 9 , 7 , and 3 ; declines of 2% , 13% , and 30% ), but only 80 . 8% of the dyads retain their label (a) α = 0 . 3 (baseline) (b) α = 0 . 1 (c) α = 0 . 5 (d) α = 1 (no smoothing) (e) k = 4 Figure 16: Sensitivity of the lifecycle clusters to the smoothing parameter (a)–(d) and to a fourth cluster (e), compared with the main clusters. (adjusted Rand index 0 . 42 ). In addition, 647 dyads move from LI to HI (Figure 17c). (a) Corrected output (main analysis) (b) Without the completeness weights (c) In-graph output Figure 17: Lifecycle clusters under alternative measures of co-authored output, compared with the main clusters. D.5 Disciplinary orientation The partners’ disciplinary orientation changes how common each lifecycle pattern is, while the patterns keep the same shape. The quartiles of the partners’ mean CS-relevance score (cut-offs 28 . 2 , 67 . 7 , and 95 . 6 ) differ sharply in their composition. HI dyads make up 0 . 3% of the least CS-oriented quartile and 4 . 2% of the most CS-oriented one, and MI dyads 3 . 9% and 31 . 2% , respectively. Within every quartile, however, the three patterns start at nearly the same levels (MI: 0 . 055 – 0 . 058 ; HI: 0 . 24 – 0 . 27 ) and follow the same course (Figure 18a–e). HI dyads peak at relationship years 4 – 5 and decline by 25 – 37% by relationship year 15 , and MI dyads peak at relationship year 7 and decline by 17 – 22% . LI dyads roughly double their intensity and then decline by at most 10% , or, in the least CS-oriented quartile, keep rising until relationship year 15 . The declines are generally steeper in the more CS-oriented quartiles. The CS core consists of the dyads in which both partners’ scores are at or above 95 . 6 , the cut-off of the most CS-oriented quartile. Clustering the 27 , 802 dyads of the CS core on their own again yields three clusters ( 87 . 6% of these dyads retain their label; adjusted Rand index 0 . 61 ; no reassignment between LI and HI). Almost all reassignments are to the adjacent lower cluster, so that the boundaries shift toward higher intensity (mean initial intensity of 0 . 015 , 0 . 075 , and 0 . 263 ). The ordering of level, peak timing (relationship years 9 , 6 , and 4 ), and decline ( 11% , 25% , and 37% ) remains the same (Figure 18f). (a) Q1 ( 36 , 420 dyads) (b) Q2 ( 36 , 391 dyads) (c) Q3 ( 36 , 560 dyads) (d) Q4 ( 36 , 233 dyads) (e) CS core ( 27 , 802 dyads) (f) CS core re-clustered Figure 18: Lifecycle clusters by disciplinary orientation: the quartiles of the partners’ mean CS-relevance score, from the least (Q1) to the most (Q4) CS-oriented (a)–(d), the CS core (e), and the CS core re-clustered on its own (f). D.6 Advisor–advisee pairs Identification. The method of Wang et al. [55] was reported to reach an accuracy of 80 – 89% on DBLP. In its first stage, every co-authorship pair in which one researcher began publishing before the other is a candidate advisor–advisee pair, with the earlier one as the candidate advisor. For every year of the pair’s co-authorship, two measures are computed from the partners’ cumulative publications up to that year. The Kulczynski measure is the arithmetic mean of the two partners’ shares of co-authored publications, and the imbalance ratio (IR) reflects how much more the candidate advisor has published than the candidate advisee. Following the final configuration of the original study, a candidate is discarded if its co-authored publications span a single year. The advising period begins with the first co-authored publication and ends in the year that maximizes the difference between the mean Kulczynski measure up to that year and its mean thereafter. The local likelihood of the pair is the mean of the two measures over this period. In the second stage, a time-constrained probabilistic factor graph (TPFG), in which a researcher who has begun to advise others is no longer advised, assigns each candidate pair a probability. A pair is identified if the advisor is among the advisee’s two most probable advisors and the pair’s probability exceeds the third quartile of all the probabilities, as the original study recommends in the absence of training data. The original study measures each researcher’s output by the number of their publications. We use instead their corrected co-authored output, bounded from below by the number of their co-authored publications with the candidate partner. Identified pairs by lifecycle cluster. Since the threshold of the identification is a quantile of the probabilities, it fixes the share of candidate pairs that can be identified, so that the shares reported below are more informative in their comparison across clusters than in their level. Because both the Kulczynski measure and intensity (Eq. (2)) increase with the partners’ shares of co-authored publications, the identification favors intensive dyads in part by construction. We therefore also report a variant that uses the IR alone, as well as variants that additionally require the pair’s first co-authored publication to have appeared within two years of the advisee’s first publication, as an approximation of doctoral supervision. Under every variant, advisor–advisee pairs are more common among MI and HI dyads than among LI dyads in the clustering of the full sample, and most HI dyads are not identified as such (Table 5). Whether they are more common among HI than among MI dyads, however, depends on the Kulczynski measure, since with the IR alone the two shares are similar ( 24 . 2% and 28 . 2% , or 22 . 4% and 22 . 5% with an early start). Table 5: Shares of the dyads identified as advisor–advisee pairs (%), by lifecycle cluster of the full sample and by variant of the identification. Identification LI MI HI All Kulczynski + IR 18.6 38.8 44.8 22.6 IR only 17.1 28.2 24.2 19.1 Kulczynski + IR, early start 8.6 30.4 40.3 13.0 IR only, early start 7.1 22.5 22.4 10.0 Validation against known pairs. The MENTORSHIP dataset extends the crowd-sourced Academic Family Tree [76] with publication records from the Microsoft Academic Graph (MAG). A mentor–mentee pair was linked to a dyad of our network when one of its co-authored MAG publications was found among the co-authored publications stored on an edge of our network and the last names of both researchers matched in the right direction. This matching is possible because OpenAlex retains the MAG identifiers of the works it inherited from MAG. Of the 743 , 176 pairs in MENTORSHIP, 10 , 460 were linked unambiguously to a dyad of our network. We use the 9 , 437 pairs of a graduate student and their advisor as ground truth, 4 , 554 of which are dyads with at least five active years; adding the 664 postdoctoral pairs changes neither the precision nor the recall by more than one percentage point. These pairs are used only to evaluate the identification and play no part in setting its parameters. Table 6 reports the precision of the identification, i.e., among the researchers whose advisor is known, the share of the pairs it identifies that are that advisor, and its recall, i.e., the share of the known pairs that it identifies. It also reports the share of the known pairs that are candidate pairs in the right direction, and the share in which the known advisor is the researcher’s top-ranked candidate. The identification is highly precise. Of the pairs it identifies for researchers whose advisor is known, 93 . 4% are the known graduate advisor, and among the dyads with at least five active years the precision is 96 – 98% in every lifecycle pattern. Its ranking separates the known advisor from the researcher’s other candidates well, with an area under the ROC curve of at least 0 . 9 in every pattern, and the known advisor is the top-ranked candidate in 76% of the MI and HI pairs. The identification is also conservative, identifying 41 . 9% of the known pairs, and 50 . 6% , 45 . 8% , and 33 . 9% of those in HI, MI, and LI, respectively. The largest share of the pairs it does not identify are candidates whose probability falls below the threshold; lowering the threshold raises the recall to 61 – 68% , at a precision of 58 – 70% . The Kulczynski measure contributes mainly to the recall. With the IR alone, the precision is similar ( 93 . 9% ), but the recall is lower ( 33 . 8% , and 31 . 1% in HI). The higher share of identified pairs among HI dyads with both measures (Table 5) thus reflects genuine advisor–advisee pairs, identified with a precision of 96% , rather than intensive dyads identified by construction. Since the identified pairs are almost all genuine advisor–advisee pairs and cover about two fifths of them, their exclusion removes a large and accurately identified share of the advisor–advisee pairs from the analyses. Table 6: Validation of the advisor–advisee identification against the known graduate student–advisor pairs of MENTORSHIP, by lifecycle cluster of the full sample. Group Known pairs Candidate (%) Top-ranked (%) Recall (%) Identified Precision (%) LI 1,677 84.5 62.0 33.9 587 96.9 MI 2,482 90.9 76.1 45.8 1,157 98.3 HI 395 90.4 76.5 50.6 208 96.2 Non-sustained dyads 4,883 71.4 58.5 41.9 2,280 89.8 All 9,437 79.6 64.5 41.9 4,232 93.4 All, IR only 9,437 79.6 60.0 33.8 3,396 93.9 Analyses on the full sample. Table 7 compares the main results with and without the identified pairs. Including them hardly changes the distribution of intensity across the network (median 0 . 0016 and 0 . 0015 ) or its decline over the decades, since with and without them the median initial intensity fell from about 0 . 05 in the 1950s to 0 . 0014 in the 2020s. The lifecycle clustering of the full sample of 188 , 099 dyads with at least five active years again yields three clusters (Figure 14a), with the same order, levels, and course as in the main analysis. The HI cluster is somewhat larger with the identified pairs ( 2 . 4% , compared with 1 . 9% ), as expected from their concentration among intensive dyads (Table 5). The clusters again differ in level rather than in shape ( 93 . 9% of the variation, compared with 0 . 2% for the clusters’ mean shapes). The declining shape is again more common at a higher level, and the share of the HI pattern again fell over the start periods. Of the dyads included in both clusterings, 96 . 8% retain their label (adjusted Rand index 0 . 86 ), and no dyad moves between LI and HI. On the full sample of 188 , 045 dyads with at least five active years that began from 1950 onward, the prediction of the pattern is nearly unchanged. The balanced accuracy is 0 . 63 with a tree and 0 . 64 with the logistic regression from the prior output (McFadden’s R = 0 . 25 ), 0 . 65 and 0 . 69 from all the characteristics ( 0 . 33 ), and 0 . 69 and 0 . 74 with the year ( 0 . 43 ). From the initial intensity, it is 0 . 83 with both methods ( 0 . 62 ), and 0 . 83 and 0 . 84 from all the predictors together ( 0 . 64 ). With the identified pairs, the junior partner had no prior co-authored output in more of the HI dyads ( 66 . 9% , compared with 55 . 2% ), and both partners in fewer of them ( 6 . 1% , compared with 10 . 9% ), as expected from the inclusion of advisor–advisee pairs. Table 7: Main results on the full sample and without the identified advisor–advisee pairs (the main analysis). Measure Full sample Without identified pairs Intensity across the network Dyads 5,881,909 5,532,850 Median career-wide intensity 0.0016 0.0015 99th percentile 0.075 0.063 Median initial intensity, 1950s / 2020s 0.054 / 0.0014 0.052 / 0.0014 Share starting above 0.1, 1950s / 2020s (%) 36.0 / 0.30 36.2 / 0.27 Lifecycle clusters Dyads 188,099 145,604 Share of LI / MI / HI (%) 80.8 / 16.8 / 2.4 82.1 / 16.0 / 1.9 Mean initial intensity, LI / MI / HI 0.009 / 0.067 / 0.238 0.007 / 0.056 / 0.246 Relationship year of the peak, LI / MI / HI 9 / 6 / 5 9 / 7 / 4 Decline from the peak to relationship year 15, LI / MI / HI (%) 7 / 23 / 31 6 / 21 / 35 Complete trajectories 73,423 (39.0%) 58,776 (40.4%) Level and shape Variation due to the dyads’ levels (%) 93.9 93.6 Variation due to the clusters’ mean shapes (%) 0.2 0.2 Peak of the level-free trajectory, LI / MI / HI 9 / 7 / 5 9 / 7 / 4 Declining shape, LI / HI (%) 21 / 52 21 / 58 Start period HI share, 1960s / 2010s (%) 23.0 / 0.5 19.4 / 0.3 MI share, 1960s / 2010s (%) 37.1 / 8.6 43.8 / 7.6 E Partners’ Characteristics and Lifecycle Patterns: Details Figure 19 shows the permutation importance of the characteristics in the trees of depth five selected by crossvalidation: with the year, without the characteristics based on the partners’ output, and without the year (test balanced accuracy 0 . 70 , 0 . 68 , and 0 . 65 , respectively). Figure 20 compares the associations of the core set of characteristics across the 117 , 033 dyads of the 12 , 786 senior partners with at least two dyads and within the same senior partner. In the logistic regression on the within-senior deviations (see below), the within-senior coefficients have the same sign as in the linear model for every characteristic except the junior partner’s team size, whose association is small in both. Figure 21 shows the shares of the lifecycle patterns by the initial intensity, together with the two thresholds of the tree that uses it alone. Figure 22 shows the persistence of the band of the initial intensity in the windows that exclude the start year, and Table 8 the out-of-sample prediction of the intensity within these windows. Publication records. The partners’ characteristics are computed from each researcher’s own record of publications, in which entries with the same OpenAlex identifier, and then entries with the same normalized title, are counted once, at the earliest year. Datasets, paratexts, errata, retractions, peer reviews, and supplementary materials are left out of this record. Since a researcher’s record may miss some of their co-authored publications, their first year is taken as the earlier of the first year in their record and the first year with co-authored output, so that a missing publication does not make an active researcher appear to have no prior output. Prediction models. The dyads are split randomly into a training set ( 80% ) and a test set ( 20% , i.e., 29 , 117 dyads), stratified by pattern, such that no senior partner appears in both, and the predictors of the logistic regression are standardized. The depth of each tree ( 2 – 5 ) and the minimum size of its leaves ( 0 . 5 , 1 , or 2% of the training set) are selected by five-fold cross-validation on the training set, grouped by the senior partner, and we choose the shallowest tree whose balanced accuracy is within 0 . 01 of the best. In addition to the measures reported in Section 3.5.3, we report the standard deviation of the balanced accuracy over the five folds of the cross-validation and, for the logistic regression, the macro-averaged one-vs-rest area under the ROC curve (AUC). The permutation importance is computed with and without the start year and without the characteristics based on the partners’ output. Within the same senior partner. In addition to the linear probability models, we fit a logistic regression on the deviations of the predictors from their means within the senior partner together with these means [77]. The outputs, the numbers of publications, the academic ages, and their ratios are strongly correlated. For the core set, we chose characteristics that are less correlated with each other: the two outputs, whether the junior partner had no prior co-authored output, the two team sizes, the junior partner’s CS-relevance score, and the start year. The senior partner’s CS-relevance score and BFS depth do not vary within a senior partner and drop out. Research fields. Partners without topics in OpenAlex ( 280 of the 107 , 672 partners) or whose OpenAlex record had been merged into another one by the time the topics were retrieved ( 931 ) are assigned to an unknown field. This applies to the senior partner of 866 dyads ( 0 . 6% ) and to at least one partner of 3 , 133 dyads ( 2 . 2% ). Fixed effects for the senior partner’s field ( 26 fields and the unknown field) raise the R of the linear probability models of the core set across all the dyads from 0 . 335 to 0 . 342 for MI or HI, and from 0 . 112 to 0 . 114 for HI alone. They change the coefficients of the two outputs, of the junior partner’s lack of prior co-authored output, and of the start year by 0 . 2 – 3 . 8% , and by at most 5 . 4% among the senior partners with at least two dyads. The coefficients that change the most are those of the senior and the junior partners’ team sizes and of the senior partner’s CS-relevance score, which decrease by 17% , 31% , and 36% , respectively, for MI or HI, as these characteristics partly reflect the field. With all the characteristics and the year, the coefficients of the senior partner’s output, of the junior partner’s lack of prior co-authored output, and of the year change by at most 4 . 2% . Adding the senior partner’s domain to the tree of depth five selected by cross-validation leaves the tree unchanged, as no split uses the domain, and its test balanced accuracy remains 0 . 697 . Assigning each researcher the field with the largest number of publications over all their listed topics, instead of the field of their most frequent topic, changes the senior partner’s field in 12 . 2% of the dyads, raises Cram´ er’s V to 0 . 22 , and changes neither the R values nor the coefficients of the core set above by more than 0 . 001 . The two partners share a field in 64 . 1% of the 142 , 440 dyads in which both fields are known, a share that rises from 62 . 1% among LI dyads to 72 . 7% among MI and 75 . 9% among HI dyads (Cram´ er’s V = 0 . 09 ). Added to the linear probability models with all the characteristics and the year, together with an indicator of an unknown field, a shared field is associated with a higher probability of MI or HI by 2 . 15 percentage points (standard error 0 . 23 ) across all the dyads and by 2 . 36 ( 0 . 27 ) within the same senior partner. As each partner’s field reflects their entire record, including the dyad’s co-authored publications, part of this association may result from the dyad itself. Among the dyads whose junior partner published at least 75% of their publications outside the dyad, the association weakens to 1 . 05 ( 0 . 21 ) and 1 . 24 ( 0 . 26 ) percentage points, respectively, and it remains significant ( p < 0 . 001 ), also with the alternative assignment of fields ( 1 . 52 and 1 . 31 ). For HI alone, the association is weaker and does not persist when both the restriction and the alternative assignment are applied. A shared domain, which holds for 81 . 4% of these dyads, is less strongly associated with the pattern, and its association across all the dyads disappears under the restriction. The top band of the initial intensity. Among the dyads above 0 . 106 , the initial intensity again separates the patterns best. Of these 5 , 049 dyads, 2 , 597 are MI and 2 , 449 HI dyads ( 48 . 5% of the 5 , 046 ; the 3 LI dyads are left out). In nested cross-validation grouped by the senior partner (five repeats of five folds), the logistic regression distinguishes HI from MI dyads with a balanced accuracy of 0 . 81 (AUC 0 . 88 ) from the initial intensity. From the characteristics, it reaches 0 . 61 ( 0 . 65 ), and with the year, 0 . 63 ( 0 . 68 ). Adding the characteristics and the year to the initial intensity raises the balanced accuracy by 0 . 007 (better in 88% of the folds) and the AUC by 0 . 007 (better in all of them). The tree selects the initial intensity alone, with a single split at 0 . 18 . Within this band, the senior partners of HI dyads had published less (median 7 co-authored publications, compared with 13 ; rankbiserial r = − 0 . 27 ) and in smaller teams ( r = − 0 . 22 ). The HI dyads began earlier (median 1998, compared with 2002; r = − 0 . 23 ), and neither partner had prior co-authored output more often ( 12 . 1% , compared with 3 . 7% ). (a) Characteristics and year (b) Without output-based characteristics (c) Characteristics without the year Figure 19: Permutation importance of the characteristics in the trees selected by cross-validation, measured as the drop in the balanced accuracy on the test set. Characteristics with zero importance are omitted. Figure 20: Coefficients of the core set of characteristics for following MI or HI, across dyads (blue) and within the same senior partner (red), with 95% confidence intervals. Table 8: Out-of-sample R for the rank of the window intensity, by set of predictors, with ordinary least squares (OLS) and gradient boosting. Years 1–4 Years 5–9 Years 10–14 Predictors OLS Boosting OLS Boosting OLS Boosting Dyads 144,668 106,304 64,021 Initial intensity 0.523 0.533 0.248 0.251 0.028 0.026 Prior output 0.211 0.222 0.109 0.112 0.016 0.016 Characteristics + year 0.435 0.492 0.221 0.252 0.030 0.049 Initial intensity + characteristics + year 0.574 0.601 0.272 0.288 0.036 0.053 (a) Shares of the patterns (b) Number of dyads Figure 21: Shares of the lifecycle patterns by the initial intensity (a) and the number of dyads in each bin (b). The dashed lines mark the bands of the initial intensity. (a) Years 1–4: ρ = 0 . 73 ( 0 . 89 ) (b) Years 5–9: ρ = 0 . 50 ( 0 . 85 ) (c) Years 10–14: ρ = 0 . 17 ( 0 . 81 ) Figure 22: Band of the initial intensity (rows) against the band of the window intensity (columns), in percent of each row (“none”: no co-authored publication in the window). ρ : Spearman’s correlation of the initial intensity with the window intensity and, in parentheses, with the cumulative intensity."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R1",
+   "reference": "Tianqi Chen and Carlos Guestrin. XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , 2016."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R2",
+   "reference": "Ke Cheng, Linzhi Peng, Pengyang Wang, Junchen Ye, Leilei Sun, and Bowen Du. DyGKT: Dynamic graph learning for knowledge tracing. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD) , pages 409–420, 2024. doi: 10.1145/3637528.3671773."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R3",
+   "reference": "Youngduck Choi, Youngnam Lee, Dongmin Shin, Junghyun Cho, Seoyon Park, Seewoo Lee, Jineon Baek, Chan Bae, Byungsoo Kim, and Jaewe Heo. EdNet: A large-scale hierarchical dataset in education. In Artificial Intelligence in Education (AIED) , 2020."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R4",
+   "reference": "Tomáš Effenberger and Radek Pelánek. Impact of methodological choices on the evaluation of student models. In Artificial Intelligence in Education (AIED) , volume 12163 of LNCS , pages 153–164, 2020."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R5",
+   "reference": "Mingyu Feng, Neil Heffernan, and Kenneth Koedinger. Addressing the assessment challenge with an online system that tutors as it assesses. User Modeling and User-Adapted Interaction , 19(3):243–266, 2009."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R6",
+   "reference": "Josh Gardner, Yuming Yang, Ryan S. Baker, and Christopher Brooks. Enabling end-to-end machine learning replicability: A case study in educational data mining. 2nd Reproducibility in Machine Learning Workshop at ICML, 2018."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R7",
+   "reference": "Théophile Gervet, Ken Koedinger, Jeff Schneider, and Tom Mitchell. When is deep learning the best approach to knowledge tracing? Journal of Educational Data Mining , 12(3):31–54, 2020."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R8",
+   "reference": "Aritra Ghosh, Neil Heffernan, and Andrew S. Lan. Context-aware attentive knowledge tracing. In Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining , 2020."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R9",
+   "reference": "Danil Gusak, Anna Volodkevich, Anton Klenitskiy, Alexey Vasilev, and Evgeny Frolov. Time to split: Exploring data splitting strategies for offline evaluation of sequential recommenders. In Proceedings of the 19th ACM Conference on Recommender Systems , 2025. arXiv:2507.16289."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R10",
+   "reference": "Shuyan Huang, Zitao Liu, Xiangyu Zhao, Weiqi Luo, and Jian Weng. Towards robust knowledge tracing models via k-sparse attention. In Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval , 2023."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R11",
+   "reference": "Youssef Jdidou. Learning the platform, not the learner: Sequencing shortcuts in the offline evaluation of educational recommender systems and LLM rankers, 2026. arXiv:2611.33240."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R12",
+   "reference": "Yitong Ji, Aixin Sun, Jie Zhang, and Chenliang Li. A critical study on data leakage in recommender system offline evaluation. ACM Transactions on Information Systems , 41(3), 2023."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R13",
+   "reference": "Lennart Justen, Kilian Müller, Marco Niemann, and Jörg Becker. No time like the present: Effects of language change on automated comment moderation. In IEEE 24th Conference on Business Informatics (CBI) , pages 40–50, 2022."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R14",
+   "reference": "Sayash Kapoor and Arvind Narayanan. Leakage and the reproducibility crisis in machinelearning-based science. Patterns , 4(9):100804, 2023."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R15",
+   "reference": "Angeliki Lazaridou, Adhiguna Kuncoro, Elena Gribovskaya, Devang Agrawal, Adam Liska, Tayfun Terzi, Mai Gimenez, Cyprien de Masson d’Autume, Tomas Kocisky, Sebastian Ruder, Dani Yogatama, Kris Cao, Susannah Young, and Phil Blunsom. Mind the gap: Assessing temporal generalization in neural language models. In Advances in Neural Information Processing Systems (NeurIPS) , 2021."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R16",
+   "reference": "Huy Hoang Le, Yang Liu, Alan Medlar, and Dorota Glowacka. Don’t get ahead of yourself: A critical study on data leakage in offline evaluation of sequential recommenders. In Proceedings of the 19th ACM Conference on Recommender Systems (RecSys) , pages 1164–1168, 2025. doi: 10.1145/3705328.3759329."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R17",
+   "reference": "Morgan Lee, Artem Frenk, Eamon Worden, Karish Gupta, Thinh Pham, Ethan Croteau, and Neil Heffernan. Investigating the robustness of knowledge tracing models in the presence of student concept drift, 2025. arXiv:2511.00704."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R18",
+   "reference": "Morgan P. Lee, Ethan Croteau, Ashish Gurung, Anthony F. Botelho, and Neil T. Heffernan. Knowledge tracing over time: A longitudinal analysis. In Proceedings of the 16th International Conference on Educational Data Mining (EDM) , pages 296–301, 2023."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R19",
+   "reference": "Hengyu Liu, Yushuai Li, Minghe Yu, Tiancheng Zhang, Ge Yu, Torben Bach Pedersen, Kristian Torp, Christian S. Jensen, and Tianyi Li. Advancing knowledge tracing by exploring follow-up performance trends, 2025. arXiv:2508.08019."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R20",
+   "reference": "Zitao Liu, Qiongqiong Liu, Jiahao Chen, Shuyan Huang, Jiliang Tang, and Weiqi Luo. pyKT: A python library to benchmark deep learning based knowledge tracing models. In Advances in Neural Information Processing Systems, Datasets and Benchmarks Track , 2022."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R21",
+   "reference": "Zitao Liu, Qiongqiong Liu, Jiahao Chen, Shuyan Huang, and Weiqi Luo. simpleKT: A simple but tough-to-beat baseline for knowledge tracing. In International Conference on Learning Representations , 2023."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R22",
+   "reference": "Ting Long, Jiarui Qin, Jian Shen, Weinan Zhang, Wei Xia, Ruiming Tang, Xiuqiang He, and Yong Yu. Improving knowledge tracing with collaborative information. In Proceedings of the 15th ACM International Conference on Web Search and Data Mining , 2022."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R23",
+   "reference": "Mehrnoush Mohammadi, Kamal Berahmand, Mohammad Morsali, Shazia Sadiq, Wojtek Tomaszewski, and Hassan Khosravi. CaRe-KT: Continuity-aware retrieval-augmented reasoning for knowledge tracing, 2026. arXiv:2611.03744."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R24",
+   "reference": "Jaclyn Ocumpaugh, Ryan S. Baker, Sujith Gowda, Neil Heffernan, and Cristina Heffernan. Population validity for educational data mining models: A case study in affect detection. British Journal of Educational Technology , 45(3):487–501, 2014."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R25",
+   "reference": "Chaofan Pan, Yifei Wen, Xiangkun Wang, Xuemei Cao, and Xin Yang. Beyond closed vocabularies: A benchmark for continual knowledge tracing, 2026. arXiv:2612.14457."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R26",
+   "reference": "Zachary A. Pardos, Qing Yang Wang, and Shubhendu Trivedi. The real world significance of performance prediction. In Proceedings of the 5th International Conference on Educational Data Mining , pages 192–195, 2012."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R27",
+   "reference": "Radek Pelánek. The details matter: Methodological nuances in the evaluation of student models. User Modeling and User-Adapted Interaction , 28(3):207–235, 2018. doi: 10.1007/ s11257-018-9204-y."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R28",
+   "reference": "Chris Piech, Jonathan Bassen, Jonathan Huang, Surya Ganguli, Mehran Sahami, Leonidas J. Guibas, and Jascha Sohl-Dickstein. Deep knowledge tracing. In Advances in Neural Information Processing Systems , 2015."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R29",
+   "reference": "Devis Wawan Saputra. When knowledge-tracing rankings depend on available history: A source-correction and matched-information audit on ASSISTments 2009 and 2015, 2026. arXiv:2611.32489."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R30",
+   "reference": "Robin Schmucker, Jingbo Wang, Shijia Hu, and Tom Mitchell. Assessing the performance of online students – new data, new approaches, improved accuracy. Journal of Educational Data Mining , 14(1):1–45, 2022."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R31",
+   "reference": "Anders Søgaard, Sebastian Ebert, Jasmijn Bastings, and Katja Filippova. We need to talk about random splits. In Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics (EACL) , 2021."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R32",
+   "reference": "Shashank Sonkar, Andrew E. Waters, Andrew S. Lan, Phillip J. Grimaldi, and Richard G. Baraniuk. qDKT: Question-centric deep knowledge tracing. In Proceedings of the 13th International Conference on Educational Data Mining , 2020."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R33",
+   "reference": "John Stamper, Alexandru Niculescu-Mizil, Steve Ritter, Geoffrey J. Gordon, and Kenneth R. Koedinger. Algebra I 2005-2006 and Bridge to Algebra 2006-2007. Development data sets from KDD Cup 2010 Educational Data Mining Challenge, 2010."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R34",
+   "reference": "Yutao Wang and Joseph E. Beck. Class vs. student in a Bayesian network student model. In Artificial Intelligence in Education (AIED) , volume 7926 of LNCS , pages 151–160, 2013."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R35",
+   "reference": "Zichao Wang, Angus Lamb, Evgeny Saveliev, Pashmina Cameron, Yordan Zaykov, José Miguel Hernández-Lobato, Richard E. Turner, Richard G. Baraniuk, Craig Barton, Simon Peyton Jones, Simon Woodhead, and Cheng Zhang. Instructions and guide for diagnostic questions: The NeurIPS 2020 education challenge, 2020. arXiv:2007.12061."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R36",
+   "reference": "Jacob Whitehill, Kiran Mohan, Daniel Seaton, Yigal Rosen, and Dustin Tingley. MOOC dropout prediction: How to measure accuracy? In Proceedings of the Fourth ACM Conference on Learning @ Scale (L@S) , pages 161–164, 2017."
+  },
+  {
+   "document_id": "B2",
+   "reference_number": "R37",
+   "reference": "Huaxiu Yao, Caroline Choi, Bochuan Cao, Yoonho Lee, Pang Wei Koh, and Chelsea Finn. Wild-Time: A benchmark of in-the-wild distribution shift over time. In Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track , 2022. A Analysis plan and changes (1) The plan’s primary contrast, the median across datasets of the difference between the probe’s gap and the mean gap of the sequence models, changes sign across datasets; the paper therefore reports the gap per model and dataset rather than as a pooled contrast between model families. (2) The pure-global arm was first built with folds assigned per row and was rebuilt with folds assigned per learner before the freeze. (3) Large-vocabulary qDKT runs use a smaller evaluation batch (memory only; evaluation is deterministic). (4) The three further benchmarks and Best-LR+ were added after the plan was written. (5) Before the frozen analysis was run, the analysis scripts preferred an older set of standard-split predictions for AKT and simpleKT, some of them trained for at most 40 epochs; they were changed so that every arm uses the same 200-epoch training template, before the frozen results were inspected. B One-sided audit of the probe Before the symmetric protocol above we ran a narrower audit (pre-registered; the numbers below are taken from its records and are not regenerated by the released table scripts): we restricted only the probe’s population tables to interactions before each prediction’s time block (“as-of” tables), leaving the comparators trained on the standard split. The probe’s lead over the strongest baseline then kept only 16% (ASSISTments 2017), 47% (Algebra 2005) and 38% (ASSISTments 2009) of its size. An amount-matched version of that audit showed that tables of the same size drawn from all times recover 52%, 23% and 9% of the loss, and that adding the interaction’s own time block recovers 72%, 40% and 33%. Read alone, this audit suggests that the probe’s advantage depends on future information. Under the symmetric protocol, where every model loses access to the future, the probe still has the highest AUC on every benchmark, tied with Best-LR+ on ASSISTments 2009. Future-information audits should therefore restrict every compared model in the same way; the size of a one-sided audit says little about a comparison. C Confirmatory hypotheses for the extended study The following results had not been analysed when this version was written, and the frozen analyses behind this version exclude them: the models DKT, SAKT and DTransformer (pyKT implementations), qDKT with a knowledge-component back-off for unseen items, and CoKT (our re-implementation); the benchmarks Junyi 2015 and Slepemapy; and the cut-offs q = 0 . 5 and 0 . 9. Short smoke tests of the new models on one fold printed test AUCs; they were not used for any choice. The extended study will analyse them with the scripts used here (SHA- 256 prefixes: gt_analyze3.py 67b761f23e13ba78 , p1_rank_horizon.py 84a2acc37b45448f , school_summary.py 044fc9289ade2be7 ), with only the lists of models, datasets and cut-offs extended. We state the following hypotheses in advance; each will be reported whether or not it holds. H1 For each new model, the gap S − PG on post- T interactions ( q = 0 . 7) is positive with a 95% interval excluding zero on at least four of the five main benchmarks. H2 On Junyi 2015 and Slepemapy, the gap S − G is positive with an interval excluding zero for every model. H3 Across all models and benchmarks, the later-time part R − G exceeds the less-data part S − R in a majority of model–benchmark pairs. H4 Restricted to items with at least ten occurrences in the G arm’s training rows, the gap S − G is positive with an interval excluding zero on ASSISTments 2017 and NeurIPS tasks 3–4 for every model. H5 Pooled over the cut-offs q = 0 . 5 , . . . , 0 . 9, the gap on interactions in the first seven days after the cut-off is positive with an interval excluding zero on ASSISTments 2017; for the other benchmarks we make no directional prediction and report all. H6 A pair of models counts as flipped only if its paired AUC difference has opposite signs under S and PG and both 95% intervals exclude zero. On NeurIPS tasks 3–4, Best-LR+ is above qDKT under PG by this criterion, and this also holds against qDKT with knowledgecomponent back-off. D Robustness details Table 8 repeats the main comparison at cut-offs q = 0 . 6 and 0 . 8. Across the three cut-offs the gap ranges from − 0.6 to 13.8 points, and all but one of the 75 model–benchmark–cut-off gaps are positive. Per-arm and per-fold numbers for q = 0 . 6, 0 . 7 and 0 . 8 and for the prefix, pure-global and validation-cut arms are in the released results files. Table 8: Gap S − G (AUC × 100) at three cut-offs: the probe with its 95% two-level bootstrap interval, then the range over the sequence models (number of models with complete runs at the freeze in brackets). Dataset q = 0 . 6 q = 0 . 7 q = 0 . 8 AS2017 Probe +8.55 [+8.05, +9.10] +4.62 [+4.13, +5.12] +2.37 [+1.96, +2.74] Sequence models +7.46 to +13.80 (4) +4.22 to +7.21 (4) +2.39 to +4.84 (4) NIPS34 Probe +3.96 [+3.59, +4.40] +2.43 [+2.15, +2.82] +2.30 [+1.97, +2.69] Sequence models +5.30 to +9.03 (4) +3.57 to +6.50 (4) +2.57 to +5.95 (4) AS2009 Probe +4.13 [+3.15, +5.10] +4.75 [+3.65, +5.85] +6.72 [+5.41, +8.05] Sequence models +3.05 to +4.44 (4) +1.46 to +3.80 (4) − 0.63 to +4.12 (4) EdNet Probe +2.79 [+2.25, +3.39] +3.21 [+2.53, +4.46] +3.98 [+2.77, +6.65] Sequence models +1.66 to +2.22 (4) +1.31 to +2.00 (4) +1.02 to +1.36 (4) Algebra05 Probe +0.71 [+0.57, +0.86] +0.52 [+0.35, +0.69] +0.25 [+0.09, +0.38] Sequence models +0.86 to +1.57 (4) +0.60 to +1.19 (4) +0.27 to +0.59 (4)"
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R1",
+   "reference": "Aky ¨ urek, E., Schuurmans, D., Andreas, J., Ma, T., and Zhou, D. (2023). What learning algorithm is incontext learning? investigations with linear models. In The Eleventh International Conference on Learning Representations ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R2",
+   "reference": "Andersen, P. K., Borgan, Ø., Gill, R. D., and Keiding, N. (1993). Statistical Models Based on Counting Processes . Springer, New York."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R3",
+   "reference": "Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., and Zrnic, T. (2023). Prediction-powered inference. Science , 382(6671):669–674."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R4",
+   "reference": "Angelopoulos, A. N., Duchi, J. C., and Zrnic, T. (2026). PPI++: Efficient prediction-powered inference. The Annals of Applied Statistics , 20(3):2235–2252."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R5",
+   "reference": "Bang, H. and Robins, J. M. (2005). Doubly robust estimation in missing data and causal inference models. Biometrics , 61(4):962–973."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R6",
+   "reference": "Beran, R. (1981). Nonparametric regression with randomly censored survival data. Technical report, University of California, Berkeley. Bj ¨ ornsson, B., Borrebaeck, C., Elander, N., Gasslander, T., Gawel, D. R., Gustafsson, M., J ¨ ornsten, R., Lee, E. J., Li, X., Lilja, S., Mart´ ınez-Enguita, D., Matussek, A., Sandstr ¨ om, P., Sch¨ afer, S., Stenmarker, M., Sun, X. F., Sysoev, O., Zhang, H., Benson, M., and Swedish Digital Twin Consortium (2019). Digital twins to personalize medicine. Genome Med. , 12(1):4."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R7",
+   "reference": "Blankemeier, L., Kumar, A., Cohen, J. P., Liu, J., Liu, L., Van Veen, D., Gardezi, S. J. S., Yu, H., Paschali, M., Chen, Z., Delbrouck, J.-B., Reis, E., Holland, R., Truyts, C., Bluethgen, C., Wu, Y., Lian, L., Jensen, M. E. K., Ostmeier, S., Varma, M., Valanarasu, J. M. J., Fang, Z., Huo, Z., Nabulsi, Z., Ardila, D., Weng, W.-H., Junior, E. A., Ahuja, N., Fries, J., Shah, N. H., Zaharchuk, G., Willis, M., Yala, A., Johnston, A., Boutin, R. D., Wentland, A., Langlotz, C. P., Hom, J., Gatidis, S., and Chaudhari, A. S. (2026). Merlin: a computed tomography vision-language foundation model and dataset. Nature , 652(8112):1318–1328."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R8",
+   "reference": "Breidt, F. J. and Opsomer, J. D. (2017). Model-assisted survey estimation with modern prediction techniques. Stat. Sci. , 32(2):190–205."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R9",
+   "reference": "Breslow, N. and Crowley, J. (1974). A large sample study of the life table and product limit estimates under random censorship. The Annals of Statistics , 2(3):437–453."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R10",
+   "reference": "Brookmeyer, R. and Crowley, J. (1982). A confidence interval for the median survival time. Biometrics , 38(1):29–41."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R11",
+   "reference": "Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., and Amodei, D. (2020). Language models are few-shot learners. In Larochelle, H., Ranzato, M., Hadsell, R., Balcan, M., and Lin, H., editors, Advances in Neural Information Processing Systems , volume 33, pages 1877–1901. Curran Associates, Inc."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R12",
+   "reference": "Bruynseels, K., Santoni de Sio, F., and van den Hoven, J. (2018). Digital twins in health care: Ethical implications of an emerging engineering paradigm. Front. Genet. , 9:31. B ¨ ohm, S., Purucker, L., Hutter, F., and Schlosser, P. (2026). SurvPFN: Towards foundation models for survival predictions. arXiv [cs.LG] . Cancer Genome Atlas Research Network (2012). Comprehensive molecular portraits of human breast tumours. Nature , 490(7418):61–70. Cancer Genome Atlas Research Network (2013). Comprehensive molecular characterization of clear cell renal cell carcinoma. Nature , 499(7456):43–49. Cancer Genome Atlas Research Network (2014). Comprehensive molecular profiling of lung adenocarcinoma. Nature , 511(7511):543–550. Cancer Genome Atlas Research Network, Weinstein, J. N., Collisson, E. A., Mills, G. B., Shaw, K. R. M., Ozenberger, B. A., Ellrott, K., Shmulevich, I., Sander, C., and Stuart, J. M. (2013). The cancer genome atlas pan-cancer analysis project. Nat. Genet. , 45(10):1113–1120."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R13",
+   "reference": "Carlson, J. and Dell, M. (2025). A unifying framework for robust and efficient inference with unstructured data. arXiv [econ.EM] . arXiv:2505.00282 [econ.EM]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R14",
+   "reference": "Cassel, C. M., S¨ arndal, C. E., and Wretman, J. H. (1976). Some results on generalized difference estimation and generalized regression estimation for finite populations. Biometrika , 63(3):615–620."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R15",
+   "reference": "Chakrabortty, A. and Cai, T. (2018). Efficient and adaptive linear regression in semi-supervised settings. Ann. Stat. , 46(4):1541–1572."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R16",
+   "reference": "Chen, R. J., Ding, T., Lu, M. Y., Williamson, D. F. K., Jaume, G., Song, A. H., Chen, B., Zhang, A., Shao, D., Shaban, M., Williams, M., Oldenburg, L., Weishaupt, L. L., Wang, J. J., Vaidya, A., Le, L. P., Gerber, G., Sahai, S., Williams, W., and Mahmood, F. (2024). Towards a general-purpose foundation model for computational pathology. Nat. Med. , 30(3):850–862."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R17",
+   "reference": "Chen, R. J., Lu, M. Y., Wang, J., Williamson, D. F. K., Rodig, S. J., Lindeman, N. I., and Mahmood, F. (2022a). Pathomic fusion: An integrated framework for fusing histopathology and genomic features for cancer diagnosis and prognosis. IEEE Trans. Med. Imaging , 41(4):757–770."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R18",
+   "reference": "Chen, R. J., Lu, M. Y., Weng, W.-H., Chen, T. Y., Williamson, D. F. K., Manz, T., Shady, M., and Mahmood, F. (2021). Multimodal co-attention transformer for survival prediction in gigapixel whole slide images. In 2021 IEEE/CVF International Conference on Computer Vision (ICCV) , pages 3995–4005. IEEE."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R19",
+   "reference": "Chen, R. J., Lu, M. Y., Williamson, D. F. K., Chen, T. Y., Lipkova, J., Noor, Z., Shaban, M., Shady, M., Williams, M., Joo, B., and Mahmood, F. (2022b). Pan-cancer integrative histology-genomic analysis via multimodal deep learning. Cancer Cell , 40(8):865–878.e6."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R20",
+   "reference": "Chen, X., McCormick, T., Mukherjee, B., and Wu, Z. (2025). A unified framework for inference with general missingness patterns and machine learning imputation. arXiv [stat.ME] . arXiv:2508.15162 [stat.ME]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R21",
+   "reference": "Chernozhukov, V., Fernandez-Val, I., and Galichon, A. (2009). Improving point and interval estimators of monotone functions by rearrangement. Biometrika , 96(3):559–575."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R22",
+   "reference": "Ching, T., Zhu, X., and Garmire, L. X. (2018). Cox-nnet: An artificial neural network method for prognosis prediction of high-throughput omics data. PLoS Comput. Biol. , 14(4):e1006076."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R23",
+   "reference": "Corral-Acero, J., Margara, F., Marciniak, M., Rodero, C., Loncaric, F., Feng, Y., Gilbert, A., Fernandes, J. F., Bukhari, H. A., Wajdan, A., Martinez, M. V., Santos, M. S., Shamohammdi, M., Luo, H., Westphal, P., Leeson, P., DiAchille, P., Gurev, V., Mayr, M., Geris, L., Pathmanathan, P., Morrison, T., Cornelussen, R., Prinzen, F., Delhaas, T., Doltra, A., Sitges, M., Vigmond, E. J., Zacur, E., Grau, V., Rodriguez, B., Remme, E. W., Niederer, S., Mortier, P., McLeod, K., Potse, M., Pueyo, E., Bueno-Orovio, A., and Lamata, P. (2020). The ’digital twin’ to enable the vision of precision cardiology. Eur. Heart J. , 41(48):4556–4564."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R24",
+   "reference": "Cox, D. R. (1972). Regression models and life-tables. J. R. Stat. Soc. Series B Stat. Methodol. , 34(2):187–202."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R25",
+   "reference": "Dabrowska, D. M. (1987). Non-parametric regression with censored survival time data. Scandinavian Journal of Statistics , 14(3):181–197."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R26",
+   "reference": "Ding, T., Wagner, S. J., Song, A. H., Chen, R. J., Lu, M. Y., Zhang, A., Vaidya, A. J., Jaume, G., Shaban, M., Kim, A., Williamson, D. F. K., Robertson, H., Chen, B., Almagro-P´ erez, C., Doucet, P., Sahai, S., Chen, C., Chen, C. S., Komura, D., Kawabe, A., Ochi, M., Sato, S., Yokose, T., Miyagi, Y., Ishikawa, S., Gerber, G., Peng, T., Le, L. P., and Mahmood, F. (2025). A multimodal whole-slide foundation model for pathology. Nat. Med. , 31(11):3749–3761."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R27",
+   "reference": "Drysdale, E. (2022). SurvSet: An open-source time-to-event dataset repository. arXiv [stat.ML] . arXiv:2203.03094 [stat.ML]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R28",
+   "reference": "Fogel, D. B. (2018). Factors associated with clinical trials that fail and opportunities for improving the likelihood of success: A review. Contemp. Clin. Trials Commun. , 11:156–164."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R29",
+   "reference": "Gan, F., Liang, W., and Zou, C. (2024). Prediction de-correlated inference: A safe approach for postprediction inference. Aust. N. Z. J. Stat. , 66(4):417–440. G´ elard, M., Richard, G., Pierrot, T., and Courn` ede, P.-H. (2025). Bulkrnabert: Cancer prognosis from bulk rna-seq based language models. In Hegselmann, S., Zhou, H., Healey, E., Chang, T., Ellington, C., Mhasawade, V., Tonekaboni, S., Argaw, P., and Zhang, H., editors, Proceedings of the 4th Machine Learning for Health Symposium , volume 259 of Proceedings of Machine Learning Research , pages 384–400. PMLR."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R30",
+   "reference": "Gill, R. D. (1983). Large sample behaviour of the product-limit estimator on the whole line. The Annals of Statistics , 11(1):49–58."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R31",
+   "reference": "Greenwood, M. (1926). The natural duration of cancer. Reports on Public Health and Medical Subjects , 33:1–26."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R32",
+   "reference": "Gronsbell, J., Gao, J., McCaw, Z. R., Shi, Y., and Cheng, D. (2024). Another look at statistical inference with machine learning-imputed data. arXiv:2411.19908 [stat.ML]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R33",
+   "reference": "Hollmann, N., M ¨ uller, S., Purucker, L., Krishnakumar, A., K ¨ orfer, M., Hoo, S. B., Schirrmeister, R. T., and Hutter, F. (2025). Accurate predictions on small data with a tabular foundation model. Nature , 637(8045):319–326."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R34",
+   "reference": "Ishwaran, H., Kogalur, U. B., Blackstone, E. H., and Lauer, M. S. (2008). Random survival forests. Ann. Appl. Stat. , 2(3):841–860."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R35",
+   "reference": "Ji, W., Lei, L., and Zrnic, T. (2026). Predictions as surrogates: Revisiting surrogate outcomes in the age of AI. Biometrika , page asag053."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R36",
+   "reference": "Jiang, L. Y., Liu, X. C., Nejatian, N. P., Nasir-Moin, M., Wang, D., Abidin, A., Eaton, K., Riina, H. A., Laufer, I., Punjabi, P., Miceli, M., Kim, N. C., Orillac, C., Schnurman, Z., Livia, C., Weiss, H., Kurland, D., Neifert, S., Dastagirzada, Y., Kondziolka, D., Cheung, A. T. M., Yang, G., Cao, M., Flores, M., Costa, A. B., Aphinyanaphongs, Y., Cho, K., and Oermann, E. K. (2023). Health system-scale language models are all-purpose prediction engines. Nature , 619(7969):357–362."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R37",
+   "reference": "Johnson, A., Bulgarelli, L., Pollard, T., Gow, B., Moody, B., Horng, S., Celi, L. A., and Mark, R. (2024a). MIMIC-IV. PhysioNet . Version 3.1."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R38",
+   "reference": "Johnson, A., Lungren, M., Peng, Y., Lu, Z., Mark, R., Berkowitz, S., and Horng, S. (2024b). MIMIC-CXR-JPG - chest radiographs with structured labels. PhysioNet . Version 2.1.0."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R39",
+   "reference": "Johnson, A. E. W., Bulgarelli, L., Shen, L., Gayles, A., Shammout, A., Horng, S., Pollard, T. J., Hao, S., Moody, B., Gow, B., Lehman, L.-W. H., Celi, L. A., and Mark, R. G. (2023). MIMIC-IV, a freely accessible electronic health record dataset. Sci. Data , 10(1):1."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R40",
+   "reference": "Johnson, A. E. W., Pollard, T. J., Greenbaum, N. R., Lungren, M. P., Deng, C.-Y., Peng, Y., Lu, Z., Mark, R. G., Berkowitz, S. J., and Horng, S. (2019). MIMIC-CXR-JPG, a large publicly available database of labeled chest radiographs. arXiv preprint arXiv:1901.07042 ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R41",
+   "reference": "Kalbfleisch, J. D. and Prentice, R. L. (2002). The statistical analysis of failure time data . Wiley Series in Probability and Statistics. John Wiley & Sons, Hoboken, NJ, 2 edition."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R42",
+   "reference": "Kallus, N. and Mao, X. (2025). On the role of surrogates in the efficient estimation of treatment effects with limited outcome data. J. R. Stat. Soc. Series B Stat. Methodol. , 87(2):480–509."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R43",
+   "reference": "Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. Journal of the American Statistical Association , 53(282):457–481."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R44",
+   "reference": "Katzman, J. L., Shaham, U., Cloninger, A., Bates, J., Jiang, T., and Kluger, Y. (2018). DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network. BMC Med. Res. Methodol. , 18(1):24."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R45",
+   "reference": "Kennedy, E. H. (2024). Semiparametric doubly robust targeted double machine learning: a review. Handbook of statistical methods for precision medicine , pages 207–236."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R46",
+   "reference": "Kluger, D. M., Lu, K., Zrnic, T., Wang, S., and Bates, S. (2025). Prediction-powered inference with imputed covariates and nonuniform sampling. arXiv:2501.18577 [stat.ME]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R47",
+   "reference": "Kvamme, H., Borgan, Ø., and Scheel, I. (2019). Time-to-event prediction with neural networks and Cox regression. J. Mach. Learn. Res. , 20(129):1–30."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R48",
+   "reference": "Laloux, L., Cizeau, P., Bouchaud, J.-P., and Potters, M. (1999). Noise dressing of financial correlation matrices. Phys. Rev. Lett. , 83(7):1467–1470."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R49",
+   "reference": "Lauer, M. S. and D’Agostino, Sr, R. B. (2013). The randomized registry trial–the next disruptive technology in clinical research? N. Engl. J. Med. , 369(17):1579–1581."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R50",
+   "reference": "Lee, C., Zame, W., Yoon, J., and Van der Schaar, M. (2018). DeepHit: A deep learning approach to survival analysis with competing risks. Proc. Conf. AAAI Artif. Intell. , 32(1)."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R51",
+   "reference": "Liu, J., Lichtenberg, T., Hoadley, K. A., Poisson, L. M., Lazar, A. J., Cherniack, A. D., Kovatich, A. J., Benz, C. C., Levine, D. A., Lee, A. V., Omberg, L., Wolf, D. M., Shriver, C. D., Thorsson, V., Cancer Genome Atlas Research Network, and Hu, H. (2018). An integrated TCGA pan-cancer clinical data resource to drive high-quality survival outcome analytics. Cell , 173(2):400–416.e11."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R52",
+   "reference": "Lu, X. and Tsiatis, A. A. (2008). Improving the efficiency of the log-rank test using auxiliary covariates. Biometrika , 95(3):679–694."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R53",
+   "reference": "Makarov, N., Bordukova, M., von Voithenberg, L., Pivel-Villanueva, E., Mielke, S., Wickes, J., Wang, H., Ma, M., Choi, K., Cho, K., Ra, S., Rodriguez-Esteban, R., Schmich, F., and Menden, M. (2026). TwinWeaver: An LLM-based foundation model framework for pan-cancer digital twins. In Proceedings of the 43rd International Conference on Machine Learning . PMLR. Marˇ cenko, V. A. and Pastur, L. A. (1967). Distribution of eigenvalues for some sets of random matrices. Math. USSR , 1(4):457–483."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R54",
+   "reference": "McDonald, A. M., Knight, R. C., Campbell, M. K., Entwistle, V. A., Grant, A. M., Cook, J. A., Elbourne, D. R., Francis, D., Garcia, J., Roberts, I., and Snowdon, C. (2006). What influences recruitment to randomised controlled trials? a review of trials funded by two UK funding agencies. Trials , 7(1):9."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R55",
+   "reference": "Miao, J., Miao, X., Wu, Y., Zhao, J., and Lu, Q. (2025). Assumption-lean and data-adaptive post-prediction inference. Journal of Machine Learning Research , 26(179):1–31."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R56",
+   "reference": "Murray, S. and Tsiatis, A. A. (1996). Nonparametric survival estimation using prognostic longitudinal covariates. Biometrics , pages 137–151. M ¨ uller, S., Hollmann, N., Arango, S. P., Grabocka, J., and Hutter, F. (2022). Transformers can do Bayesian inference. In International Conference on Learning Representations ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R57",
+   "reference": "Pocock, S. J. (1976). The combination of randomized and historical controls in clinical trials. J. Chronic Dis. , 29(3):175–188."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R58",
+   "reference": "Poirion, O. B., Jing, Z., Chaudhary, K., Huang, S., and Garmire, L. X. (2021). DeepProg: an ensemble of deep-learning and machine-learning models for prognosis prediction using multi-omics data. Genome Med. , 13(1):112."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R59",
+   "reference": "Pollard, T., Moody, B. E., Lehman, L.-w. H., Gow, B. J., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., and Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health , 1(8):792–795."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R60",
+   "reference": "Polsterl, S. (2020). scikit-survival: A library for time-to-event analysis built on top of scikit-learn. Journal of Machine Learning Research , 21(212):1–6."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R61",
+   "reference": "Poulet, P.-E., Tran, M., Tezenas du Montcel, S., Dubois, B., Durrleman, S., Jedynak, B., and Initiative, A. D. N. (2025). Prediction-powered inference for clinical trials: application to linear covariate adjustment. BMC Medical Research Methodology , 25(1):204."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R62",
+   "reference": "Prescott, R. J., Counsell, C. E., Gillespie, W. J., Grant, A. M., Russell, I. T., Kiauka, S., Colthart, I. R., Ross, S., Shepherd, S. M., and Russell, D. (1999). Factors that limit the quality, number and progress of randomised controlled trials. Health Technol. Assess. , 3(20):1–143. P´ erez-Garc´ ıa, F., Sharma, H., Bond-Taylor, S., Bouzid, K., Salvatelli, V., Ilse, M., Bannur, S., Castro, D. C., Schwaighofer, A., Lungren, M. P., Wetscherek, M. T., Codella, N., Hyland, S. L., Alvarez-Valle, J., and Oktay, O. (2025). Exploring scalable medical image encoders beyond text supervision. Nat. Mach. Intell. , 7(1):119–130."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R63",
+   "reference": "Qi, S.-a., Balazadeh, V., Cooper, M., Greiner, R., and Krishnan, R. G. (2026). SurvivalPFN: Amortizing survival prediction via in-context Bayesian inference. In The Fortieth Annual Conference on Neural Information Processing Systems ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R64",
+   "reference": "Ridgeway, G. (1999). The state of boosting. Computing Science and Statistics , 31:172–181."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R65",
+   "reference": "Robins, J. M. and Rotnitzky, A. (1992). Recovery of information and adjustment for dependent censoring using surrogate markers. In AIDS Epidemiology: Methodological Issues (Jewell, N. and Dietz, K. and Farewell, V., eds.), pages 297–331. Birkh¨ auser, Boston, MA."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R66",
+   "reference": "Robins, J. M., Rotnitzky, A., and Zhao, L. P. (1994). Estimation of regression coefficients when some regressors are not always observed. Journal of the American Statistical Association , 89(427):846–866."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R67",
+   "reference": "Rotnitzky, A. and Robins, J. M. (1995). Semiparametric regression estimation in the presence of dependent censoring. Biometrika , 82(4):805–820."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R68",
+   "reference": "Royston, P. and Parmar, M. K. B. (2013). Restricted mean survival time: an alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome. BMC Medical Research Methodology , 13:152."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R69",
+   "reference": "Sarndal, C.-E., Swensson, B., and Wretman, J. (2003). Model assisted survey sampling . Springer series in statistics. Springer, New York, NY."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R70",
+   "reference": "Satten, G. A. and Datta, S. (2001). The Kaplan-Meier estimator as an inverse-probability-of-censoring weighted average. Am. Stat. , 55(3):207–210."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R71",
+   "reference": "Scalbert, M., Saillard, C., Peeters, T., Gonzalez, L., Valter, D., Llinares-L ´ opez, F., Mariet, Z. E., and Jenatton, R. (2026). H-optimus-1: A foundation model for computational histopathology. Cancer Research , 86(8 Supplement):LB174. Meeting Abstract LB174."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R72",
+   "reference": "Steinberg, E., Fries, J. A., Xu, Y., and Shah, N. (2024). MOTOR: A time-to-event foundation model for structured medical records. In The Twelfth International Conference on Learning Representations ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R73",
+   "reference": "Testa, L., Xu, Q., Lei, J., and Roeder, K. (2025). Semiparametric semi-supervised learning for general targets under distribution shift and decaying overlap. arXiv [math.ST] . arXiv:2505.06452 [math.ST]."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R74",
+   "reference": "Tran, M., Poulet, P.-E., and Tezenas Du Montcel, S. (2026). Prediction-powered inference in clinical trials with survival outcomes. Preprint, HAL: hal-05623574."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R75",
+   "reference": "Tsiatis, A. A. (2006). Semiparametric theory and missing data . Springer."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R76",
+   "reference": "Tsiatis, A. A., Davidian, M., Zhang, M., and Lu, X. (2008). Covariate adjustment for two-sample treatment comparisons in randomized clinical trials: a principled yet flexible approach. Stat. Med. , 27(23):4658–4677. van der Laan, M. J. and Rubin, D. (2006). Targeted maximum likelihood learning. The International Journal of Biostatistics , 2(1). van der Vaart, A. W. and Wellner, J. A. (2023). Weak Convergence and Empirical Processes: With Applications to Statistics . Springer Series in Statistics. Springer, Cham, second edition."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R77",
+   "reference": "Viele, K., Berry, S., Neuenschwander, B., Amzal, B., Chen, F., Enas, N., Hobbs, B., Ibrahim, J. G., Kinnersley, N., Lindborg, S., Micallef, S., Roychoudhury, S., and Thompson, L. (2014). Use of historical control data for assessing treatment effects in clinical trials. Pharm. Stat. , 13(1):41–54."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R78",
+   "reference": "Vorontsov, E., Bozkurt, A., Casson, A., Shaikovski, G., Zelechowski, M., Severson, K., Zimmermann, E., Hall, J., Tenenholtz, N., Fusi, N., Yang, E., Mathieu, P., van Eck, A., Lee, D., Viret, J., Robert, E., Wang, Y. K., Kunz, J. D., Lee, M. C. H., Bernhard, J. H., Godrich, R. A., Oakley, G., Millar, E., Hanna, M., Wen, H., Retamero, J. A., Moye, W. A., Yousfi, R., Kanan, C., Klimstra, D. S., Rothrock, B., Liu, S., and Fuchs, T. J. (2024). A foundation model for clinical-grade computational pathology and rare cancers detection. Nat. Med. , 30(10):2924–2935."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R79",
+   "reference": "Wang, F.-a., Zhuang, Z., Gao, F., He, R., Zhang, S., Wang, L., Liu, J., and Li, Y. (2024a). Tmo-net: an explainable pretrained multi-omics model for multi-task learning in oncology. Genome biology , 25(1):149."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R80",
+   "reference": "Wang, X., Zhao, J., Marostica, E., Yuan, W., Jin, J., Zhang, J., Li, R., Tang, H., Wang, K., Li, Y., Wang, F., Peng, Y., Zhu, J., Zhang, J., Jackson, C. R., Zhang, J., Dillon, D., Lin, N. U., Sholl, L., Denize, T., Meredith, D., Ligon, K. L., Signoretti, S., Ogino, S., Golden, J. A., Nasrallah, M. P., Han, X., Yang, S., and Yu, K.-H. (2024b). A pathology foundation model for cancer diagnosis and prognosis prediction. Nature , 634(8035):970–978."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R81",
+   "reference": "Wornow, M., Thapa, R., Steinberg, E., Fries, J., and Shah, N. (2023). Ehrshot: An ehr benchmark for fewshot evaluation of foundation models. In Oh, A., Naumann, T., Globerson, A., Saenko, K., Hardt, M., and Levine, S., editors, Advances in Neural Information Processing Systems , volume 36, pages 67125–67137. Curran Associates, Inc."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R82",
+   "reference": "Xiang, J., Wang, X., Zhang, X., Xi, Y., Eweje, F., Chen, Y., Li, Y., Bergstrom, C., Gopaulchan, M., Kim, T., Yu, K.-H., Willens, S., Olguin, F. M., Nirschl, J. J., Neal, J., Diehn, M., Yang, S., and Li, R. (2025). A vision-language foundation model for precision oncology. Nature , 638(8051):769–778."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R83",
+   "reference": "Xu, H., Usuyama, N., Bagga, J., Zhang, S., Rao, R., Naumann, T., Wong, C., Gero, Z., Gonz´ alez, J., Gu, Y., Xu, Y., Wei, M., Wang, W., Ma, S., Wei, F., Yang, J., Li, C., Gao, J., Rosemon, J., Bower, T., Lee, S., Weerasinghe, R., Wright, B. J., Robicsek, A., Piening, B., Bifulco, C., Wang, S., and Poon, H. (2024). A whole-slide foundation model for digital pathology from real-world data. Nature , 630(8015):181–188."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R84",
+   "reference": "Zeng, D. (2004). Estimating marginal survival function by adjusting for dependent censoring using many covariates. The Annals of Statistics , 32(4):1533–1555."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R85",
+   "reference": "Zhang, A., Brown, L. D., and Cai, T. T. (2019). Semi-supervised inference: General theory and estimation of means. Ann. Stat. , 47(5):2538–2566."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R86",
+   "reference": "Zhang, M., Tsiatis, A. A., and Davidian, M. (2008). Improving efficiency of inferences in randomized clinical trials using auxiliary covariates. Biometrics , 64(3):707–715."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R87",
+   "reference": "Zhu, X., Yao, J., and Huang, J. (2016). Deep convolutional neural network for survival analysis with pathological images. In 2016 IEEE International Conference on Bioinformatics and Biomedicine (BIBM) , pages 544–"
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R88",
+   "reference": "Zrnic, T. and Cand` es, E. J. (2024). Cross-prediction-powered inference. Proceedings of the National Academy of Sciences , 121(15):e2322083121. A Variance reduction with perfect predictions of conditional survival functions ∑︁ n ˆ KM 1 Consider the setting without censoring, in which S ( t ) = 1 [ T i > t ] , and suppose the predictor n i =1 ˆ gives the true conditional survival functions, S X ( t ) = S X ( t ) = P ( T > t | X ) . Then the variance of the T | X ˆ PP labeled-cohort term of S ( t ) is (︄ )︄ (︄ )︄ n n n ∑︂ ∑︂ ∑︂ 1 1 1 ˆ KM Var S ( t ) − S X ( t ) = Var 1 [ T > t ] − S ( t ) i i X i n n n i =1 i =1 i =1 = Var ( 1 [ T > t ] − S X ( t )) n = (Var ( 1 [ T > t ]) + Var ( S X ( t )) − 2Cov ( 1 [ T > t ] , S X ( t ))) n where Cov ( 1 [ T > t ] , S ( t )) = E [ 1 [ T > t ] · S ( t )] − E [ 1 [ T > t ]] · E [ S ( t )] X X X = E [ E [ 1 [ T > t ] | X ] · S ( t )] − E [ E [ 1 [ T > t ] | X ] · E [ S ( t )]] X X 2 2 = E [ S X ( t ) ] − E [ S X ( t )] = Var( S ( t )) , X where the second equality follows by law of total expectation and definition of S X ( t ) , the third uses E [ 1 [ T > t ] | X ] = S X ( t ) , and the last follows from the definition of variance. Then the variance of the difference is less than that of the Kaplan-Meier estimator: (︄ )︄ n ∑︂ 1 1 KM ˆ Var S ( t ) − S ( t ) = (Var ( 1 [ T > t ]) + Var ( S ( t )) − 2Var( S ( t ))) X i X X n n i =1 = (Var ( 1 [ T > t ]) − Var( S X ( t ))) n < Var ( 1 [ T > t ]) n KM ˆ = Var( S ( t )) ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R89",
+   "reference": "Consequently, if the predictor gives the true conditional survival functions, our estimator will have lower variance than the Kaplan-Meier estimator. In practice, to the extent that the predictor provides good approximations of the true conditional survival functions, this reasoning holds. B Enforcing monotonicity and range The prediction-powered Kaplan-Meier (PP-KM) and cross-prediction-powered Kaplan-Meier (XPP-KM) estimators are not guaranteed to either be non-increasing or lie within [0 , 1] , two basic criteria of a valid survival function. However, in practice we do not typically see violations on real data, as the Kaplan- Meier estimator is both non-increasing and in [0 , 1] , and the PP-KM and XPP-KM estimators simply add a mean-zero term to it. Regardless, some lightweight post-processing of both estimators as follows can enforce both desiderata. Clipping and the log( − log) transformation do not affect the asymptotic validity of the pointwise confidence intervals. Rearrangement preserves uniform consistency on the evaluation grid (Chernozhukov et al., 2009) and, under the conditions of Corollary 1, leaves the pointwise intervals unchanged with probability going to one, so they remain asymptotically valid. ˆ PP ,λ 2"
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R90",
+   "reference": "For each time t , compute the point estimate, S ( t ) from Eq. (10), and variance estimate, σ ˆ ( t ) PP from Eq. (8). ˆ PP ,λ"
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R91",
+   "reference": "Clip S ( t ) to be in [0 , 1] . ˆ PP ,λ"
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R92",
+   "reference": "If S ( t ) ∈ (0 , 1) , then following the log( − Prentice, 2002), construct a confidence interval for ˆ PP ,λ 2 clipped S ( t ) and σ ˆ ( t ) : PP PP ,λ ˆ log( − log S ( t )) ± z then invert the lower and upper bounds using ˆ PP ,λ S ( t ) ∈ { 0 , 1 } , where the log( − log) transformation is undefined, set both bounds to conventional for log( − log) -transformed Greenwood intervals."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R93",
+   "reference": "To monotonize, sort the point estimates, lower bounds, and upper bounds over time separately, following Chernozhukov et al. (2009). C Power-tuning Fix t ∈ [0 , τ ] and λ ∈ R . Applying a similar decomposition as in the proof of Theorem 2 to the tuned estimator (10) we get √︃ N (︂ )︂ ∑︂ √ n 1 ˆ PP ,λ n S ( t ) − S ( t ) = λ √ N N i =1 where η i ( t ) = ϕ i ( t ) − λ The first sum is over the covariate-only cohort and the second over the labeled cohort, so the two are independent. The summands of the first are i.i.d. with mean zero and variance ˆ with mean zero and variance Var( ϕ ( t ) − λ S ( t )) , both finite by the boundedness arguments in the proof of X Theorem 2. Since n/N → p , the central limit theorem and Slutsky’s theorem give (︂ )︂ √ (︁ )︁ PP ,λ d 2 ˆ n S ( t ) − S ( t ) − → N 0 , σ ( t ) , PP ,λ Expanding the second term, using Var( ϕ ( t )) = 2 2 σ ( t ) = σ ( t ) − 2 λ Cov PP ,λ KM If σ ( t ) > 0 , this is a strictly convex quadratic in λ . Setting its derivative to zero gives the unique minimizer S ˆ Cov ⋆ λ ( t ) = and the minimal variance 2 2 σ ⋆ ( t ) = σ ( t ) − PP ,λ ( t ) KM Integrating Eq. (24) over [0 , τ ] , ∫︂ ∫︂ τ τ 2 2 V ( λ ) = σ ( t ) dt = σ ( t ) dt − 2 λ PP ,λ KM 0 0 log) -transformed Greenwood interval (Kalbfleisch and log( − log S ( t )) using the delta method with the √︄ σ ˆ ( t ) PP , 1 − α/ 2 ˆ PP ,λ 2 ˆ PP ,λ 2 n S ( t ) (log S ( t )) exp( − exp( · )) to get a confidence interval for S ( t ) . If ˆ PP ,λ S ( t ) , as is n (︂ )︂ ∑︂ ˆ ˆ S X ′ ( t ) − E [ S X ( t )] + √ η i ( t ) + o p (1) , i n i =1 (︂ )︂ ˆ ˆ S X ( t ) − E [ S ( t )] . i X σ ( t ) , and the η ( t ) are i.i.d. ˆ i S (︂ )︂ 2 2 2 ˆ σ ( t ) = p λ σ ( t ) + Var ϕ ( t ) − λ S ( t ) . PP ,λ ˆ X S σ ( t ) , KM (︂ )︂ 2 2 ˆ ϕ ( t ) , S ( t ) + (1 + p ) λ σ ( t ) . (24) X S ˆ (︂ )︂ ˆ ϕ ( t ) , S X ( t ) , (1 + p ) σ ( t ) ˆ S (︂ )︂ ˆ Cov ϕ ( t ) , S X ( t ) ≤ σ ( t ) . 2 KM (1 + p ) σ ( t ) ˆ S ∫︂ ∫︂ τ (︂ )︂ τ ˆ 2 2 Cov ϕ ( t ) , S ( t ) dt + (1 + p ) λ σ ( t ) dt, X ˆ S 0 0 ∫︁ τ which is strictly convex in λ provided σ ( t ) dt > 0 . Its unique minimizer is 0 S ˆ (︂ )︂ ∫︁ τ ˆ Cov ϕ ( t ) , S ( t ) dt X ⋆ λ = ∫︁ , τ (1 + p ) σ ( t ) dt 0 ˆ S and its minimal value is (︂ (︂ )︂ )︂ ∫︁ 2 τ ∫︂ ˆ ∫︂ τ Cov ϕ ( t ) , S τ X ( t ) dt ⋆ 2 2 V ( λ ) = σ ( t ) dt − ∫︁ ≤ σ ( t ) dt. KM τ 2 KM 0 (1 + p ) σ ( t ) dt 0 0 S ˆ ⋆ That is, with the global λ , the power-tuned estimator is at least as efficient as the Kaplan-Meier estimator in integrated asymptotic variance. 2 2 By Eq. (24), σ ⋆ ( t ) ≤ σ ( t ) if and only if PP ,λ KM [︂ ]︂ ⋆ ⋆ 2 ˆ λ (1 + p ) λ σ ( t ) − 2Cov( ϕ ( t ) , S ( t )) ≤ 0 . ˆ X S ⋆ ⋆ ⋆ ⋆ For λ ≥ 0 , this holds if and only if λ ≤ 2 λ ( t ) . Hence the global λ is no less efficient than the Kaplan- ⋆ Meier estimator at every time t at which the pointwise optimal value, λ ( t ) , is at least half the global value. D Extension to randomized two-arm trials Clinical trials often compare two arms, typically a new treatment against a control, rather than estimating a single survival function. The AI-powered Kaplan-Meier estimator extends naturally to this setting: randomization ensures that the two arms share the same covariate distribution, so a single covariate-only cohort drawn from this distribution can be used for both arms. The only new element is that the two armspecific estimators are no longer independent, because they share this cohort, which must be accounted for in the variance of any treatment-effect estimate. Let A i ∈ { 0 , 1 } denote randomized treatment assignment, with a = 0 for control and a = 1 for treatment, and let n a be the number of labeled individuals in arm a , so that n = n 0 + n 1 . Assume i.i.d. trial observations under simple randomization with both assignment probabilities positive. An independent covariate-only ′ ′ cohort X , . . . , X , is sampled i.i.d. from the trial covariate distribution; no treatment assignments or out- 1 N ˆ KM comes are required for these additional individuals. Let S ( t ) = P ( T > t | A = a ) and let S ( t ) denote a a the Kaplan-Meier estimator computed within arm a . As our target, we focus on the difference in survival probabilities at time t D ( t ) = S 1 ( t ) − S 0 ( t ) , because it is a simple, model-free contrast of the two marginal survival functions. We focus on D ( t ) for clarity of exposition, but the same construction yields inference for other contrasts, such as the survival ratio, the log cumulative hazard ratio, and the difference in restricted mean survival times. We first describe the extension with fixed predictors trained independently of the trial and covariateonly cohorts, as in Section 2. Suppose that the assumptions of Section 2 apply separately to each arm: ˆ T ⊥ ⊥ C | A = a , P ( Y ≥ τ | A = a ) > 0 , and t ↦ → S a,x ( t ) is non-increasing and takes values in [0 , 1] . Here ˆ S ( t ) is a fixed prediction of survival under treatment a given covariates x ; neither predictor needs to be a,x correctly specified. We condition throughout this fixed-predictor development on the predictors and the realized arm sizes. For a common weight λ ∈ R , define ⎧ ⎫ ⎨ N ⎬ ∑︂ ∑︂ 1 1 PP ,λ KM ˆ ˆ ˆ ˆ S ( t ) = S ( t ) + λ S ′ ( t ) − S ( t ) , a ∈ { 0 , 1 } . (25) a a a,X j a,X i ⎩ N n ⎭ a j =1 i : A i = a The term in braces has mean zero, because by randomization the covariates of arm a follow the trial covariate distribution, from which the covariate-only cohort is also drawn. The prediction-powered estimator of the survival difference is PP ,λ PP ,λ ˆ λ ˆ ˆ D ( t ) = S ( t ) − S ( t ) . 1 0 For fixed λ , as n 0 , n 1 , N → ∞ , uniform consistency on [0 , τ ] follows by the same argument as Theorem 1, applied separately to the two arms. Let ϕ a,i ( t ) denote the Kaplan-Meier influence function in Eq. (5), computed using the survival and censoring distributions in arm a , and write ϕ a ( t ) for a generic copy from that arm. The asymptotic variance (︂ )︂ √ λ ˆ of n D ( t ) − D ( t ) is (︂ )︂ 1 (︂ )︂ ∑︂ n n 2 2 ˆ ˆ ˆ σ ( t ) = λ Var S ( t ) − S ( t ) + Var ϕ ( t ) − λ S ( t ) , (26) D,λ 1 ,X 0 ,X a a,X N n a a =0 where the first variance is over X ∼ P X , and each variance in the sum is under the joint distribution within the corresponding arm. We note that the external-cohort term includes the covariance between the two predictions: (︂ )︂ (︂ )︂ (︂ )︂ (︂ )︂ ˆ ˆ ˆ ˆ ˆ ˆ Var S 1 ,X ( t ) − S 0 ,X ( t ) = Var S 1 ,X ( t ) + Var S 0 ,X ( t ) − 2Cov S 1 ,X ( t ) , S 0 ,X ( t ) ."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R94",
+   "reference": "Hence, simply adding the two arm-specific variance estimates of Section 2 is generally incorrect, because both arms use the same covariate-only cohort. To obtain Eq. (26), we applied the asymptotically linear representation in Eq. (4) within each arm and centered the prediction averages: [︂ {︂ }︂]︂ ∑︂ λ ˆ ˆ ˆ D ( t ) − D ( t ) = ϕ ( t ) − λ S ( t ) − E [ S ( t )] 1 ,i 1 ,X i 1 ,X n 1 i : A i =1 [︂ {︂ }︂]︂ ∑︂ ˆ ˆ − ϕ ( t ) − λ S ( t ) − E [ S ( t )] 0 ,i 0 ,X i 0 ,X n i : A i =0 N [︂ {︂ }︂]︂ ∑︂ λ − 1 / 2 ˆ ˆ ˆ ˆ + S ′ ( t ) − S ′ ( t ) − E S ( t ) − S ( t ) + o ( n ) . 1 ,X 0 ,X 1 ,X 0 ,X p j j N j =1 Conditional on the predictors and arm sizes, the three sums are independent and have mean zero. Suppose n , n , N → ∞ , the proportions n /n and n /n converge to positive limits, and n/N converges to 0 1 0 1 a finite limit, possibly zero. The summands are bounded under the arm-specific positivity assumptions."
+  },
+  {
+   "document_id": "B3",
+   "reference_number": "R95",
+   "reference": "Consequently, for fixed t ∈ [0 , τ ] , the central limit theorem gives (︂ )︂ √ ˆ λ n D ( t ) − D ( t ) d − → N (0 , 1) , σ D,λ ( t ) provided σ ( t ) converges to a positive limit. A consistent estimator of the scaled variance is D,λ (︂ )︂ 1 (︂ )︂ ∑︂ n n 2 2 ˆ︃ ˆ ˆ ˆ︃ ˆ ˆ σ ˆ ( t ) = λ Var S ′ ( t ) − S ′ ( t ) + Var ϕ ( t ) − λ S ( t ) , (27) D,λ N 1 ,X j 0 ,X j n a a,i a,X i N n a a =0 where the empirical variances in the sum use individuals in arm a only. The estimated influence functions ˆ ϕ ( t ) are obtained by the same plug-in construction as in Section 2, applied within each arm. A pointwise a,i asymptotic (1 − α ) confidence interval for D ( t ) is therefore √︄ σ ˆ ( t ) D,λ ˆ λ D ( t ) ± z . 1 − α/ 2 n As in Section 2.4, we choose a single weight for all times in [0 , τ ] to avoid estimating a separate weight ∫︁ τ at every time point. Expanding σ ( t ) dt as a quadratic in λ gives its minimizing weight 0 D,λ (︂ )︂ ∫︁ ∑︁ τ 1 n ˆ Cov ϕ a ( t ) , S a,X ( t ) dt 0 a =0 n a ⋆ λ = [︂ (︂ )︂ (︂ )︂]︂ , (28) ∫︁ ∑︁ τ 1 n ˆ ˆ n ˆ Var S 1 ,X ( t ) − S 0 ,X ( t ) + Var S a,X ( t ) dt 0 N a =0 n a when the denominator is positive. Since λ = 0 recovers the difference between the ordinary Kaplan-Meier estimators, ∫︂ ∫︂ ∫︂ τ τ 1 τ ∑︂ n 2 2 σ ⋆ ( t ) dt ≤ σ ( t ) dt = Var( ϕ ( t )) dt. D,λ D, 0 a n 0 0 a 0 a =0 This is an efficiency guarantee in integrated asymptotic variance, and it does not imply a variance reduction ⋆ at every individual time point. We estimate λ by replacing the covariances and variances in Eq. (28) with their empirical counterparts, using each labeled arm for its own covariance and variance, and the covariate-only cohort for the variance of the prediction difference, and then integrating over time. If the population denominator has a positive limit, these moment estimates and their time integrals are consistent: ⋆ ˆ ⋆ ⋆ ˆ ˆ λ λ − λ = o p (1) . Replacing λ by λ changes D ( t ) by the weight-estimation error multiplied by a mean-zero − 1 / 2 − 1 / 2 difference of prediction averages of order O p ( n ) . The resulting change is therefore o p ( n ) . Thus, ˆ the pointwise confidence interval remains asymptotically valid after substituting λ , provided the limiting scaled variance is positive. The integrated asymptotic efficiency guarantee is also retained. For cross-fitting, we partition each arm into K equal-sized folds, with K fixed, and train the models separately within each arm as in Section 3, which ensures that each arm’s predictions do not depend on ( k ) ˆ the other arm’s outcomes. Let S ( t ) be the model trained without fold k of arm a . In Eq. (25), we use the a,x fold-averaged prediction K ∑︂ avg ( k ) ˆ ˆ S ( t ) = S ( t ) a,x a,x K k =1 ( k ( i )) ˆ for each covariate-only individual and the out-of-fold prediction S ( t ) for each labeled individual, a,X i where k ( i ) is its fold within arm a . Under Assumption 5, applied separately within each arm for every t ∈ [0 , τ ] , the same asymptotically linear representation and pointwise inference hold with (1) ¯ ˆ S a,x ( t ) = E [ S ( t )] a,x in place of the fixed predictor, where the expectation is over its training sample and training randomness. The global optimal-weight formula likewise uses these expected predictors. In the empirical variance and weight estimates, we use out-of-fold predictions in all labeled-arm moments and fold-averaged predictions in the external-cohort variance of the prediction difference. The stability condition allows replacing the fitted predictions with their expected counterparts in these moments and their time integrals, as in Section 3. Although we have focused on the survival difference D ( t ) , the same construction supports other targets. PP ,λ PP ,λ ˆ ˆ The joint asymptotically linear representation of S ( t ) and S ( t ) , including the covariance induced 1 0 by the shared covariate-only cohort, yields inference for other contrasts by the delta method, for example the survival ratio S 1 ( t ) /S 0 ( t ) or the log cumulative hazard ratio log {− log S 1 ( t ) } − log {− log S 0 ( t ) } , which equals the log hazard ratio under proportional hazards. Integrated contrasts, such as the difference in ∫︁ τ mean restricted mean survival times, { S 1 ( t ) − S 0 ( t ) } dt , also follow from the uniform linear expansion used for the RMST. E Extension to covariate-dependent censoring The results in the main text assume marginally independent censoring, T ⊥ ⊥ C . A more general setting allows the event and censoring times to both depend on the observed covariates while remaining conditionally independent: T ⊥ ⊥ C | X. Define the conditional censoring survival function − G ( t ) = P ( C > t | X = x ) , G ( t ) = P ( C ≥ t | X = x ) . x x Suppose that conditional positivity holds on [0 , τ ] : for some g > 0 , − inf G ( u ) ≥ g almost surely . X 0 u ∈ [0 ,τ ] Conditional independence then gives the inverse-probability-of-censoring identity (Robins and Rotnitzky, 1992; Rotnitzky and Robins, 1995) [︃ ⃓⃓⃓⃓ ]︃ ∆ E 1 [ Y ≤ t ] T, X = 1 [ T ≤ t ] . − G X ( Y ) Taking expectations therefore identifies the marginal event-time c.d.f.: [︃ ]︃ ∆ F ( t ) = E 1 [ Y ≤ t ] . − G X ( Y ) This identity suggests a natural extension of the prediction-powered construction. For each fold j , let ( j ) ( j ) ˆ ˆ G and S denote, respectively, conditional censoring and event-time survival models trained without x x fold I , and let j ( i ) denote the fold containing labeled individual i . A cross-fitted conditional-IPCW estimaj tor of the marginal survival function is n ∑︂ 1 ∆ IPCW i ˆ S ( t ) = 1 − 1 [ Y ≤ t ] . i ( j ( i )) − n ˆ G ( Y ) i =1 X i i ˆ IPCW Unlike the event-time predictions, the censoring model must be correct: S ( t ) is consistent for S ( t ) ˆ ( j ) provided that, for each fold j , G is uniformly consistent for the true conditional censoring survival func- ( j ) p ˆ − − tion on [0 , τ ] , sup | G ( u ) − G ( u ) | − → 0 , for example when the censoring model is well specified. u ∈ [0 ,τ ] X X ( j ( i )) − ˆ Together with conditional positivity, this also keeps the estimated weights 1 / G ( Y ) bounded with X i i probability going to one. This can be combined with the same prediction correction used in Eq. (15): {︄ }︄ N n ∑︂ ∑︂ 1 1 avg ( j ( i )) ˆ IPCW ˆ ˆ S ( t ) + λ S ′ ( t ) − S ( t ) . X X i N k n k =1 i =1 As in the main construction, the event-time predictions need not be correctly specified for the prediction correction to cancel, only the censoring model must be correct. When G X is estimated, its estimation error contributes to the first-order behavior of the estimator, so the influence function and variance estimator developed in the main text cannot be applied without modification. Cross-fitting avoids evaluating an observation with a censoring model trained on that same observation, but does not by itself remove sensitivity ˆ to errors in G X . A complete extension would derive the corresponding influence function and variance estimator and could use an augmented, orthogonal construction to provide greater robustness to flexible or misspecified censoring models. We leave this development to future work."
+  }
+ ]
+}
