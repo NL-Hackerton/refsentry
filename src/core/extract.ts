@@ -128,7 +128,8 @@ export function splitReferenceLines(lines: string[]): string[] {
     const line = rawLine.trim();
     if (!line) continue;
     const marker = line.match(/^(?:\[\d{1,3}\]|\d{1,3}\.)\s+(.*)$/);
-    const closes = /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim());
+    // A line ending in an initial ("Tom B.") is a wrapped author list, not the end of a reference.
+    const closes = /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim()) && !/(?:^|[\s,])[A-Z]\.$/.test(cur.trim());
     const opens = /^(?:[A-Z\u00C0-\u024F][\w'’\u00C0-\u024F-]+,\s|[A-Z][a-z\u00C0-\u024F'’-]+\s+(?:[A-Z]\.\s*)*[A-Z][a-z\u00C0-\u024F'’-]+[,.]|[A-Z]\.\s*(?:[A-Z]\.\s*)*[A-Z][a-z])/.test(line);
     if (marker) {
       flush();

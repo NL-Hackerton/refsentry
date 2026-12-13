@@ -105,6 +105,11 @@ export class Http {
     throw new SourceUnavailableError(host, lastReason);
   }
 
+  /** Forget recent host failures (user-initiated retry). */
+  resetBreaker(): void {
+    this.downUntil.clear();
+  }
+
   private async acquire(host: string): Promise<() => void> {
     let q = this.queues.get(host);
     if (!q) {

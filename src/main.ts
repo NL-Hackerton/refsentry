@@ -21,7 +21,7 @@ const STATUS: Record<Status, { label: string; cls: string; hint: string }> = {
 const FIELD_ICON: Record<FieldCheck['result'], string> = { match: '✓', partial: '≈', mismatch: '✗' };
 
 const cache = new LocalCache();
-const sources = new Sources({ http: new Http({ cache, perHost: 2, minIntervalMs: 120 }) });
+const http = new Http({ cache, perHost: 2, minIntervalMs: 120 });
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -99,11 +99,13 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </figure>
   <div class="cols">
     <div>
-      <h3>Search first, parse never</h3>
-      <p>Most checkers first split a citation into fields and then query a database. Parsing is where they fail:
-      odd styles, broken characters and missing punctuation produce wrong queries and false alarms. RefSentry sends
-      the <em>whole</em> citation to bibliographic search, then turns the question around: for each candidate record,
-      does its title, author list, year, volume and page range actually appear in the citation?</p>
+      <h3>Reverse verification</h3>
+      <p>RefSentry sends the <em>whole</em> citation to bibliographic search, then turns the question around: for each
+      candidate record, do its title, author list, year, volume and page range actually appear in the citation? The
+      decision never rests on how well a citation was parsed into fields.</p>
+      <h3>Sources checked where they live</h3>
+      <p>Models, datasets and repositories are looked up on Hugging Face and GitHub, and web pages, standards and
+      reports are set aside for a manual look. In the ablation this halves the false alarms.</p>
       <h3>Identifiers are cross-examined</h3>
       <p>A DOI or arXiv ID is resolved directly. If it exists but belongs to a different paper, or is a template
       like <code>arXiv:2305.XXXX</code>, that is reported as such — a common signature of generated text.</p>
@@ -184,7 +186,24 @@ function toReferences(text: string): string[] {
 
 // ---------- verification ----------
 let results: VerifyResult[] = [];
+let fromCache: boolean[] = [];
 let running = false;
+
+/** Check one reference with its own Sources view (shared HTTP client and cache) so cache use can be reported per item. */
+async function checkOne(raw: string, i: number): Promise<void> {
+  const sources = new Sources({ http });
+  try {
+    results[i] = await verifyReference(raw, { sources });
+  } catch (err) {
+    results[i] = {
+      raw, status: 'unverifiable', summary: `Check failed: ${err instanceof Error ? err.message : String(err)}`,
+      checks: [], considered: [], identifiers: { dois: [], arxiv: [], urls: [], huggingface: [], github: [] }, sourceErrors: ['internal'],
+    };
+  }
+  fromCache[i] = sources.stats.network === 0 && sources.stats.cached > 0;
+  $(`#ref-${i}`).outerHTML = renderResult(results[i], i);
+  renderSummary();
+}
 
 async function run() {
   if (running) return;
@@ -199,38 +218,41 @@ async function run() {
   $<HTMLButtonElement>('#run').disabled = true;
   const capped = refs.slice(0, MAX_REFS);
   results = new Array(capped.length);
+  fromCache = new Array(capped.length).fill(false);
   list.innerHTML = capped.map((r, i) => `<li class="ref pending" id="ref-${i}"><div class="raw">${esc(r)}</div><div class="verdict"><span class="badge grey">Checking…</span></div></li>`).join('');
   $('#summary').hidden = true;
   $('#export').hidden = true;
   const started = performance.now();
-  const hitsBefore = cache.hits;
   let done = 0;
   const queue = capped.map((r, i) => [r, i] as const);
   const worker = async () => {
     for (let item = queue.shift(); item; item = queue.shift()) {
-      const [raw, i] = item;
-      try {
-        results[i] = await verifyReference(raw, { sources });
-      } catch (err) {
-        results[i] = {
-          raw, status: 'unverifiable', summary: `Check failed: ${err instanceof Error ? err.message : String(err)}`,
-          checks: [], considered: [], identifiers: { dois: [], arxiv: [], urls: [], huggingface: [], github: [] }, sourceErrors: ['internal'],
-        };
-      }
-      $(`#ref-${i}`).outerHTML = renderResult(results[i], i);
+      await checkOne(item[0], item[1]);
       done++;
       status.textContent = `Checked ${done} of ${capped.length}…`;
-      renderSummary();
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
   const secs = ((performance.now() - started) / 1000).toFixed(1);
-  const cachedNote = cache.hits > hitsBefore ? ' Some answers came from this browser’s cache.' : '';
-  status.textContent = `Done in ${secs}s.${refs.length > MAX_REFS ? ` Only the first ${MAX_REFS} references were checked.` : ''}${cachedNote}`;
+  const paused = results.filter((r) => r.sourceErrors.length).length;
+  status.textContent =
+    `Done: ${capped.length} reference${capped.length === 1 ? '' : 's'} in ${secs}s.` +
+    (refs.length > MAX_REFS ? ` Only the first ${MAX_REFS} were checked.` : '') +
+    (paused ? ` ${paused} could not reach every source — use “Retry” on those cards.` : '');
   $('#export').hidden = false;
   running = false;
   $<HTMLButtonElement>('#run').disabled = false;
 }
+
+$('#results').addEventListener('click', (ev) => {
+  const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-retry]');
+  if (!btn) return;
+  const i = Number(btn.dataset.retry);
+  btn.disabled = true;
+  btn.textContent = 'Retrying…';
+  http.resetBreaker();
+  void checkOne(results[i].raw, i);
+});
 
 function renderSummary() {
   const counts: Record<Status, number> = { verified: 0, mismatch: 0, not_found: 0, unverifiable: 0 };
@@ -253,10 +275,13 @@ function renderResult(r: VerifyResult, i: number): string {
     : closest
       ? `<span class="muted">Closest record compared above:</span> <a href="${esc(closest.url)}" target="_blank" rel="noopener">${esc(closest.title)} ↗</a>`
       : '';
-  const errs = r.sourceErrors.length ? `<div class="muted small">Unreachable: ${esc(r.sourceErrors.join('; '))}</div>` : '';
+  const errs = r.sourceErrors.length
+    ? `<div class="muted small">Unreachable: ${esc(r.sourceErrors.join('; '))} <button class="retry" data-retry="${i}">Retry</button></div>`
+    : '';
+  const cached = fromCache[i] ? '<span class="tag" title="Answered from this browser’s 7-day cache">cached</span>' : '';
   return `<li class="ref ${st.cls}" id="ref-${i}">
     <div class="raw">${esc(r.raw)}</div>
-    <div class="verdict"><span class="badge ${st.cls}" title="${esc(st.hint)}">${st.label}</span> <span>${esc(r.summary)}</span></div>
+    <div class="verdict"><span class="badge ${st.cls}" title="${esc(st.hint)}">${st.label}</span> <span>${esc(r.summary)}</span>${cached}</div>
     ${checks ? `<ul class="fields">${checks}</ul>` : ''}
     <div class="links">${link}</div>${errs}
   </li>`;

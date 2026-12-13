@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Metrics } from './run';
+import { metrics, type Metrics } from './run';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const load = (name: string) => JSON.parse(readFileSync(join(here, 'results', name), 'utf8'));
@@ -16,10 +16,10 @@ interface RunSpec {
 
 const RUNS: RunSpec[] = [
   {
-    file: 'test-raw-b27833c.json',
+    file: 'heldout-v0.1.json',
     id: 'heldout',
     label: 'Held-out test (frozen v0.1)',
-    note: 'Document P3 (a NeurIPS 2025 paper). Rules were frozen at commit b27833c after tuning on P1–P2 only, then run once. This is the fair comparison.',
+    note: 'Document P3 (a NeurIPS 2025 paper). Rules were tuned on P1–P2 only, frozen at tag v0.1-frozen, then run once on P3. This is the fair comparison.',
   },
   {
     file: 'test-current.json',
@@ -59,6 +59,29 @@ if (existsSync(join(here, 'results/synthetic.json'))) {
   };
 }
 
+
+// Ablations on all 104 references. Every variant except "full engine" runs without the OpenAlex fallback, so each
+// variant is compared with "no OpenAlex fallback" and differs from it in exactly one switch.
+interface AblationRow {
+  variant: string;
+  change: string;
+  m: Metrics;
+}
+const ABLATIONS: [string, string, string][] = [
+  ['ablation-raw.json', 'Crossref + DataCite only (no OpenAlex fallback)', 'reference point for the rows below'],
+  ['ablation-parsed.json', 'query Crossref with the extracted title only', 'instead of the whole citation string'],
+  ['ablation-parsefirst.json', 'parse-first: extracted title only, compared with record title', 'instead of reverse verification against the whole citation'],
+  ['ablation-nons.json', 'no model/code/web-resource handling', 'Hugging Face, GitHub and "can\'t check" rules switched off'],
+];
+let ablation: AblationRow[] | undefined;
+if (ABLATIONS.every(([f]) => existsSync(join(here, 'results', f))) && existsSync(join(here, 'results/dev-current.json')) && existsSync(join(here, 'results/test-current.json'))) {
+  const dev = load('dev-current.json').refsentry.flag_mismatch_or_not_found as Metrics;
+  const test = load('test-current.json').refsentry.flag_mismatch_or_not_found as Metrics;
+  ablation = [
+    { variant: 'Full engine (with OpenAlex fallback)', change: 'P1–P3 combined, current engine', m: metrics({ tp: dev.tp + test.tp, fp: dev.fp + test.fp, fn: dev.fn + test.fn, tn: dev.tn + test.tn }) },
+    ...ABLATIONS.map(([f, variant, change]) => ({ variant, change, m: load(f).refsentry.flag_mismatch_or_not_found as Metrics })),
+  ];
+}
 let fresh;
 if (existsSync(join(here, 'results/gptzero-current.json'))) {
   const g = load('gptzero-current.json');
@@ -73,7 +96,7 @@ if (existsSync(join(here, 'results/gptzero-current.json'))) {
   };
 }
 
-const out = { generated: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh };
+const out = { generated: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh, ablation };
 writeFileSync(join(here, '../public/benchmark.json'), JSON.stringify(out));
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -94,6 +117,10 @@ if (synthetic) {
 }
 if (fresh) {
   md += `\n### Unseen fabricated references (GPTZero NeurIPS 2025 table)\n\n${fresh.note}\n\n| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |\n|---|---|---|---|---|---|\n| ${fresh.detected}/${fresh.n} | ${fresh.counts.not_found} | ${fresh.counts.mismatch} | ${fresh.counts.unverifiable} | ${fresh.counts.verified} | ${pct(fresh.rate)} (${ci(fresh.ci)}) |\n`;
+}
+if (ablation) {
+  md += `\n### Ablation (all 104 references)\n\nEach variant switches off one component. The rows below the reference point run without the OpenAlex fallback, like the reference point itself. P1–P2 were used for development and P3 for error analysis, so these are comparisons between variants, not unbiased estimates.\n\n| Variant | Change | Caught | False alarms | Recall | False-positive rate (95% CI) |\n|---|---|---|---|---|---|\n`;
+  for (const a of ablation) md += `| ${a.variant} | ${a.change} | ${a.m.tp}/${a.m.tp + a.m.fn} | ${a.m.fp}/${a.m.fp + a.m.tn} | ${pct(a.m.recall)} | ${pct(a.m.false_positive_rate)} (${ci(a.m.false_positive_rate_ci)}) |\n`;
 }
 writeFileSync(join(here, 'results/tables.md'), md);
 const benchDoc = join(here, '../BENCHMARK.md');

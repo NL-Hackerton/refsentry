@@ -18,5 +18,10 @@
   "dependencies": {
     "pdfjs-dist": "^6.5.438"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.1"
+  },
+  "description": "In-browser verification of bibliographic references against Crossref, DataCite, OpenAlex, Hugging Face and GitHub."
 }

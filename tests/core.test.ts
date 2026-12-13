@@ -132,3 +132,24 @@ describe('extraction', () => {
     expect(ref).toContain('https://doi.org/10.1000/x');
   });
 });
+
+describe('http resilience', () => {
+  test('a daily-quota 429 stops retries, pauses the host, and the reference is not called fabricated', async () => {
+    let calls = 0;
+    const http = new Http({
+      retries: 3,
+      fetchImpl: async () => {
+        calls++;
+        return new Response('quota', { status: 429, headers: { 'retry-after': '3600' } });
+      },
+    });
+    const sources = new Sources({ http });
+    const r = await verifyReference('A. Author. A paper that may or may not exist. In Proceedings of Something, 2024.', { sources });
+    expect(r.status).toBe('unverifiable');
+    expect(r.sourceErrors.length).toBeGreaterThan(0);
+    // One request per host before the breaker opens (Crossref search, then OpenAlex search).
+    expect(calls).toBeLessThanOrEqual(2);
+    http.resetBreaker();
+    await expect(http.getJson('https://api.crossref.org/works?query=x')).rejects.toThrow('quota');
+  });
+});

@@ -28,6 +28,7 @@ interface Summary {
   runs: Run[];
   synthetic?: { n: number; note: string; rows: { type: string; n: number; detected: number; rate: number; ci: [number, number] }[] };
   fresh?: { n: number; detected: number; rate: number; ci: [number, number]; note: string; counts: Record<string, number> };
+  ablation?: { variant: string; change: string; m: Metric }[];
 }
 
 const TOOL_NAMES: Record<string, string> = {
@@ -50,6 +51,7 @@ export async function renderBenchmark(root: HTMLElement): Promise<void> {
   root.dataset.ready = '1';
   root.innerHTML = `
     <h2>Benchmark</h2>
+    <p class="takeaway"><strong>In short:</strong> on the held-out document, the frozen first version caught 25 of 28 problematic references (89%; RefChecker and Hallucinator caught 26–27) and wrongly flagged 13 of 37 correct ones (35%; the tools with equal or higher recall flagged 17–24). The intervals overlap, so the difference is not established on one document. Later versions do better on the same data, which is no longer held-out; the unseen GPTZero set and the ablation below are the checks on that.</p>
     <p>Same engine as this page, run from Node on the public, manually verified dataset of
     <a href="https://doi.org/10.5281/zenodo.24762550" target="_blank" rel="noopener">Badalova &amp; Mayr (2026)</a>
     (104 references, 36 problematic), which also ships the outputs of six existing checkers. Lower false-positive
@@ -58,6 +60,7 @@ export async function renderBenchmark(root: HTMLElement): Promise<void> {
     <div class="runs">${data.runs.map((r, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-run="${i}">${r.label}</button>`).join('')}</div>
     <div id="bench-run"></div>
     ${data.fresh ? `<h3>Unseen fabricated references</h3><p>${data.fresh.note}</p><p class="big"><b>${data.fresh.detected} of ${data.fresh.n}</b> flagged (${pct(data.fresh.rate)}, 95% CI ${pct(data.fresh.ci[0])}–${pct(data.fresh.ci[1])}); ${data.fresh.counts.unverifiable ?? 0} marked “Can’t check automatically”, ${data.fresh.counts.verified ?? 0} passed as verified.</p>` : ''}
+    ${data.ablation ? renderAblation(data.ablation) : ''}
     ${data.synthetic ? renderSynthetic(data.synthetic) : ''}
     <p class="muted small">Generated ${data.generated}. Reproduce with <code>npm run bench</code>; raw per-reference results are in the repository.</p>`;
   const show = (i: number) => {
@@ -103,5 +106,13 @@ function renderSynthetic(s: NonNullable<Summary['synthetic']>): string {
   return `<h3>Controlled corruptions</h3><p>${s.note}</p>
     <table class="metrics"><thead><tr><th>Corruption</th><th>n</th><th>Flagged</th><th>Rate (95% CI)</th></tr></thead><tbody>
     ${s.rows.map((r) => `<tr><td>${r.type}</td><td>${r.n}</td><td>${r.detected}</td><td>${pct(r.rate)} (${pct(r.ci[0])}–${pct(r.ci[1])})</td></tr>`).join('')}
+    </tbody></table>`;
+}
+
+function renderAblation(rows: NonNullable<Summary['ablation']>): string {
+  return `<h3>What each component contributes</h3>
+    <p>All 104 references, one component switched off at a time. These references were used during development, so compare rows with each other rather than reading them as unbiased accuracy.</p>
+    <table class="metrics"><thead><tr><th>Variant</th><th>Change</th><th>Caught</th><th>False alarms</th><th>False-positive rate (95% CI)</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td>${r.variant}</td><td>${r.change}</td><td>${r.m.tp}/${r.m.tp + r.m.fn}</td><td>${r.m.fp}/${r.m.fp + r.m.tn}</td><td>${pct(r.m.false_positive_rate)} (${pct(r.m.false_positive_rate_ci[0])}–${pct(r.m.false_positive_rate_ci[1])})</td></tr>`).join('')}
     </tbody></table>`;
 }

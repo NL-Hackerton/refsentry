@@ -1,5 +1,5 @@
 import type { Candidate } from './types';
-import { Http } from './http';
+import { Http, type JsonResponse } from './http';
 import { escapeRe } from './text';
 
 const CROSSREF = 'https://api.crossref.org';
@@ -118,8 +118,17 @@ function dataciteToCandidate(d: Json): Candidate {
 
 export class Sources {
   private readonly cfg: SourceConfig;
+  /** Requests made through this instance, split by whether the cache answered them. */
+  readonly stats = { network: 0, cached: 0 };
   constructor(cfg: SourceConfig) {
     this.cfg = cfg;
+  }
+
+  private async get(url: string): Promise<JsonResponse> {
+    const res = await this.cfg.http.getJson(url);
+    if (res.cached) this.stats.cached++;
+    else this.stats.network++;
+    return res;
   }
 
   private mail(): string {
@@ -129,9 +138,9 @@ export class Sources {
   /** Resolve a DOI through Crossref, then DataCite. Returns null when neither registry knows it. */
   async byDoi(doi: string): Promise<Candidate | null> {
     const enc = encodeURIComponent(doi);
-    const cr = await this.cfg.http.getJson(`${CROSSREF}/works/${enc}?${this.mail().slice(1)}`);
+    const cr = await this.get(`${CROSSREF}/works/${enc}?${this.mail().slice(1)}`);
     if (cr.status === 200) return crossrefToCandidate((cr.body as Json).message, true);
-    const dc = await this.cfg.http.getJson(`${DATACITE}/dois/${enc}`);
+    const dc = await this.get(`${DATACITE}/dois/${enc}`);
     if (dc.status === 200) return dataciteToCandidate((dc.body as Json).data);
     return null;
   }
@@ -142,7 +151,7 @@ export class Sources {
 
   async searchCrossref(query: string, rows = 5): Promise<Candidate[]> {
     const q = encodeURIComponent(query.slice(0, 600));
-    const res = await this.cfg.http.getJson(
+    const res = await this.get(
       `${CROSSREF}/works?query.bibliographic=${q}&rows=${rows}&select=${CROSSREF_SELECT}${this.mail()}`,
     );
     if (res.status !== 200) return [];
@@ -152,7 +161,7 @@ export class Sources {
   async searchOpenAlex(query: string, rows = 5): Promise<Candidate[]> {
     // OpenAlex search ignores punctuation; strip characters that break its query parser.
     const q = encodeURIComponent(query.replace(/[:,()"“”?!|&]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300));
-    const res = await this.cfg.http.getJson(
+    const res = await this.get(
       `${OPENALEX}/works?search=${q}&per-page=${rows}&select=id,doi,display_name,publication_year,authorships,primary_location,biblio,type`,
     );
     if (res.status !== 200) return [];
@@ -163,7 +172,7 @@ export class Sources {
     const [kind, rest] = repo.startsWith('datasets/') || repo.startsWith('spaces/')
       ? [repo.split('/')[0], repo.split('/').slice(1).join('/')]
       : ['models', repo];
-    const res = await this.cfg.http.getJson(`https://huggingface.co/api/${kind}/${rest}`);
+    const res = await this.get(`https://huggingface.co/api/${kind}/${rest}`);
     if (res.status !== 200) return null;
     const b = res.body as Json;
     const created = b.createdAt ? new Date(b.createdAt).getUTCFullYear() : undefined;
@@ -180,7 +189,7 @@ export class Sources {
   }
 
   async github(repo: string): Promise<Candidate | null> {
-    const res = await this.cfg.http.getJson(`https://api.github.com/repos/${repo}`);
+    const res = await this.get(`https://api.github.com/repos/${repo}`);
     if (res.status !== 200) return null;
     const b = res.body as Json;
     return {

@@ -45,11 +45,11 @@ flowchart LR
   D --> E[Verdict + per-field evidence]
 ```
 
-- **Search first, parse never.** Parsing a citation into fields is where existing checkers break (odd styles, damaged characters, missing punctuation). RefSentry sends the whole citation string to Crossref's bibliographic search (and OpenAlex as a fallback), then asks the reverse question for each candidate record: do *its* title, author surnames, year, volume and page range appear in the citation? A title must match in both directions, so a real title padded with invented words does not pass.
+- **Whole-string search, reverse verification.** RefSentry sends the whole citation string to Crossref's bibliographic search (OpenAlex as a fallback) and then asks the reverse question for each candidate record: do *its* title, author surnames, year, volume and page range appear in the citation? A title must also match in the other direction, so a real title padded with invented words does not pass. This avoids depending on a citation parser for the final decision; the [ablation](BENCHMARK.md) shows that on this dataset the choice between whole-string and title-only comparison changes little (false-positive rate 13% vs 15%), while checking non-scholarly sources at their origin halves the false alarms (28% → 13%) and the OpenAlex fallback halves them again (13% → 6%).
 - **Identifiers are cross-examined.** DOIs and arXiv IDs are resolved directly (Crossref, then DataCite). A resolvable DOI whose record has a different title is reported as pointing to a different work; an unregistered DOI is reported as such.
 - **Authors are checked as people, not strings.** When a citation writes out first names or initials, they are compared with the record ("Weizhu Liu" cited for "Xiaodong Liu" is a mismatch). With "et al.", only the names actually written out are expected.
 - **Non-scholarly sources are checked where they live.** Hugging Face models and datasets and GitHub repositories are looked up through their own APIs; other web pages are marked for manual checking rather than flagged.
-- **Polite and resilient.** Per-host request queues, exponential back-off on 429/5xx, a 7-day local cache, and a "could not reach source" state that is never reported as "not found".
+- **Polite and resilient.** Per-host request queues, exponential back-off on 429/5xx, a circuit breaker that pauses a source whose quota is exhausted, a 7-day local cache with a per-result "cached" tag, and a "could not reach source" state with a Retry button that is never reported as "not found".
 
 The engine (`src/core/`) is plain TypeScript with no DOM dependency; the web app and the benchmark run exactly the same code.
 

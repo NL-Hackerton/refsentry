@@ -1,6 +1,6 @@
 ### Held-out test (frozen v0.1)
 
-Document P3 (a NeurIPS 2025 paper). Rules were frozen at commit b27833c after tuning on P1–P2 only, then run once. This is the fair comparison. (65 references, 28 problematic)
+Document P3 (a NeurIPS 2025 paper). Rules were tuned on P1–P2 only, frozen at tag v0.1-frozen, then run once on P3. This is the fair comparison. (65 references, 28 problematic)
 
 | Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
 |---|---|---|---|---|---|---|
@@ -58,3 +58,15 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 | year shifted by 2–3 | 95 | 71 | 75% (65%–82%) |
 | another work's DOI attached | 95 | 95 | 100% (96%–100%) |
 | fully fabricated | 95 | 94 | 99% (94%–100%) |
+
+### Ablation (all 104 references)
+
+Each variant switches off one component. The rows below the reference point run without the OpenAlex fallback, like the reference point itself. P1–P2 were used for development and P3 for error analysis, so these are comparisons between variants, not unbiased estimates.
+
+| Variant | Change | Caught | False alarms | Recall | False-positive rate (95% CI) |
+|---|---|---|---|---|---|
+| Full engine (with OpenAlex fallback) | P1–P3 combined, current engine | 34/36 | 4/68 | 94% | 6% (2%–14%) |
+| Crossref + DataCite only (no OpenAlex fallback) | reference point for the rows below | 35/36 | 9/68 | 97% | 13% (7%–23%) |
+| query Crossref with the extracted title only | instead of the whole citation string | 35/36 | 9/68 | 97% | 13% (7%–23%) |
+| parse-first: extracted title only, compared with record title | instead of reverse verification against the whole citation | 35/36 | 10/68 | 97% | 15% (8%–25%) |
+| no model/code/web-resource handling | Hugging Face, GitHub and "can't check" rules switched off | 35/36 | 19/68 | 97% | 28% (19%–40%) |

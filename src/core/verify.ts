@@ -8,6 +8,11 @@ export interface VerifyOptions {
   sources: Sources;
   /** Ablation: query with the guessed title instead of the whole reference string. */
   queryMode?: 'raw' | 'parsed';
+  /**
+   * Ablation: 'parsed' compares the record title with the title *extracted* from the citation (parse-first checkers),
+   * instead of searching for the record title anywhere in the citation (reverse verification, default).
+   */
+  titleCheck?: 'reverse' | 'parsed';
   /** Ablation: skip Hugging Face / GitHub / web-resource handling. */
   nonScholarly?: boolean;
   /** Use OpenAlex as a fallback search (it has a small anonymous daily budget). */
@@ -33,9 +38,9 @@ interface Scored {
   rawTokens: string[];
 }
 
-function scoreCandidate(c: Candidate, raw: string, rawTokens: string[], titleGuess: string): Scored {
+function scoreCandidate(c: Candidate, raw: string, rawTokens: string[], titleGuess: string, titleText: string): Scored {
   // Compare both with and without hyphens ("knowledgebase" vs "Knowledge-Base").
-  const titleCov = Math.max(orderedCoverage(c.title, raw), orderedCoverage(c.title.replace(/-/g, ''), raw.replace(/-/g, '')));
+  const titleCov = Math.max(orderedCoverage(c.title, titleText), orderedCoverage(c.title.replace(/-/g, ''), titleText.replace(/-/g, '')));
   // The reverse direction is only meaningful when a title could actually be isolated from the citation.
   const isolated = contentTokens(titleGuess).length >= 1 && titleGuess.length < raw.length * 0.75;
   const titleRev = isolated ? orderedCoverage(titleGuess, c.title) : titleCov;
@@ -263,11 +268,12 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   // 2. Bibliographic search with the whole reference string (or the guessed title, for the ablation).
   const query = opts.queryMode === 'parsed' ? titleGuess : raw.replace(/https?:\/\/\S+/g, ' ');
   pool.push(...((await guard(sources.searchCrossref(query))) ?? []));
-  let scored = rank(pool, raw, rawTokens, titleGuess);
+  const titleText = opts.titleCheck === 'parsed' ? titleGuess : raw;
+  let scored = rank(pool, raw, rawTokens, titleGuess, titleText);
   const confirmed = () => scored.some((s) => isTitleMatch(s) && !authorConflict(s));
   if ((opts.openAlex ?? true) && !confirmed()) {
     pool.push(...((await guard(sources.searchOpenAlex(titleGuess))) ?? []));
-    scored = rank(pool, raw, rawTokens, titleGuess);
+    scored = rank(pool, raw, rawTokens, titleGuess, titleText);
   }
 
   const result = (status: Status, summary: string, checks: FieldCheck[] = [], match?: Candidate): VerifyResult => ({
@@ -364,14 +370,14 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   return result('not_found', 'No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.', best ? fieldChecks(best, raw, years, etAl) : []);
 }
 
-function rank(pool: Candidate[], raw: string, rawTokens: string[], titleGuess: string): Scored[] {
+function rank(pool: Candidate[], raw: string, rawTokens: string[], titleGuess: string, titleText: string): Scored[] {
   const seen = new Set<string>();
   const out: Scored[] = [];
   for (const c of pool) {
     const key = `${c.source}:${c.id}`;
     if (seen.has(key) || !c.title) continue;
     seen.add(key);
-    out.push(scoreCandidate(c, raw, rawTokens, titleGuess));
+    out.push(scoreCandidate(c, raw, rawTokens, titleGuess, titleText));
   }
   return out.sort((a, b) => b.score - a.score);
 }
