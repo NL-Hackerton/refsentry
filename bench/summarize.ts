@@ -73,7 +73,7 @@ if (existsSync(join(here, 'results/gptzero-current.json'))) {
   };
 }
 
-const out = { generated: new Date().toISOString().slice(0, 10), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh };
+const out = { generated: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh };
 writeFileSync(join(here, '../public/benchmark.json'), JSON.stringify(out));
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;

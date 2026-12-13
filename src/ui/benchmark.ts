@@ -76,7 +76,7 @@ function renderRun(run: Run): string {
   const scale = (x: number) => left + x * (W - left - 60);
   const bars = rows
     .map(([name, m, ours], i) => {
-      const y = 30 + i * rowH;
+      const y = 50 + i * rowH;
       const bar = (v: number, ci: [number, number], dy: number, cls: string) =>
         `<rect x="${left}" y="${y + dy}" width="${scale(v) - left}" height="14" class="${cls}${ours ? ' ours' : ''}" rx="3"/>
          <line x1="${scale(ci[0])}" x2="${scale(ci[1])}" y1="${y + dy + 7}" y2="${y + dy + 7}" class="ci"/>
@@ -90,9 +90,9 @@ function renderRun(run: Run): string {
     .join('');
   return `
     <p>${run.note} <span class="muted">(${run.n} references, ${run.problematic} problematic)</span></p>
-    <svg class="chart" viewBox="0 0 ${W} ${40 + rows.length * rowH}" role="img" aria-label="Recall and false-positive rate per tool">
+    <svg class="chart" viewBox="0 0 ${W} ${60 + rows.length * rowH}" role="img" aria-label="Recall and false-positive rate per tool">
       <g class="legend"><rect x="${left}" y="4" width="12" height="12" class="recall"/><text x="${left + 18}" y="14">Problematic references caught (recall) — higher is better</text>
-      <rect x="${left + 370}" y="4" width="12" height="12" class="fpr"/><text x="${left + 388}" y="14">Real references wrongly flagged — lower is better</text></g>
+      <rect x="${left}" y="24" width="12" height="12" class="fpr"/><text x="${left + 18}" y="34">Real references wrongly flagged (false-positive rate) — lower is better</text></g>
       ${bars}
     </svg>
     <table class="metrics"><thead><tr><th>Tool</th><th>Caught</th><th>Missed</th><th>False alarms</th><th>Correctly passed</th><th>Recall</th><th>False-positive rate</th><th>Precision</th></tr></thead><tbody>${table}</tbody></table>
