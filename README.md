@@ -11,10 +11,10 @@
 Large language models write plausible references that do not exist, or attach real DOIs and real authors to the wrong paper. These citations now reach the published record:
 
 - GPTZero confirmed 100 fabricated citations in 53 papers accepted at NeurIPS 2025, each paper having passed three or more reviewers ([GPTZero, 2026-01-21](https://gptzero.me/news/neurips)).
-- An audit of 2.5 million biomedical papers found the share of papers citing a fabricated reference rising from 1 in 2,828 (2023) to 1 in 277 (early 2026) ([Topaz et al., *The Lancet* 2026](https://doi.org/10.1016/S0140-6736(26)00603-3), figures as reported by Badalova & Mayr 2026).
-- ACL 2026 found citations to non-existent literature in more than 100 accepted papers and now desk-rejects such submissions; arXiv announced sanctions ([Badalova & Mayr, arXiv:2607.22693](https://arxiv.org/abs/2607.22693)).
+- An audit of 2.5 million biomedical papers found the share of papers citing a fabricated reference rising from 1 in 2,828 (2023) to 1 in 277 (first seven weeks of 2026) ([Topaz et al., *The Lancet* 2026](https://doi.org/10.1016/S0140-6736(26)00603-3); [CIDRAP summary](https://www.cidrap.umn.edu/anti-science/review-uncovers-rising-rate-fake-references-published-biomedical-papers)).
+- ACL 2026 found citations to non-existent literature in more than 100 accepted papers and desk-rejected them ([ACL statement](https://2026.aclweb.org/acl_statement/)); arXiv announced that researchers who use hallucinated references face a ban ([Nature, 2026](https://www.nature.com/articles/d41586-026-01595-5)).
 
-Existing checkers are mostly Python command-line tools that need local setup, and a 2026 comparison on manually verified data found that the tools catching the most problems also flagged about half of the *correct* references ([Badalova & Mayr 2026](https://arxiv.org/abs/2607.22693)). A checker that cries wolf on every second real reference is not used.
+A 2026 comparison of six checkers on manually verified data found that the tools catching the most problems also flagged about half of the *correct* references, and listed inaccurate PDF extraction, API restrictions and the need to configure components such as GROBID or LLM-based extractors as common practical limitations ([Badalova & Mayr 2026](https://arxiv.org/abs/2607.22693)). A checker that cries wolf on every second real reference is not used.
 
 **Who it is for:** a student before submitting a thesis chapter, a researcher before submitting a paper, a reviewer or area chair checking a suspicious bibliography, and librarians or instructors who are asked "is this source real?".
 
@@ -33,6 +33,24 @@ Existing checkers are mostly Python command-line tools that need local setup, an
 <p>Table 1. Verdicts</p>
 
 3. Every verdict links to the matched (or closest) record. Results can be exported as CSV or JSON.
+
+## How it compares
+
+Inputs and sources of the six checkers are taken from Table 2 of Badalova & Mayr (2026); the last column is the held-out paper P3 of their dataset (28 problematic, 37 correct references), with RefSentry frozen before the run.
+
+| Tool | Input | Sources | P3: problems caught · correct refs flagged |
+|---|---|---|---|
+| CheckIfExist | PDF/DOCX, single reference, BibTeX, text | Crossref, Semantic Scholar, OpenAlex | 25/28 · 17/37 |
+| HalluCiteChecker | PDF | Local ACL Anthology, arXiv and DBLP databases | 18/28 · 0/37 |
+| Hallucinator | PDF | Crossref, Semantic Scholar, OpenAlex, arXiv, DBLP, PubMed, Europe PMC, ACL Anthology, DOI resolver and others | 26/28 · 17/37 |
+| Hallucinated Reference Finder | ACL-style PDF or bib file | Semantic Scholar, Crossref, DBLP, OpenAlex | 21/28 · 24/37 |
+| RefChecker | arXiv IDs, PDF, LaTeX, BibTeX, text | Semantic Scholar, OpenAlex, Crossref, DBLP, ACL Anthology; LLM-assisted web search | 27/28 · 24/37 |
+| bibCheck | Reference strings (JSON API), PDF | Crossref, DataCite, Problematic Paper Screener | 10/28 · 7/37 |
+| **RefSentry** | Text in any style, BibTeX, PDF — in the browser or on the command line | Crossref, DataCite, OpenAlex, **Hugging Face, GitHub** | 25/28 · 13/37 |
+
+<p>Table 2. Existing checkers and RefSentry</p>
+
+What is different: models, datasets and code are checked where they live (none of the six lists Hugging Face or GitHub as a source); web pages, standards, reports and old works get their own "can't check automatically" verdict instead of being called fake; each verdict shows the field-by-field evidence; and nothing needs installing — the manuscript stays in the browser.
 
 ## How it works
 
@@ -62,15 +80,34 @@ Full tables, intervals and failure analysis: [BENCHMARK.md](BENCHMARK.md).
 |---|---|---|
 | Held-out paper (NeurIPS 2025, 65 refs), rules frozen before the run ([`v0.1-frozen`](https://github.com/NL-Hackerton/refsentry/tree/v0.1-frozen)) | Fair comparison with six published checkers on the same manually verified data | Caught 25/28 problematic (89%), wrongly flagged 13/37 correct (35%). Checkers with equal or higher recall flagged 17–24 correct ones. Intervals overlap: not a proven difference on one paper |
 | 87 fabricated references from GPTZero's NeurIPS 2025 table, never seen during development | Recall on unseen hallucinations | 85/87 flagged (98%); the other 2 marked "Can't check automatically"; none passed as verified |
-| All 52 references of two published papers, never seen during development, extracted from their PDFs | False alarms on unseen correct references | First run: 6/52 wrongly flagged (12%), 3 of them caused by PDF extraction. After the fixes it motivated: 2/56 (4%), no longer unseen |
+| Complete reference lists of five papers never seen during development (two published papers; three December 2026 arXiv preprints), extracted from their PDFs | False alarms on unseen correct references | First runs: 6/52 (12%) and 31/209 (15%) wrongly flagged; about half came from PDF extraction (appendix text, merged references, detached accents). After the fixes they motivated: 2/56 (4%) and 12/207 (6%), no longer unseen |
 | Same 104 references, current engine (not held-out) | Optimistic estimate after error analysis | 34/36 caught, 2/68 false alarms (3%) |
 | 95 random Crossref records × 5 controlled corruptions | Detection per corruption type (upper bound) | 1% of correct citations flagged; 95–100% of title, first-author, DOI and fabrication corruptions flagged; 74% of 2–3 year shifts |
 
-<p>Table 2. Evaluation summary</p>
+<p>Table 3. Evaluation summary</p>
 
 ## Privacy
 
 Everything runs client-side on a static page. Only individual reference strings are sent to public scholarly APIs (Crossref, DataCite, OpenAlex, Hugging Face, GitHub); uploaded PDFs and pasted manuscripts are never uploaded anywhere. Answers are cached in the browser's local storage for seven days.
+
+## Command line and CI
+
+The same engine runs from the command line, for a pre-submission check or in continuous integration:
+
+```bash
+bun cli/refsentry.ts paper/references.bib     # also .txt (any style), .pdf, or - for stdin
+bun cli/refsentry.ts paper.pdf --json > refs.json
+```
+
+It exits with 1 when any reference is "Metadata mismatch" or "Not found" (`--strict` also counts "Can't check automatically"), 0 otherwise, and 2 on a usage error. Answers are cached for seven days in `~/.cache/refsentry/`. In a GitHub workflow of a LaTeX repository:
+
+```yaml
+- uses: oven-sh/setup-bun@v2
+- run: git clone --depth 1 https://github.com/NL-Hackerton/refsentry /tmp/refsentry && (cd /tmp/refsentry && bun install)
+- run: bun /tmp/refsentry/cli/refsentry.ts references.bib
+```
+
+This repository's own [CI](.github/workflows/ci.yml) runs the unit tests and the command line on [`examples/references.bib`](examples/references.bib) (two real entries and one with a placeholder arXiv ID, which must be reported).
 
 ## Run it locally
 
@@ -78,6 +115,7 @@ Everything runs client-side on a static page. Only individual reference strings 
 npm install
 npm run dev          # web app at http://localhost:5173
 npm test             # unit tests (offline, bun)
+npm run check -- refs.bib   # command-line check (bun)
 npm run bench        # benchmark on the Badalova & Mayr dataset (needs network)
 npm run build        # static build in dist/
 ```
@@ -94,7 +132,7 @@ Requires Node 20+ and [Bun](https://bun.sh) for tests and benchmarks.
 ## Roadmap
 
 - Browser extension that checks the reference list of the page you are reading (OpenReview, arXiv HTML, journal sites).
-- `npx refsentry paper.bib` command line and a GitHub Action that annotates pull requests to LaTeX repositories.
+- Publish the command line to npm (`npx refsentry paper.bib`) and a GitHub Action that annotates pull requests to LaTeX repositories.
 - Batch mode for program committees: one CSV report per submission.
 - Claim support: compare the citing sentence with the cited abstract, once a labelled evaluation set exists.
 
@@ -111,7 +149,7 @@ Requires Node 20+ and [Bun](https://bun.sh) for tests and benchmarks.
 | Badalova & Mayr (2026), *Manual Reference Verification Dataset*, [doi:10.5281/zenodo.24762550](https://doi.org/10.5281/zenodo.24762550) | Benchmark data and the outputs of six existing tools | CC BY 4.0 |
 | GPTZero, [NeurIPS 2025 hallucination table](https://gptzero.me/news/neurips) | Additional unseen fabricated references for evaluation | Quoted for evaluation with attribution |
 
-<p>Table 3. Third-party resources</p>
+<p>Table 4. Third-party resources</p>
 
 Existing checkers (RefChecker, Hallucinator, Hallucinated Reference Finder, CheckIfExist, HalluCiteChecker, bibCheck) were studied as references for verdict categories; no code was copied.
 

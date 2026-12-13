@@ -16,10 +16,10 @@
     "openAlexSearch": false
   },
   "status_counts": {
-    "verified": 49,
+    "verified": 50,
     "mismatch": 1,
     "not_found": 1,
-    "unverifiable": 5
+    "unverifiable": 4
   },
   "refsentry": {
     "flag_mismatch_or_not_found": {
@@ -46,9 +46,9 @@
     },
     "flag_everything_not_verified": {
       "tp": 0,
-      "fp": 7,
+      "fp": 6,
       "fn": 0,
-      "tn": 49,
+      "tn": 50,
       "recall": 0,
       "recall_ci": [
         0,
@@ -57,12 +57,12 @@
       "precision": 0,
       "precision_ci": [
         0,
-        0.35433884297520657
+        0.3903430336530645
       ],
-      "false_positive_rate": 0.125,
+      "false_positive_rate": 0.10714285714285714,
       "false_positive_rate_ci": [
-        0.06188990138969254,
-        0.23625720697639396
+        0.050038674581190865,
+        0.21468686751661398
       ],
       "f1": 0
     }
@@ -342,10 +342,35 @@
     {
       "id": "A1_R11",
       "label": "verified",
-      "status": "unverifiable",
-      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
-      "match": null,
-      "checks": [],
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://openalex.org/W7162840925.",
+      "match": {
+        "source": "openalex",
+        "id": "W7162840925",
+        "title": "Détection de références bibliographiques hallucinées ou rétractées : bibCheck"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Détection de références bibliographiques hallucinées ou rétractées : bibCheck”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 247–262 match."
+        }
+      ],
       "source_errors": []
     },
     {

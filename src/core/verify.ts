@@ -31,6 +31,7 @@ const NONSCHOLARLY_CUE = /\b(ansi|niso|iso\s?\d|w3c|rfc\s?\d|standard|website|we
 /** Formats registries index poorly: absence from Crossref/OpenAlex says little about existence. */
 const GREY_LITERATURE_CUE = /\b(tech\.?\s*rep|technical report|thesis|dissertation|manuscript|unpublished|working paper|white paper)\b/i;
 const JOURNAL_CUE = /\b(journal|transactions|letters|annals)\b/i;
+const REPOSITORY_VENUE = /\b(HAL|eScholarship|Zenodo|figshare|OSF|CRAN|RePEc|SSRN|Research Square|Preprints|repository|University|UC (Berkeley|San Diego|Los Angeles|Davis|Irvine))\b/i;
 
 interface Scored {
   c: Candidate;
@@ -159,17 +160,22 @@ function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): Fi
     });
   }
 
-  if (years.length && c.year) {
+  // Years that are part of the record's own title ("Research coauthorship 1900–2020") are not publication years,
+  // unless the citation also gives that year outside the title.
+  const occurrences = (s: string, y: number) => s.split(String(y)).length - 1;
+  const ownYears = years.filter((y) => occurrences(raw, y) > occurrences(c.title, y));
+  const cited = ownYears.length ? ownYears : years;
+  if (cited.length && c.year) {
     const known = new Set([c.year, ...(c.altYears ?? [])]);
-    const diff = Math.min(...years.slice(0, 2).flatMap((y) => [...known].map((k) => Math.abs(k - y))));
+    const diff = Math.min(...cited.slice(0, 2).flatMap((y) => [...known].map((k) => Math.abs(k - y))));
     // A preprint record carries its first-posting year; citing a later version or the published paper is normal.
-    const preprintLater = isPreprint(c) && years[0] > c.year;
+    const preprintLater = isPreprint(c) && cited[0] > c.year;
     checks.push({
       field: 'year',
       result: diff === 0 ? 'match' : diff === 1 || preprintLater ? 'partial' : 'mismatch',
       detail: diff === 0
         ? `Year ${c.year} matches.`
-        : `Citation says ${years[0]}, record says ${[...known].join('/')}${preprintLater ? ' (first posted as a preprint)' : ''}.`,
+        : `Citation says ${cited[0]}, record says ${[...known].join('/')}${preprintLater ? ' (first posted as a preprint)' : ''}.`,
     });
   }
 
@@ -192,7 +198,9 @@ function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): Fi
     });
   }
 
-  if (c.venue && VENUE_CUE.test(raw) && !isPreprint(c)) {
+  // A record whose "venue" is a repository or institution (HAL, eScholarship, Zenodo, CRAN …) is a deposited copy; its
+  // venue says nothing about where the cited version appeared.
+  if (c.venue && VENUE_CUE.test(raw) && !isPreprint(c) && !REPOSITORY_VENUE.test(c.venue)) {
     const best = Math.max(...c.venue.split(' / ').map((v) => orderedCoverage(v, raw)));
     // Proceedings are cited under many names (series, event, publisher); only a journal claim is a hard conflict.
     const journalClaim = JOURNAL_CUE.test(raw.replace(c.title, ' '));

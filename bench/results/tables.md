@@ -67,14 +67,16 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 |---|---|---|---|---|---|
 | 85/87 | 60 | 25 | 2 | 0 | 98% (92%–99%) |
 
-### Unseen correct references (two published papers)
+### Unseen correct references (published papers)
 
-Reference lists of two published papers that were never used in development (Badalova & Mayr 2026; Tian et al., EMNLP 2023), extracted from their PDFs. Every flag was checked by hand. First run: 6 of 52 references flagged, all false alarms; 3 came from PDF extraction (merged or split references), 3 from verification (a compound surname, a title ending in "?", a title that changed between preprint and publication). After fixing the first five, the same papers extract to 56 references and 2 are flagged.
+Complete reference lists of published papers that were never used in development, extracted from their PDFs with the app's own PDF code. Every flag was checked by hand; none of the flagged references was actually wrong. Set 1. First run: 6 of 52 references flagged, all false alarms; 3 came from PDF extraction (merged or split references), 3 from verification (a compound surname, a title ending in "?", a title that changed between preprint and publication). After fixing the first five, the same papers extract to 56 references and 2 are flagged. Set 2. First run: 31 of 209 extracted references flagged, all false alarms. 13 came from PDF extraction (appendix text read as references, merged references), 3 from accents that the PDF text layer detaches from their letters, and 15 from verification (5 edition or version years, 2 years inside titles, 2 repository records, 2 title boundaries, 2 wrong records, 2 works not found). After fixing the extraction, the accents, years inside titles and repository records, the same papers extract to 207 references and 12 are flagged.
 
 | Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |
 |---|---|---|---|---|
-| First run (unseen) | 52 | 6 | 12% (5%–23%) | 4 |
-| After the fixes it motivated (not unseen) | 56 | 2 | 4% (1%–12%) | 5 |
+| Set 1: two published papers (Badalova & Mayr 2026; Tian et al., EMNLP 2023) — first run (unseen) | 52 | 6 | 12% (5%–23%) | 4 |
+| Set 1: two published papers (Badalova & Mayr 2026; Tian et al., EMNLP 2023) — after the fixes it motivated (not unseen) | 56 | 2 | 4% (1%–12%) | 4 |
+| Set 2: three arXiv preprints from December 2026 (digital libraries, machine learning, statistics) — first run (unseen) | 209 | 31 | 15% (11%–20%) | 1 |
+| Set 2: three arXiv preprints from December 2026 (digital libraries, machine learning, statistics) — after the fixes it motivated (not unseen) | 207 | 12 | 6% (3%–10%) | 1 |
 
 ### Ablation (all 104 references)
 

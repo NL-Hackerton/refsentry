@@ -101,6 +101,19 @@ function nameTokenEq(token: string, folded: string, original: string): boolean {
   return prefix.length >= 5 && token === prefix;
 }
 
+// PDF text layers often emit TeX accents as separate spacing characters ("Gl¨ anzel", "Franc ¸ois", "Marˇ cenko").
+const ACCENT_BEFORE: Record<string, string> = {
+  '¨': '\u0308', '`': '\u0300', '´': '\u0301', 'ˆ': '\u0302', '˜': '\u0303', 'ˇ': '\u030C',
+  '˚': '\u030A', '¯': '\u0304', '˘': '\u0306', '˙': '\u0307', '˝': '\u030B',
+};
+const ACCENT_AFTER: Record<string, string> = { '¸': '\u0327', '˛': '\u0328' };
+
+/** Reattach spacing accents to their letter inside a word ("Gl¨ anzel" -> "Glänzel", "Franc ¸ois" -> "François"). */
+export function repairSpacingAccents(s: string): string {
+  return s
+    .replace(/([A-Za-z]) ?([¨`´ˆ˜ˇ˚¯˘˙˝]) ?([a-z])/g, (_, before: string, accent: string, letter: string) => before + (letter + ACCENT_BEFORE[accent]).normalize('NFC'))
+    .replace(/([A-Za-z]) ?([¸˛]) ?(?=[a-z])/g, (_, letter: string, accent: string) => (letter + ACCENT_AFTER[accent]).normalize('NFC'));
+}
 
 export function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

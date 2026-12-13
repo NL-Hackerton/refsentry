@@ -95,20 +95,24 @@ if (existsSync(join(here, 'results/gptzero-current.json'))) {
     note: `${g.n} fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Never used for development; the result has not changed across engine versions since its first run.`,
   };
 }
-// Correct references from two published papers never used in development (bench/data/unseen-real.json). The first
-// run is the unseen result; its flags were adjudicated by hand and motivated fixes, so the re-run is not unseen.
+// Correct references from published papers never used in development (bench/data/unseen-real*.json). Each set's
+// first run is the unseen result; its flags were adjudicated by hand and motivated fixes, so re-runs are not unseen.
+const UNSEEN_SETS: [string, string][] = [
+  ['unseen-real', 'Set 1: two published papers (Badalova & Mayr 2026; Tian et al., EMNLP 2023)'],
+  ['unseen-real-2', 'Set 2: three arXiv preprints from December 2026 (digital libraries, machine learning, statistics)'],
+];
 let unseenReal;
-if (existsSync(join(here, 'results/unseen-real-firstrun.json')) && existsSync(join(here, 'results/unseen-real-current.json'))) {
+if (UNSEEN_SETS.every(([s]) => existsSync(join(here, `results/${s}-firstrun.json`)) && existsSync(join(here, `results/${s}-current.json`)))) {
   const row = (file: string, label: string) => {
     const r = load(file);
     const m = r.refsentry.flag_mismatch_or_not_found;
     return { label, n: r.n, flagged: m.fp, rate: m.false_positive_rate, ci: m.false_positive_rate_ci, counts: r.status_counts };
   };
-  const adjudication = JSON.parse(readFileSync(join(here, 'data/unseen-real-adjudication.json'), 'utf8'));
+  const summaries = UNSEEN_SETS.map(([s, label]) => `${label.split(':')[0]}. ${JSON.parse(readFileSync(join(here, `data/${s}-adjudication.json`), 'utf8')).summary}`);
   unseenReal = {
-    note: 'Reference lists of two published papers that were never used in development (Badalova & Mayr 2026; Tian et al., EMNLP 2023), extracted from their PDFs. Every flag was checked by hand.',
-    rows: [row('unseen-real-firstrun.json', 'First run (unseen)'), row('unseen-real-current.json', 'After the fixes it motivated (not unseen)')],
-    adjudication: adjudication.summary as string,
+    note: 'Complete reference lists of published papers that were never used in development, extracted from their PDFs with the app\'s own PDF code. Every flag was checked by hand; none of the flagged references was actually wrong.',
+    rows: UNSEEN_SETS.flatMap(([s, label]) => [row(`${s}-firstrun.json`, `${label} — first run (unseen)`), row(`${s}-current.json`, `${label} — after the fixes it motivated (not unseen)`)]),
+    adjudication: summaries.join(' '),
   };
 }
 
@@ -135,7 +139,7 @@ if (fresh) {
   md += `\n### Unseen fabricated references (GPTZero NeurIPS 2025 table)\n\n${fresh.note}\n\n| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |\n|---|---|---|---|---|---|\n| ${fresh.detected}/${fresh.n} | ${fresh.counts.not_found} | ${fresh.counts.mismatch} | ${fresh.counts.unverifiable} | ${fresh.counts.verified} | ${pct(fresh.rate)} (${ci(fresh.ci)}) |\n`;
 }
 if (unseenReal) {
-  md += `\n### Unseen correct references (two published papers)\n\n${unseenReal.note} ${unseenReal.adjudication}\n\n| Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |\n|---|---|---|---|---|\n`;
+  md += `\n### Unseen correct references (published papers)\n\n${unseenReal.note} ${unseenReal.adjudication}\n\n| Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |\n|---|---|---|---|---|\n`;
   for (const r of unseenReal.rows) md += `| ${r.label} | ${r.n} | ${r.flagged} | ${pct(r.rate)} (${ci(r.ci)}) | ${r.counts.unverifiable} |\n`;
 }
 if (ablation) {

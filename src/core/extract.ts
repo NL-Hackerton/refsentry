@@ -1,4 +1,5 @@
 import type { Identifiers } from './types';
+import { repairSpacingAccents } from './text';
 
 const DOI_RE = /\b(10\.\d{4,9}\/[^\s"<>]+)/gi;
 const ARXIV_RE = /(?:arxiv(?:\s*preprint)?\s*(?:abs\/|:|,)\s*(?:arxiv:)?\s*|arxiv\.org\/(?:abs|pdf)\/)(\d{4}\.\d{4,5})(?:v\d+)?/gi;
@@ -43,7 +44,8 @@ export function extractYears(raw: string): number[] {
     if (y >= 1900 && y <= 2030 && !out.includes(y)) out.push(y);
   };
   for (const m of stripped.matchAll(/\((?:[A-Za-z.]+\s+)?((?:19|20)\d{2})[a-z]?(?:,[^)]*)?\)/g)) push(Number(m[1]));
-  for (const m of stripped.matchAll(/(?<![\d.])((?:19|20)\d{2})[a-z]?(?![\d])/g)) push(Number(m[1]));
+  // "(?!\.\d)" keeps the "2007" of an arXiv ID such as 2007.12061 from counting as a year.
+  for (const m of stripped.matchAll(/(?<![\d.])((?:19|20)\d{2})[a-z]?(?![\d])(?!\.\d)/g)) push(Number(m[1]));
   return out;
 }
 
@@ -96,7 +98,7 @@ export function hasEtAl(raw: string): boolean {
  * Handles numbered lists ("[1]", "1."), blank-line separation, and one-reference-per-line input.
  */
 export function splitReferences(text: string): string[] {
-  const clean = text.replace(/\r/g, '').trim();
+  const clean = repairSpacingAccents(text.replace(/\r/g, '')).trim();
   if (!clean) return [];
   const bracketed = clean.split(/\n?\s*\[\d{1,3}\]\s+/).map((s) => s.trim()).filter(Boolean);
   if (bracketed.length > 1) return bracketed.map(joinLines);

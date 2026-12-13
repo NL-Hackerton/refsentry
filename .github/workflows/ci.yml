@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun test
+      - name: CLI on the example bibliography (live registries)
+        run: |
+          set +e
+          bun cli/refsentry.ts examples/references.bib --json > out.json
+          code=$?
+          set -e
+          test "$code" = 1
+          test "$(jq -r '[.[].status] | join(",")' out.json)" = "verified,verified,not_found"

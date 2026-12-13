@@ -1,4 +1,5 @@
 import { splitReferenceLines } from './extract';
+import { repairSpacingAccents } from './text';
 
 export interface TextItem {
   str: string;
@@ -36,7 +37,10 @@ export function pageLines(items: TextItem[], width: number): string[] {
   return [...left, ...right];
 }
 
-/** Find the last "References" heading and return the references after it, stopping at an appendix heading. */
+/**
+ * Find the last "References" heading and return the references after it, stopping at an appendix heading:
+ * "Appendix …", or a lettered section title such as "A Analysis plan and changes" / "C Power-tuning".
+ */
 export function referencesFromLines(lines: string[]): string[] {
   let start = -1;
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -46,12 +50,20 @@ export function referencesFromLines(lines: string[]): string[] {
     }
   }
   if (start < 0) return [];
-  let body = lines.slice(start + 1);
-  const end = body.findIndex(
-    (l) =>
-      /^(Appendix|Appendices|Supplementary|Technical Appendices|NeurIPS Paper Checklist)\b/i.test(l.trim()) ||
-      /^[A-Z](\.\d+)?\s+(Proofs?|Additional|Experimental|Implementation|Details|Further|Hyperparameters?|Datasets?|Derivations?|Related Work|Limitations|Broader)\b/.test(l.trim()),
-  );
+  let body = lines.slice(start + 1).map(repairSpacingAccents);
+  // A lettered heading must follow a finished reference and not continue into a venue (a wrapped title-case title would).
+  const end = body.findIndex((l, i) => {
+    const t = l.trim();
+    if (/^(Appendix|Appendices|Supplementary|Technical Appendices|NeurIPS Paper Checklist)\b/i.test(t)) return true;
+    return (
+      t.length <= 80 &&
+      /^[A-H](\.\d+)?\s+[A-Z][\w’'-]*(?:[ :]+[\w’'()-]+){0,10}$/.test(t) &&
+      !/\b(19|20)\d{2}\b/.test(t) &&
+      i > 0 &&
+      /[.)\d]$/.test(body[i - 1].trim()) &&
+      !/^(In|Proceedings|arXiv|Advances|Journal)\b/.test((body[i + 1] ?? '').trim())
+    );
+  });
   if (end > 0) body = body.slice(0, end);
   // Drop running headers/footers and page numbers that interleave with the list.
   body = body.filter((l) => !/^\d{1,3}$/.test(l.trim()));

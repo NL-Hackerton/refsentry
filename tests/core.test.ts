@@ -5,6 +5,8 @@ import { verifyReference } from '../src/core/verify';
 import { extractIdentifiers, guessTitle, splitReferences } from '../src/core/extract';
 import { bibToReference, parseBibtex } from '../src/core/bibtex';
 import type { Candidate } from '../src/core/types';
+import { repairSpacingAccents } from '../src/core/text';
+import { referencesFromLines } from '../src/core/pdflines';
 
 /** Offline registry: identifier lookups and searches answer from fixed records. */
 class FakeSources extends Sources {
@@ -214,5 +216,20 @@ describe('unseen-set regressions', () => {
     const news: Candidate = { source: 'crossref', id: '10.1000/news', url: 'https://doi.org/10.1000/news', title: 'Researchers who use hallucinated references to face arXiv ban', authors: ['Singh Chawla'], given: ['Dalmeet'], year: 2026 };
     const r = await verifyReference('Chawla, D. S. (2026). Researchers who use hallucinated references to face arXiv ban. Nature.', { sources: new FakeSources({}, [news]) });
     expect(r.status).toBe('verified');
+  });
+
+  test('spacing accents from PDF text layers are reattached', () => {
+    expect(repairSpacingAccents('Wolfgang Gl¨ anzel, Franc ¸ois Petitjean, Aky ¨ urek, Marˇ cenko')).toBe('Wolfgang Glänzel, François Petitjean, Akyürek, Marčenko');
+  });
+
+  test('a year inside the record title is not read as the publication year', async () => {
+    const rec: Candidate = { source: 'crossref', id: '10.1000/qss', url: 'https://doi.org/10.1000/qss', title: 'Research coauthorship 1900–2020: Continuous, universal, and ongoing expansion', authors: ['Thelwall', 'Maflahi'], given: ['Mike', 'Nabeil'], year: 2022 };
+    const r = await verifyReference('Mike Thelwall and Nabeil Maflahi. Research coauthorship 1900–2020: Continuous, universal, and ongoing expansion. Quantitative Science Studies, 3(2):331–344, 2022.', { sources: new FakeSources({}, [rec]) });
+    expect(r.status).toBe('verified');
+  });
+
+  test('a lettered appendix heading ends the reference list', () => {
+    const refs = referencesFromLines(['References', 'Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1):69–85.', 'A Analysis plan and changes', '(1) The plan’s primary contrast, the median across datasets.']);
+    expect(refs).toHaveLength(1);
   });
 });
