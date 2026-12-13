@@ -25,12 +25,19 @@ interface HostQueue {
   lastStart: number;
 }
 
+export interface HostLimit {
+  perHost: number;
+  minIntervalMs: number;
+}
+
 export interface HttpOptions {
   cache?: CacheStore;
   /** Max concurrent requests per host. */
   perHost?: number;
   /** Minimum spacing between request starts on one host (ms). */
   minIntervalMs?: number;
+  /** Stricter limits for specific hosts (e.g. Crossref's public pool). */
+  hostLimits?: Record<string, HostLimit>;
   retries?: number;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
@@ -50,6 +57,7 @@ export class Http {
     this.opts = {
       perHost: opts.perHost ?? 2,
       minIntervalMs: opts.minIntervalMs ?? 120,
+      hostLimits: opts.hostLimits ?? {},
       retries: opts.retries ?? 3,
       timeoutMs: opts.timeoutMs ?? 15000,
       fetchImpl: opts.fetchImpl ?? globalThis.fetch.bind(globalThis),
@@ -89,23 +97,25 @@ export class Http {
           return { status: res.status, body, cached: false };
         }
         lastReason = `HTTP ${res.status}`;
-        if (res.status === 429 && Number(res.headers.get('retry-after') ?? 0) > 30) {
-          // A long Retry-After means a daily quota, not a burst limit: stop asking this host for a while.
-          lastReason = 'daily quota exhausted';
-          break;
+        const retryAfter = Number(res.headers.get('retry-after') ?? 0);
+        if (res.status === 429 && retryAfter > 30) {
+          // A long Retry-After means a daily quota, not a burst limit: stop asking this endpoint for a while.
+          this.downUntil.set(scope, Date.now() + 5 * 60_000);
+          throw new SourceUnavailableError(host, 'daily quota exhausted');
         }
+        if (res.status === 429 && retryAfter > 0) await sleep(retryAfter * 1000);
         if (res.status !== 429 && res.status < 500) {
           // Other client errors (400 for malformed DOI etc.) are definitive for this URL but not cached.
           return { status: res.status, body: null, cached: false };
         }
       } catch (err) {
+        if (err instanceof SourceUnavailableError) throw err;
+        // Browsers report a rate-limited response without CORS headers as a network error; back off and retry.
         lastReason = err instanceof Error ? err.message : String(err);
       } finally {
         release();
       }
     }
-    // Circuit breaker: after a host has failed every retry, skip it for five minutes instead of stalling each reference.
-    this.downUntil.set(scope, Date.now() + 5 * 60_000);
     throw new SourceUnavailableError(host, lastReason);
   }
 
@@ -121,14 +131,15 @@ export class Http {
       this.queues.set(host, q);
     }
     const queue = q;
-    while (queue.active >= this.opts.perHost) {
+    const limit = this.opts.hostLimits[host] ?? { perHost: this.opts.perHost, minIntervalMs: this.opts.minIntervalMs };
+    while (queue.active >= limit.perHost) {
       const { promise, resolve } = Promise.withResolvers<void>();
       queue.waiters.push(resolve);
       await promise;
     }
     queue.active++;
-    const wait = queue.lastStart + this.opts.minIntervalMs - Date.now();
-    queue.lastStart = Math.max(Date.now(), queue.lastStart + this.opts.minIntervalMs);
+    const wait = queue.lastStart + limit.minIntervalMs - Date.now();
+    queue.lastStart = Math.max(Date.now(), queue.lastStart + limit.minIntervalMs);
     if (wait > 0) await sleep(wait);
     return () => {
       queue.active--;

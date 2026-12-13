@@ -21,7 +21,8 @@ const STATUS: Record<Status, { label: string; cls: string; hint: string }> = {
 const FIELD_ICON: Record<FieldCheck['result'], string> = { match: '✓', partial: '≈', mismatch: '✗' };
 
 const cache = new LocalCache();
-const http = new Http({ cache, perHost: 2, minIntervalMs: 120 });
+// Crossref's anonymous pool is shared by everyone; one request at a time, about four per second, keeps it happy.
+const http = new Http({ cache, perHost: 2, minIntervalMs: 120, hostLimits: { 'api.crossref.org': { perHost: 1, minIntervalMs: 250 } } });
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
