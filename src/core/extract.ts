@@ -52,25 +52,31 @@ export function extractYears(raw: string): number[] {
  * a candidate is accepted when its own title is found inside the raw reference.
  */
 export function guessTitle(raw: string): string {
-  const quoted = raw.match(/[“"?']([^“”"]{12,300}?)[”"?'](?=[\s.,]|$)/);
+  const quoted =
+    raw.match(/[“"]([^“”"]{12,300})[”"]/) ??
+    // Encoding-damaged quotes often arrive as "?" (e.g. `Oleksy. ?Inforex ? a Collaborative ...?. In:`).
+    raw.match(/(?:^|[.,]\s)\?((?:[^?]| \? ){12,300}?)\?(?=[.,]?(?:\s|$))/);
   if (quoted) return quoted[1];
   const s = raw.replace(URL_RE, ' ');
   const afterYear = s.match(/\((?:19|20)\d{2}[a-z]?(?:,[^)]*)?\)\.?\s*(.+)/);
   if (afterYear) {
     const rest = afterYear[1];
     const cut = rest.split(/\.\s+(?=[A-Z])|\. In[: ]|\.\s*(?:arXiv|Proceedings|In )/)[0];
-    if (cut.length >= 12) return cut;
+    if (cut.length >= 4) return cut;
+  }
+  // "A. Author, B. Author, and C. Author. Title of the paper. In Venue, 2023." — skip the author segment.
+  const segments = s.split(/(?<![A-Z]|\bet al)\.\s+(?=[A-Z0-9“"])/).map((x) => x.trim());
+  if (segments.length >= 2 && looksLikeAuthors(segments[0])) {
+    const title = segments.slice(1).find((x) => x.split(/\s+/).length >= 2 && !/^(In|Proceedings|arXiv|Journal)\b/.test(x));
+    if (title) return title;
   }
   return s.slice(0, 200);
 }
 
-/** The text before the year/title: used for author-presence checks. */
-export function authorSegment(raw: string): string {
-  const title = guessTitle(raw);
-  const idx = title.length >= 12 ? raw.indexOf(title) : -1;
-  const yearIdx = raw.search(/\((?:19|20)\d{2}/);
-  const cut = [idx, yearIdx].filter((i) => i > 0);
-  return cut.length ? raw.slice(0, Math.min(...cut)) : raw.slice(0, 120);
+function looksLikeAuthors(segment: string): boolean {
+  const words = segment.split(/\s+/);
+  const capitalised = words.filter((w) => /^[A-Z][a-zA-Z'’-]*[,.]?$|^[A-Z]\.$/.test(w) || /^(and|&|et|al\.?)$/.test(w)).length;
+  return /,|\band\b|&|et al/.test(segment) && capitalised / words.length > 0.7;
 }
 
 export function hasEtAl(raw: string): boolean {
