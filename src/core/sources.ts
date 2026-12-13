@@ -1,5 +1,6 @@
 import type { Candidate } from './types';
 import { Http } from './http';
+import { escapeRe } from './text';
 
 const CROSSREF = 'https://api.crossref.org';
 const OPENALEX = 'https://api.openalex.org';
@@ -38,6 +39,10 @@ function yearOf(dateParts: Json | undefined): number | undefined {
   return typeof y === 'number' ? y : undefined;
 }
 
+function persons(list: { family: string; given: string }[]): { authors: string[]; given: string[] } {
+  return { authors: list.map((p) => p.family), given: list.map((p) => p.given) };
+}
+
 function crossrefToCandidate(m: Json, viaIdentifier: boolean): Candidate {
   const [firstPage, lastPage] = String(m.page ?? '').split(/[-–]/);
   const years = [yearOf(m.issued), yearOf(m['published-print']), yearOf(m['published-online'])].filter(
@@ -50,7 +55,7 @@ function crossrefToCandidate(m: Json, viaIdentifier: boolean): Candidate {
     url: `https://doi.org/${m.DOI}`,
     title: decodeEntities([m.title?.[0], m.subtitle?.[0]].filter(Boolean).join(': ')),
     // Organisation authors ("FORCE11 Working Group") are often omitted in citations; only persons are checked.
-    authors: people.map((a) => a.family ?? '').filter(Boolean),
+    ...persons(people.filter((a) => a.family).map((a) => ({ family: a.family, given: a.given ?? '' }))),
     year: years[0],
     altYears: [...new Set(years)],
     venue: (m['container-title'] ?? []).join(' / ') || undefined,
@@ -71,8 +76,12 @@ function openalexToCandidate(w: Json, viaIdentifier: boolean): Candidate {
     id: String(w.id).replace('https://openalex.org/', ''),
     url: doi ? `https://doi.org/${doi}` : String(w.id),
     title: decodeEntities(w.display_name ?? w.title ?? ''),
-    authors: (w.authorships ?? []).map((a: Json) =>
-      familyFromDisplay(a.raw_author_name ?? a.author?.display_name ?? ''),
+    ...persons(
+      (w.authorships ?? []).map((a: Json) => {
+        const display = String(a.author?.display_name ?? a.raw_author_name ?? '');
+        const family = familyFromDisplay(a.raw_author_name ?? display);
+        return { family, given: display.replace(new RegExp(`\\s*${escapeRe(family)}\\s*$`), '').trim() };
+      }),
     ),
     year: w.publication_year ?? undefined,
     venue: w.primary_location?.source?.display_name ?? undefined,
@@ -94,9 +103,11 @@ function dataciteToCandidate(d: Json): Candidate {
     id: doi,
     url: `https://doi.org/${doi}`,
     title: decodeEntities(a.titles?.[0]?.title ?? ''),
-    authors: (a.creators ?? [])
-      .filter((c: Json) => c.nameType !== 'Organizational')
-      .map((c: Json) => c.familyName ?? familyFromDisplay(String(c.name ?? ''))),
+    ...persons(
+      (a.creators ?? [])
+        .filter((c: Json) => c.nameType !== 'Organizational')
+        .map((c: Json) => ({ family: c.familyName ?? familyFromDisplay(String(c.name ?? '')), given: c.givenName ?? '' })),
+    ),
     year: a.publicationYear ? Number(a.publicationYear) : undefined,
     venue: a.container?.title ?? a.publisher?.name ?? a.publisher ?? undefined,
     doi,

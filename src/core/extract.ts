@@ -1,7 +1,7 @@
 import type { Identifiers } from './types';
 
 const DOI_RE = /\b(10\.\d{4,9}\/[^\s"<>]+)/gi;
-const ARXIV_RE = /(?:arxiv(?:\s*preprint)?\s*(?:abs\/|:)\s*|arxiv\.org\/(?:abs|pdf)\/)(\d{4}\.\d{4,5})(?:v\d+)?/gi;
+const ARXIV_RE = /(?:arxiv(?:\s*preprint)?\s*(?:abs\/|:|,)\s*(?:arxiv:)?\s*|arxiv\.org\/(?:abs|pdf)\/)(\d{4}\.\d{4,5})(?:v\d+)?/gi;
 const URL_RE = /\bhttps?:\/\/[^\s<>"]+/gi;
 
 function trimTrailing(s: string): string {
@@ -57,26 +57,34 @@ export function guessTitle(raw: string): string {
     // Encoding-damaged quotes often arrive as "?" (e.g. `Oleksy. ?Inforex ? a Collaborative ...?. In:`).
     raw.match(/(?:^|[.,]\s)\?((?:[^?]| \? ){12,300}?)\?(?=[.,]?(?:\s|$))/);
   if (quoted) return quoted[1];
-  const s = raw.replace(URL_RE, ' ');
+  // Repair missing spaces after sentence dots ("Ng.Dynamic pooling") so segments split correctly.
+  const s = raw.replace(URL_RE, ' ').replace(/(?<=[a-z]{2})\.(?=[A-Z][a-z])/g, '. ');
   const afterYear = s.match(/\((?:19|20)\d{2}[a-z]?(?:,[^)]*)?\)\.?\s*(.+)/);
   if (afterYear) {
-    const rest = afterYear[1];
-    const cut = rest.split(/\.\s+(?=[A-Z])|\. In[: ]|\.\s*(?:arXiv|Proceedings|In )/)[0];
+    const cut = cutVenue(afterYear[1]);
     if (cut.length >= 4) return cut;
   }
   // "A. Author, B. Author, and C. Author. Title of the paper. In Venue, 2023." — skip the author segment.
-  const segments = s.split(/(?<![A-Z]|\bet al)\.\s+(?=[A-Z0-9“"])/).map((x) => x.trim());
+  const segments = s.split(/(?<![A-Z]|\bet al)\.\s+(?=[A-Za-z0-9“"])/).map((x) => x.trim());
   if (segments.length >= 2 && looksLikeAuthors(segments[0])) {
-    const title = segments.slice(1).find((x) => x.split(/\s+/).length >= 2 && !/^(In|Proceedings|arXiv|Journal)\b/.test(x));
-    if (title) return title;
+    const title = segments.slice(1).find((x) => x.split(/\s+/).length >= 2 && !/^(In|Proceedings|arXiv|Journal)\b/i.test(x));
+    if (title) return cutVenue(title);
   }
   return s.slice(0, 200);
 }
 
+function cutVenue(text: string): string {
+  return text.split(/\.\s+(?=[A-Z])|\.\s*(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)/)[0].trim();
+}
+
 function looksLikeAuthors(segment: string): boolean {
-  const words = segment.split(/\s+/);
-  const capitalised = words.filter((w) => /^[A-Z][a-zA-Z'’-]*[,.]?$|^[A-Z]\.$/.test(w) || /^(and|&|et|al\.?)$/.test(w)).length;
-  return /,|\band\b|&|et al/.test(segment) && capitalised / words.length > 0.7;
+  const words = segment.split(/\s+/).filter(Boolean);
+  const namey = words.filter(
+    (w) => /^[A-Z\u00C0-\u024F][^\s]*[,.]?$/.test(w) || /^[A-Z]\.$/.test(w) || /\?/.test(w) || /^(and|&|et|al\.?|van|von|de|der|da|del|la|le)$/.test(w),
+  ).length;
+  const multiple = /,|\band\b|&|et al/.test(segment);
+  // A single author is two to four capitalised words ("Augustine Kong").
+  return namey / words.length > 0.7 && (multiple || (words.length >= 2 && words.length <= 4));
 }
 
 export function hasEtAl(raw: string): boolean {
@@ -96,9 +104,42 @@ export function splitReferences(text: string): string[] {
   if (numbered.length > 1) return numbered.map((s) => joinLines(s.replace(/^\d{1,3}\.\s+/, '')));
   const blocks = clean.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
   if (blocks.length > 1) return blocks.map(joinLines);
-  return clean.split(/\n/).map((s) => s.trim()).filter((s) => s.length > 20);
+  return splitReferenceLines(clean.split(/\n/));
 }
 
 function joinLines(s: string): string {
   return s.replace(/-\n(?=[a-z])/g, '').replace(/\s*\n\s*/g, ' ').trim();
+}
+
+/**
+ * Group wrapped lines (copied from a PDF) into references. A new reference starts at a numbered marker,
+ * or where the previous line closed a reference (ends with ".", a year, a DOI or URL) and the line opens
+ * with an author-like token ("Surname," / "Firstname Surname" / "A. Surname").
+ */
+export function splitReferenceLines(lines: string[]): string[] {
+  const refs: string[] = [];
+  let cur = '';
+  const flush = () => {
+    const r = cur.replace(/\s+/g, ' ').trim();
+    if (r.length > 20) refs.push(r);
+    cur = '';
+  };
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const marker = line.match(/^(?:\[\d{1,3}\]|\d{1,3}\.)\s+(.*)$/);
+    const closes = /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim());
+    const opens = /^(?:[A-Z\u00C0-\u024F][\w'’\u00C0-\u024F-]+,\s|[A-Z][a-z\u00C0-\u024F'’-]+\s+(?:[A-Z]\.\s*)*[A-Z][a-z\u00C0-\u024F'’-]+[,.]|[A-Z]\.\s*(?:[A-Z]\.\s*)*[A-Z][a-z])/.test(line);
+    if (marker) {
+      flush();
+      cur = marker[1];
+    } else if (!cur || (closes && opens)) {
+      flush();
+      cur = line;
+    } else {
+      cur = cur.endsWith('-') && /^[a-z]/.test(line) ? cur.slice(0, -1) + line : `${cur} ${line}`;
+    }
+  }
+  flush();
+  return refs;
 }

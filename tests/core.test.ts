@@ -1,0 +1,134 @@
+import { describe, expect, test } from 'bun:test';
+import { Http } from '../src/core/http';
+import { Sources } from '../src/core/sources';
+import { verifyReference } from '../src/core/verify';
+import { extractIdentifiers, guessTitle, splitReferences } from '../src/core/extract';
+import { bibToReference, parseBibtex } from '../src/core/bibtex';
+import type { Candidate } from '../src/core/types';
+
+/** Offline registry: identifier lookups and searches answer from fixed records. */
+class FakeSources extends Sources {
+  constructor(private readonly byId: Record<string, Candidate>, private readonly hits: Candidate[] = []) {
+    super({ http: new Http({ fetchImpl: () => Promise.reject(new Error('network disabled in tests')) }) });
+  }
+  override async byDoi(doi: string) {
+    return this.byId[doi.toLowerCase()] ?? null;
+  }
+  override async searchCrossref() {
+    return this.hits;
+  }
+  override async searchOpenAlex() {
+    return [];
+  }
+  override async huggingface() {
+    return null;
+  }
+  override async github() {
+    return null;
+  }
+}
+
+const deberta: Candidate = {
+  source: 'crossref',
+  id: '10.1000/deberta',
+  url: 'https://doi.org/10.1000/deberta',
+  title: 'DeBERTa: Decoding-enhanced BERT with Disentangled Attention',
+  authors: ['He', 'Liu', 'Gao', 'Chen'],
+  given: ['Pengcheng', 'Xiaodong', 'Jianfeng', 'Weizhu'],
+  year: 2021,
+  venue: 'International Conference on Learning Representations',
+};
+
+describe('verifyReference', () => {
+  test('a faithful citation is verified', async () => {
+    const r = await verifyReference(
+      'Pengcheng He, Xiaodong Liu, Jianfeng Gao, and Weizhu Chen. Deberta: Decoding-enhanced bert with disentangled attention. In International Conference on Learning Representations (ICLR), 2021',
+      { sources: new FakeSources({}, [deberta]) },
+    );
+    expect(r.status).toBe('verified');
+  });
+
+  test('a swapped first name on a real author is a metadata mismatch', async () => {
+    const r = await verifyReference(
+      'Pengcheng He, Weizhu Liu, Jianfeng Gao, and Weizhu Chen. Deberta: Decoding-enhanced bert with disentangled attention. In ICLR, 2021',
+      { sources: new FakeSources({}, [deberta]) },
+    );
+    expect(r.status).toBe('mismatch');
+    expect(r.checks.find((c) => c.field === 'authors')?.result).not.toBe('match');
+  });
+
+  test('a DOI that belongs to another work is reported as such', async () => {
+    const other: Candidate = { ...deberta, id: '10.1000/other', doi: '10.1000/other', title: 'Recognizing the value of software: a software citation guide', viaIdentifier: true };
+    const r = await verifyReference('Daina Bouquin et al. “Credit Lost: Two decades of software citation in astronomy”. In: F1000Research 9 (2020). doi: 10.1000/other', {
+      sources: new FakeSources({ '10.1000/other': other }),
+    });
+    expect(r.status).toBe('mismatch');
+    expect(r.summary).toContain('different work');
+  });
+
+  test('an unregistered DOI with no matching record is not found', async () => {
+    const r = await verifyReference('A. Author and B. Writer. A study that does not exist at all. Journal of Nothing 3(2), 2021. doi: 10.9999/fake.123', {
+      sources: new FakeSources({}),
+    });
+    expect(r.status).toBe('not_found');
+  });
+
+  test('placeholder arXiv identifiers are called out', async () => {
+    const r = await verifyReference('Nuo Lou and et al. Dsp: Diffusion-based span prediction for masked text modeling. arXiv preprint arXiv:2305.XXXX, 2023', {
+      sources: new FakeSources({}),
+    });
+    expect(r.status).toBe('not_found');
+    expect(r.summary).toContain('placeholder');
+  });
+
+  test('citing a later version of a preprint is not a year error', async () => {
+    const preprint: Candidate = {
+      source: 'datacite', id: '10.48550/arxiv.1610.02424', url: 'https://doi.org/10.48550/arxiv.1610.02424', doi: '10.48550/arxiv.1610.02424',
+      title: 'Diverse Beam Search: Decoding Diverse Solutions from Neural Sequence Models', authors: ['Vijayakumar', 'Cogswell'], given: ['Ashwin K', 'Michael'],
+      year: 2016, venue: 'arXiv', viaIdentifier: true,
+    };
+    const r = await verifyReference('Ashwin K Vijayakumar and Michael Cogswell. Diverse beam search: Decoding diverse solutions from neural sequence models. arXiv, 1610.02424, 2018', {
+      sources: new FakeSources({ '10.48550/arxiv.1610.02424': preprint }),
+    });
+    expect(r.status).toBe('verified');
+  });
+
+  test('an unindexed web page is not labelled as fabricated', async () => {
+    const r = await verifyReference('CiteX. (2026). CiteX: Workshop on Citation Extraction and Parsing. https://sites.google.com/view/citex/start', {
+      sources: new FakeSources({}),
+    });
+    expect(r.status).toBe('unverifiable');
+  });
+});
+
+describe('extraction', () => {
+  test('identifiers: DOI, arXiv in several spellings, Hugging Face and GitHub', () => {
+    const ids = extractIdentifiers('x doi: 10.1038/s41597-023-02208-w. arXiv, 1610.02424 https://huggingface.co/org/model https://github.com/a/b.');
+    expect(ids.dois).toEqual(['10.1038/s41597-023-02208-w']);
+    expect(ids.arxiv).toEqual(['1610.02424']);
+    expect(ids.huggingface).toEqual(['org/model']);
+    expect(ids.github).toEqual(['a/b']);
+  });
+
+  test('title guess skips the author list in "Authors. Title. Venue" style', () => {
+    expect(guessTitle('Ari Holtzman, Jan Buys, and Yejin Choi. The curious case of neural text degeneration. arXiv preprint arXiv:1904.09751, 2019')).toBe(
+      'The curious case of neural text degeneration',
+    );
+  });
+
+  test('wrapped lines from a PDF are regrouped into references', () => {
+    const text = 'Kuhn, L., Gal, Y., & Farquhar, S. (2023). Semantic uncertainty: Linguistic\ninvariances for uncertainty estimation. In ICLR.\nWilliams, A., Nangia, N., & Bowman, S. R. (2018). A broad-coverage challenge\ncorpus for sentence understanding. In NAACL.';
+    expect(splitReferences(text)).toHaveLength(2);
+  });
+
+  test('numbered bibliographies split on their markers', () => {
+    expect(splitReferences('[1] A. B. First paper title here. 2020.\n[2] C. D. Second paper title here. 2021.')).toHaveLength(2);
+  });
+
+  test('BibTeX entries become plain references with their DOI', () => {
+    const [e] = parseBibtex('@article{k, author={He, Pengcheng and Liu, Xiaodong}, title={{DeBERTa}: Decoding-enhanced {BERT}}, journal={J}, year={2021}, doi={10.1000/x}}');
+    const ref = bibToReference(e);
+    expect(ref).toContain('DeBERTa: Decoding-enhanced BERT');
+    expect(ref).toContain('https://doi.org/10.1000/x');
+  });
+});

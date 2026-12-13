@@ -10,6 +10,8 @@ export interface Candidate {
   title: string;
   /** Family names (or organisation names) in citation order. */
   authors: string[];
+  /** Given names aligned with `authors` (empty string when unknown). */
+  given?: string[];
   year?: number;
   /** Other years the same work is known under (online-first, preprint, ...). */
   altYears?: number[];

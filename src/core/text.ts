@@ -80,7 +80,12 @@ export function containsName(haystackTokens: string[], familyName: string): bool
   // Every part of a compound surname must be present ("van der Berg" -> "berg" is enough when particles are short).
   const significant = parts.filter((p) => p.length > 3);
   const check = significant.length ? significant : parts;
-  return check.every((p) => haystackTokens.some((t) => t === p || fuzzyTokenEq(t, p) || damagedEq(t, p)));
+  return check.every((p) => haystackTokens.some((t) => t === p || fuzzyTokenEq(t, p) || damagedEq(t, p) || truncatedEq(t, p)));
+}
+
+/** "Szepesv ri" for "Szepesvári": a long leading fragment of the name survived the damage. */
+function truncatedEq(token: string, name: string): boolean {
+  return token.length >= 5 && name.startsWith(token) && token.length >= name.length * 0.6;
 }
 
 /**
@@ -100,4 +105,8 @@ export function jaccard(a: string[], b: string[]): number {
   let inter = 0;
   for (const x of A) if (B.has(x)) inter++;
   return inter / (A.size + B.size - inter);
+}
+
+export function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

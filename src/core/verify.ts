@@ -1,6 +1,6 @@
 import type { Candidate, FieldCheck, Identifiers, Status, VerifyResult } from './types';
 import { extractIdentifiers, extractYears, guessTitle, hasEtAl } from './extract';
-import { containsName, contentTokens, orderedCoverage, tokens } from './text';
+import { containsName, contentTokens, escapeRe, orderedCoverage, tokens } from './text';
 import { SourceUnavailableError } from './http';
 import type { Sources } from './sources';
 
@@ -18,6 +18,8 @@ const TITLE_MATCH = 0.9;
 const TITLE_CLOSE = 0.7;
 const VENUE_CUE = /\b(journal|proceedings|proc\.|conference|transactions|symposium|workshop on|review|letters|annals|lecture notes|in:|in proceedings)\b/i;
 const NONSCHOLARLY_CUE = /\b(ansi|niso|iso\s?\d|w3c|rfc\s?\d|standard|website|web page|blog|accessed|retrieved|visited on)\b/i;
+/** Formats registries index poorly: absence from Crossref/OpenAlex says little about existence. */
+const GREY_LITERATURE_CUE = /\b(tech\.?\s*rep|technical report|thesis|dissertation|manuscript|unpublished|working paper|white paper)\b/i;
 const JOURNAL_CUE = /\b(journal|transactions|letters|annals)\b/i;
 
 interface Scored {
@@ -32,7 +34,8 @@ interface Scored {
 }
 
 function scoreCandidate(c: Candidate, raw: string, rawTokens: string[], titleGuess: string): Scored {
-  const titleCov = orderedCoverage(c.title, raw);
+  // Compare both with and without hyphens ("knowledgebase" vs "Knowledge-Base").
+  const titleCov = Math.max(orderedCoverage(c.title, raw), orderedCoverage(c.title.replace(/-/g, ''), raw.replace(/-/g, '')));
   // The reverse direction is only meaningful when a title could actually be isolated from the citation.
   const isolated = contentTokens(titleGuess).length >= 1 && titleGuess.length < raw.length * 0.75;
   const titleRev = isolated ? orderedCoverage(titleGuess, c.title) : titleCov;
@@ -43,6 +46,10 @@ function scoreCandidate(c: Candidate, raw: string, rawTokens: string[], titleGue
   const authorFrac = checked.length ? found.length / checked.length : 0;
   const score = titleCov * 3 + titleRev + authorFrac * 1.5 + (firstAuthorFound ? 0.5 : 0) + (c.viaIdentifier ? 0.3 : 0);
   return { c, titleCov, titleRev, authorsFound: found.length, authorsChecked: checked.length, firstAuthorFound, score, rawTokens };
+}
+
+function isPreprint(c: Candidate): boolean {
+  return /arxiv|ssrn|biorxiv|medrxiv|zenodo|preprint|posted-content/i.test(`${c.venue ?? ''} ${c.type ?? ''} ${c.doi ?? ''}`);
 }
 
 /** Page range cited in the reference, ignoring years. */
@@ -66,39 +73,89 @@ function citedVolume(raw: string): string | null {
   return m ? m[1] : null;
 }
 
+/** How many author names are written out before "et al." / an ellipsis. */
+function citedAuthorCount(raw: string): number {
+  const head = raw.split(/\bet\s*al\b|&\s*al\b|\.\.\.|…|\s\?\s(?=[A-Z])/i)[0];
+  return head
+    .split(/,\s*|\s+and\s+|\s*&\s*/)
+    .filter((part) => /[A-Z\u00C0-\u024F][a-z\u00DF-\u024F?]{1,}/.test(part) && part.trim().split(/\s+/).length <= 4).length;
+}
+
+/**
+ * Authors whose surname matches but whose written first name or initial contradicts the record
+ * ("Weizhu Liu" cited for "Xiaodong Liu"). Only full ASCII-letter first names / initials are compared.
+ */
+function givenNameConflicts(c: Candidate, raw: string, upTo: number): string[] {
+  const out: string[] = [];
+  const strip = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const text = strip(raw);
+  for (let i = 0; i < Math.min(upTo, c.authors.length); i++) {
+    const family = strip(c.authors[i]);
+    const given = strip(c.given?.[i] ?? '').trim();
+    if (!/[A-Za-z]{2}/.test(family) || !/^[A-Za-z]/.test(given)) continue;
+    // Shared surnames ("Wang", "Xu") cannot be attributed to one person reliably.
+    if (c.authors.filter((a) => strip(a) === family).length > 1) continue;
+    const fam = escapeRe(family);
+    // "Weizhu Liu" (first name before surname) or "Liu, W." (initial after surname); every occurrence is considered.
+    const cited = [
+      ...[...text.matchAll(new RegExp(`(?<![\\w-])([A-Z][a-z]{2,})\\s+(?:[A-Z]\\.\\s*)?${fam}\\b`, 'g'))].map((m) => m[1]),
+      ...[...text.matchAll(new RegExp(`\\b${fam},\\s*([A-Z])\\.`, 'g'))].map((m) => m[1]),
+    ];
+    if (cited.length === 0) continue;
+    // Any part of the recorded given name may be the one written out ("Yasin Abbasi", "Yik-Cheung").
+    const initials = given.split(/[\s.-]+/).filter(Boolean).map((p) => p[0].toUpperCase());
+    if (!cited.some((n) => initials.includes(n[0].toUpperCase()))) out.push(`${c.authors[i]} (cited “${cited[0]}”, record “${given}”)`);
+  }
+  return out;
+}
+
+
 function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): FieldCheck[] {
   const c = s.c;
   const checks: FieldCheck[] = [];
   checks.push({
     field: 'title',
-    result: s.titleCov >= TITLE_MATCH && s.titleRev >= 0.6 ? 'match' : s.titleCov >= TITLE_CLOSE ? 'partial' : 'mismatch',
+    result: isTitleMatch(s) ? (s.titleCov >= TITLE_MATCH ? 'match' : 'partial') : s.titleCov >= TITLE_CLOSE ? 'partial' : 'mismatch',
     detail: `${Math.round(s.titleCov * 100)}% of the record title appears in the citation: “${c.title}”`,
   });
 
   if (s.authorsChecked > 0 && c.source !== 'huggingface' && c.source !== 'github') {
     const total = c.authors.length;
+    // With "et al." only the names actually written out are expected; otherwise every record author (up to 12).
+    const expectedCount = etAl ? Math.max(1, Math.min(citedAuthorCount(raw), total)) : Math.min(total, 12);
+    const expected = c.authors.slice(0, expectedCount).filter((a) => /[A-Za-z\u00C0-\u024F]{2}/.test(a));
+    const missing = expected.filter((a) => !containsName(s.rawTokens, a));
+    const conflicts = givenNameConflicts(c, raw, expectedCount);
     let result: FieldCheck['result'];
-    if (!s.firstAuthorFound && s.authorsFound === 0) result = 'mismatch';
-    else if (etAl || total > 8) result = s.firstAuthorFound ? 'match' : 'partial';
-    else result = s.authorsFound === s.authorsChecked ? 'match' : 'mismatch';
-    const missing = c.authors.slice(0, 8).filter((a) => !containsName(s.rawTokens, a));
+    if (missing.length === 0 && conflicts.length === 0) result = 'match';
+    // One missing surname in a long list is usually a typo; a contradicted first name is not.
+    else if (conflicts.length === 0 && missing.length === 1 && expected.length >= 4) result = 'partial';
+    else result = 'mismatch';
+    const problems = [
+      missing.length ? `not in the citation: ${missing.slice(0, 4).join(', ')}` : '',
+      conflicts.length ? `first name differs for ${conflicts.slice(0, 3).join('; ')}` : '',
+    ].filter(Boolean);
     checks.push({
       field: 'authors',
       result,
       detail:
         result === 'match'
-          ? `Record authors found in the citation (${s.authorsFound}/${s.authorsChecked} checked).`
-          : `Record lists ${total} author(s); not found in the citation: ${missing.slice(0, 4).join(', ') || '—'}.`,
+          ? `All ${expected.length} expected record author(s) appear in the citation.`
+          : `Record lists ${total} author(s); ${problems.join('; ')}.`,
     });
   }
 
   if (years.length && c.year) {
     const known = new Set([c.year, ...(c.altYears ?? [])]);
     const diff = Math.min(...years.slice(0, 2).flatMap((y) => [...known].map((k) => Math.abs(k - y))));
+    // A preprint record carries its first-posting year; citing a later version or the published paper is normal.
+    const preprintLater = isPreprint(c) && years[0] > c.year;
     checks.push({
       field: 'year',
-      result: diff === 0 ? 'match' : diff === 1 ? 'partial' : 'mismatch',
-      detail: diff === 0 ? `Year ${c.year} matches.` : `Citation says ${years[0]}, record says ${[...known].join('/')}.`,
+      result: diff === 0 ? 'match' : diff === 1 || preprintLater ? 'partial' : 'mismatch',
+      detail: diff === 0
+        ? `Year ${c.year} matches.`
+        : `Citation says ${years[0]}, record says ${[...known].join('/')}${preprintLater ? ' (first posted as a preprint)' : ''}.`,
     });
   }
 
@@ -121,7 +178,7 @@ function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): Fi
     });
   }
 
-  if (c.venue && VENUE_CUE.test(raw) && !/arxiv|ssrn|biorxiv|zenodo|preprint/i.test(c.venue + ' ' + (c.type ?? ''))) {
+  if (c.venue && VENUE_CUE.test(raw) && !isPreprint(c)) {
     const best = Math.max(...c.venue.split(' / ').map((v) => orderedCoverage(v, raw)));
     // Proceedings are cited under many names (series, event, publisher); only a journal claim is a hard conflict.
     const journalClaim = JOURNAL_CUE.test(raw.replace(c.title, ' '));
@@ -141,7 +198,11 @@ function looksNonScholarly(raw: string, ids: Identifiers): boolean {
 
 /** Title found in both directions (record title inside the citation, and the cited title inside the record title). */
 function isTitleMatch(s: Scored): boolean {
-  return s.titleCov >= TITLE_MATCH && s.titleRev >= 0.6;
+  if (s.titleRev < 0.6) return false;
+  if (s.titleCov >= TITLE_MATCH) return true;
+  // Long titles cited with one word dropped ("... Challenge for Reading" vs "... Challenge Dataset for Reading").
+  const n = contentTokens(s.c.title).length;
+  return n >= 8 && Math.round((1 - s.titleCov) * n) <= 1;
 }
 
 /** The record names persons, and none of them appear in the citation. */
@@ -158,6 +219,8 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   const rawTokens = [...new Set([...tokens(raw), ...tokens(raw.replace(/(?<=\w)\?(?=\w)/g, ''))])];
   const titleGuess = guessTitle(raw);
   const etAl = hasEtAl(raw) || /\s\?\s+[A-Z][a-z]+,/.test(raw);
+  // Template identifiers left in place by a text generator ("arXiv:2305.XXXX", "10.1000/xxxx").
+  const placeholder = raw.match(/\barxiv:\s*\d{4}\.[x?]{3,}\b|\b10\.\d{4,9}\/\S*x{4,}\S*|\bdoi:\s*x{3,}/i)?.[0];
   const sourceErrors: string[] = [];
   const pool: Candidate[] = [];
   const unresolvedDois: string[] = [];
@@ -263,6 +326,10 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
     .sort((a, b) => a.bad.length - b.bad.length);
   if (goods[0]) {
     const { s: good, checks, bad } = goods[0];
+    if (placeholder) {
+      checks.push({ field: 'identifier', result: 'mismatch', detail: `Placeholder identifier “${placeholder}”.` });
+      bad.push(checks[checks.length - 1]);
+    }
     const where = good.c.source === 'crossref' ? 'Crossref' : good.c.source === 'openalex' ? 'OpenAlex' : 'DataCite';
     if (bad.length === 0) return result('verified', `Matches ${where} record ${good.c.url}.`, checks, good.c);
     return result('mismatch', `The work exists, but the citation's ${bad.map((b) => b.field).join(', ')} ${bad.length > 1 ? 'do' : 'does'} not match the record.`, checks, good.c);
@@ -280,12 +347,20 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   if (nonScholarly && looksNonScholarly(raw, ids)) {
     return result('unverifiable', 'Looks like a web page, standard, or other non-indexed resource; check the link by hand.');
   }
+  if (GREY_LITERATURE_CUE.test(raw) || (years[0] !== undefined && years[0] < 1990)) {
+    return result('unverifiable', 'Technical reports, theses and pre-1990 works are sparsely indexed; check this one by hand.', best ? fieldChecks(best, raw, years, etAl) : []);
+  }
 
   if (best && best.titleCov >= TITLE_CLOSE && best.firstAuthorFound) {
     const checks = fieldChecks(best, raw, years, etAl);
     return result('mismatch', `Closest record has a different title: “${best.c.title}”.`, checks, best.c);
   }
 
+  if (placeholder) {
+    return result('not_found', `Uses a placeholder identifier (“${placeholder}”) and matches no record — typical of generated text.`, [
+      { field: 'identifier', result: 'mismatch', detail: `Placeholder identifier “${placeholder}”.` },
+    ]);
+  }
   return result('not_found', 'No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.', best ? fieldChecks(best, raw, years, etAl) : []);
 }
 

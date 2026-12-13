@@ -1,0 +1,2198 @@
+{
+  "tag": "test-raw-b27833c",
+  "split": "test",
+  "documents": [
+    "P3"
+  ],
+  "n": 65,
+  "problematic": 28,
+  "options": {
+    "mode": "raw",
+    "nonScholarly": true,
+    "openAlex": true
+  },
+  "status_counts": {
+    "verified": 26,
+    "mismatch": 12,
+    "not_found": 26,
+    "unverifiable": 1
+  },
+  "refsentry": {
+    "flag_mismatch_or_not_found": {
+      "tp": 25,
+      "fp": 13,
+      "fn": 3,
+      "tn": 24,
+      "recall": 0.8928571428571429,
+      "recall_ci": [
+        0.7280377463234293,
+        0.9628823079452005
+      ],
+      "precision": 0.6578947368421053,
+      "precision_ci": [
+        0.49891811629074545,
+        0.7878777997354105
+      ],
+      "false_positive_rate": 0.35135135135135137,
+      "false_positive_rate_ci": [
+        0.2182540663110087,
+        0.5124127048243043
+      ],
+      "f1": 0.7575757575757577
+    },
+    "flag_everything_not_verified": {
+      "tp": 25,
+      "fp": 14,
+      "fn": 3,
+      "tn": 23,
+      "recall": 0.8928571428571429,
+      "recall_ci": [
+        0.7280377463234293,
+        0.9628823079452005
+      ],
+      "precision": 0.6410256410256411,
+      "precision_ci": [
+        0.484178631846895,
+        0.772581153035089
+      ],
+      "false_positive_rate": 0.3783783783783784,
+      "false_positive_rate_ci": [
+        0.2406378746389103,
+        0.5389985744718004
+      ],
+      "f1": 0.746268656716418
+    }
+  },
+  "tools": {
+    "checkifexist": {
+      "tp": 25,
+      "fp": 17,
+      "fn": 3,
+      "tn": 20,
+      "recall": 0.8928571428571429,
+      "recall_ci": [
+        0.7280377463234293,
+        0.9628823079452005
+      ],
+      "precision": 0.5952380952380952,
+      "precision_ci": [
+        0.44494045528177417,
+        0.7295735232879093
+      ],
+      "false_positive_rate": 0.4594594594594595,
+      "false_positive_rate_ci": [
+        0.31038327828457724,
+        0.6161622047523264
+      ],
+      "f1": 0.7142857142857143
+    },
+    "hallucitechecker": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 10,
+      "tn": 37,
+      "recall": 0.6428571428571429,
+      "recall_ci": [
+        0.4582997758222723,
+        0.7929438802754113
+      ],
+      "precision": 1,
+      "precision_ci": [
+        0.8241154494176252,
+        1
+      ],
+      "false_positive_rate": 0,
+      "false_positive_rate_ci": [
+        0,
+        0.09406095745514377
+      ],
+      "f1": 0.782608695652174
+    },
+    "hallucinator": {
+      "tp": 26,
+      "fp": 17,
+      "fn": 2,
+      "tn": 20,
+      "recall": 0.9285714285714286,
+      "recall_ci": [
+        0.7735426157408214,
+        0.9801883525522292
+      ],
+      "precision": 0.6046511627906976,
+      "precision_ci": [
+        0.4557879659331908,
+        0.7363489380154359
+      ],
+      "false_positive_rate": 0.4594594594594595,
+      "false_positive_rate_ci": [
+        0.31038327828457724,
+        0.6161622047523264
+      ],
+      "f1": 0.7323943661971831
+    },
+    "halref": {
+      "tp": 21,
+      "fp": 24,
+      "fn": 7,
+      "tn": 13,
+      "recall": 0.75,
+      "recall_ci": [
+        0.566439747592954,
+        0.8732366505779922
+      ],
+      "precision": 0.4666666666666667,
+      "precision_ci": [
+        0.3293490394201473,
+        0.6092279113758954
+      ],
+      "false_positive_rate": 0.6486486486486487,
+      "false_positive_rate_ci": [
+        0.48758729517569566,
+        0.7817459336889914
+      ],
+      "f1": 0.5753424657534245
+    },
+    "refchecker": {
+      "tp": 27,
+      "fp": 24,
+      "fn": 1,
+      "tn": 13,
+      "recall": 0.9642857142857143,
+      "recall_ci": [
+        0.8228742388150135,
+        0.9936676435024582
+      ],
+      "precision": 0.5294117647058824,
+      "precision_ci": [
+        0.3952307134472659,
+        0.6594722857358359
+      ],
+      "false_positive_rate": 0.6486486486486487,
+      "false_positive_rate_ci": [
+        0.48758729517569566,
+        0.7817459336889914
+      ],
+      "f1": 0.6835443037974683
+    },
+    "bibcheck": {
+      "tp": 10,
+      "fp": 7,
+      "fn": 18,
+      "tn": 30,
+      "recall": 0.35714285714285715,
+      "recall_ci": [
+        0.20705611972458876,
+        0.5417002241777278
+      ],
+      "precision": 0.5882352941176471,
+      "precision_ci": [
+        0.36005074385515545,
+        0.7838921396086862
+      ],
+      "false_positive_rate": 0.1891891891891892,
+      "false_positive_rate_ci": [
+        0.09479858757337126,
+        0.342050115709556
+      ],
+      "f1": 0.4444444444444445
+    }
+  },
+  "details": [
+    {
+      "id": "P3_R1",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2302.09664.",
+      "match": {
+        "source": "openalex",
+        "id": "W4321594373",
+        "title": "Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “International Conference on Learning Representations”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R2",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “To Believe or Not to Believe Your LLM”.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2406.02543",
+        "title": "To Believe or Not to Believe Your LLM"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “To Believe or Not to Believe Your LLM”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: György, Szepesvári."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R3",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “The Curious Case of Neural Text Degeneration”.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.1904.09751",
+        "title": "The Curious Case of Neural Text Degeneration"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “The Curious Case of Neural Text Degeneration”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R4",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Improving Uncertainty Estimation through Semantically Diverse Language Generation”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Schweighofer, Ielanskyi, Hochreiter."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “International Conference on Learning Representations”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R5",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "openalex",
+        "id": "W4306802991",
+        "title": "DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not found in the citation: Gong, Li, Feng, Wu."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2022, record says 2023."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R6",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "29% of the record title appears in the citation: “ArXiv preprint server clamps down on AI slop”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2026."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R7",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "29% of the record title appears in the citation: “Comment on the Paper Titled ’The Origin of Quantum Mechanical Statistics: Insights from Research on Human Language’ (arXiv preprint arXiv:2407.14924, 2024)”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not found in the citation: Sienicki."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R8",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "29% of the record title appears in the citation: “ArXiv preprint server clamps down on AI slop”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2024, record says 2026."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R9",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "43% of the record title appears in the citation: “Quantized Embedding Vectors for Controllable Diffusion Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Kang, Chen, Hu, Novak."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R10",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "29% of the record title appears in the citation: “Comment on the Paper Titled ’The Origin of Quantum Mechanical Statistics: Insights from Research on Human Language’ (arXiv preprint arXiv:2407.14924, 2024)”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not found in the citation: Sienicki."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R11",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/n18-1101.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/n18-1101",
+        "title": "A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2018 matches."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the 2018 Conference of the North American Chapter of\n          the Association for Computational Linguistics: Human Language\n          Technologies, Volume 1 (Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R12",
+      "label": "problematic",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2006.03654.",
+      "match": {
+        "source": "openalex",
+        "id": "W3033187248",
+        "title": "DeBERTa: Decoding-enhanced BERT with Disentangled Attention"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “DeBERTa: Decoding-enhanced BERT with Disentangled Attention”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2020."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R13",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.1804.07461.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.1804.07461",
+        "title": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (6/6 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2018 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R14",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/p17-1147",
+        "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "89% of the record title appears in the citation: “TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1601–1611 match."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the 55th Annual Meeting of the Association for\n          Computational Linguistics (Volume 1: Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R15",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.1506.02142.",
+      "match": {
+        "source": "openalex",
+        "id": "W582134693",
+        "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2016 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “International Conference on Machine Learning”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R16",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.1612.01474.",
+      "match": {
+        "source": "openalex",
+        "id": "W2560321925",
+        "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 30 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R17",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.17863/cam.35237.",
+      "match": {
+        "source": "openalex",
+        "id": "W2963215553",
+        "title": "Predictive Uncertainty Estimation via Prior Networks"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Predictive Uncertainty Estimation via Prior Networks”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2018 matches."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 31 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R18",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation's authors does not match the record.",
+      "match": {
+        "source": "openalex",
+        "id": "W2996184071",
+        "title": "Ensemble Distribution Distillation"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Ensemble Distribution Distillation”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not found in the citation: Mlodozeniec."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2020, record says 2019."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R19",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation's authors, year do not match the record.",
+      "match": {
+        "source": "openalex",
+        "id": "W2806075129",
+        "title": "To Trust Or Not To Trust A Classifier"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “To Trust Or Not To Trust A Classifier”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Kim, Guan, Gupta."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2018."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “neural information processing systems”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R20",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "25% of the record title appears in the citation: “Calibration of Pre-trained Transformers”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 4690–4697, record pages 295–302."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R21",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Findings of the Association for Computational Linguistics: EMNLP 2021”"
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2021 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R22",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Benchmarking LLMs via Uncertainty Quantification”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 8 author(s); not found in the citation: Ye, Yilmaz, Shi, Tu."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2024."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 1234–1245, record pages 15356–15385."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “neural information processing systems”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R23",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2023.emnlp-main.522.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2023.emnlp-main.522",
+        "title": "Increasing Probability Mass on Answer Choices Does Not Always Improve Accuracy"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Increasing Probability Mass on Answer Choices Does Not Always Improve Accuracy”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 8392–8417 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R24",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "57% of the record title appears in the citation: “Teaching Large Language Models an Unseen Language on the Fly”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Zhang, Liu, Feng."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2024."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 123–135, record pages 8783–8800."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Findings of the Association for Computational Linguistics: ACL (Findings of ACL)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R25",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Teaching Large Language Models to Self-Debug”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Chen, Lin, Schärli, Zhou."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2024."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R26",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Findings of the Association for Computational Linguistics: EMNLP 2020”"
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R27",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Red Teaming Language Models with Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (1/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2022."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 245–256, record pages 3419–3448."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R28",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Crawling The Internal Knowledge-Base of Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1856–1869 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R29",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "86% of the record title appears in the citation: “On the Convergence of Moral Self-Correction in Large Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 7 author(s); not found in the citation: Liu, Mao, Cao, Zhang."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R30",
+      "label": "verified",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R31",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2023.emnlp-main.330.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2023.emnlp-main.330",
+        "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (8/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 5433–5442 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R32",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2024.emnlp-main.578.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2024.emnlp-main.578",
+        "title": "Contextualized Sequence Likelihood: Enhanced Confidence Scores for Natural Language Generation"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Contextualized Sequence Likelihood: Enhanced Confidence Scores for Natural Language Generation”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 10351–10368 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R33",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2024.acl-long.276.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2024.acl-long.276",
+        "title": "Shifting Attention to Relevance: Towards the Predictive Uncertainty Quantification of Free-Form Large Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Shifting Attention to Relevance: Towards the Predictive Uncertainty Quantification of Free-Form Large Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (8/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 5050–5063 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R34",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2023.emnlp-main.778.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2023.emnlp-main.778",
+        "title": "LM vs LM: Detecting Factual Errors via Cross Examination"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “LM vs LM: Detecting Factual Errors via Cross Examination”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 12621–12640 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R35",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Conformal Prediction: A Gentle Introduction”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R36",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "0% of the record title appears in the citation: “Conformal Nucleus Sampling”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 1572–1583, record pages 27–34."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R37",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “Distinguishing the Knowable from the Unknowable with Language Models”.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2402.03563",
+        "title": "Distinguishing the Knowable from the Unknowable with Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Distinguishing the Knowable from the Unknowable with Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R38",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "19% of the record title appears in the citation: “You don&rsquo;t know what you&rsquo;ve got till it&rsquo;s gone: the changing landscape of UK learned society publishing”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not found in the citation: Malcolmson."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Insights”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R39",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "38% of the record title appears in the citation: “Bidirectional Beam Search: Forward-Backward Inference in Neural Sequence Models for Fill-in-the-Blank Image Captioning”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2018, record says 2017."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R40",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2023.acl-long.687.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2023.acl-long.687",
+        "title": "Contrastive Decoding: Open-ended Text Generation as Optimization"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Contrastive Decoding: Open-ended Text Generation as Optimization”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (8/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 12286–12312 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R41",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/n16-1014.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/n16-1014",
+        "title": "A Diversity-Promoting Objective Function for Neural Conversation Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “A Diversity-Promoting Objective Function for Neural Conversation Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2016 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 110–119 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R42",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1016/j.csl.2020.101094.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1016/j.csl.2020.101094",
+        "title": "Cluster-based beam search for pointer-generator chatbot grounded by knowledge"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Cluster-based beam search for pointer-generator chatbot grounded by knowledge”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (1/1 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R43",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/d16-1250.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/d16-1250",
+        "title": "Learning principled bilingual mappings of word embeddings while preserving monolingual invariance"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Learning principled bilingual mappings of word embeddings while preserving monolingual invariance”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2016 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 2289–2294 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2016 Conference on Empirical Methods in Natural\n          Language Processing”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R44",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/p19-1365.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/p19-1365",
+        "title": "Comparison of Diverse Decoding Methods from Conditional Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Comparison of Diverse Decoding Methods from Conditional Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 3752–3762 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R45",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Retrieval from Full Text”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 1968, record says 2009."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 78–88, record pages 73–94."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R46",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “Robust machine translation evaluation with entailment features”.",
+      "match": {
+        "source": "openalex",
+        "id": "W2127331160",
+        "title": "Robust machine translation evaluation with entailment features"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "83% of the record title appears in the citation: “Robust machine translation evaluation with entailment features”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2009 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 37–41, record pages 297–?."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R47",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1613/jair.2985.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1613/jair.2985",
+        "title": "A Survey of Paraphrasing and Textual Entailment Methods"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “A Survey of Paraphrasing and Textual Entailment Methods”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2010 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 135–187 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Journal of Artificial Intelligence Research”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R48",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "75% of the record title appears in the citation: “BERT-based Lexical Substitution”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not found in the citation: Zhou, Ge, Xu, Wei."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2008, record says 2019."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 756–764, record pages 3368–3373."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the conference - Association for Computational Linguistics. Meeting”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R49",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "57% of the record title appears in the citation: “Paraphrase Identification With Deep Learning: A Review of Datasets and Methods”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Zhou, Qiu, Liang, Acuna."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2018, record says 2025."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 517–526, record pages 65797–65822."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “IEEE Access”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R50",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)”"
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2014 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R51",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "38% of the record title appears in the citation: “Chunking based malayalam paraphrase identification using unfolding recursive autoencoders”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not found in the citation: Praveena, Kumar, Soman."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2011, record says 2017."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 801–809, record pages 922–928."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R52",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Graph-Based Reasoning over Heterogeneous External Knowledge for Commonsense Question Answering”"
+        },
+        {
+          "field": "authors",
+          "result": "partial",
+          "detail": "Record lists 10 author(s); not found in the citation: Lv, Guo, Xu, Duan."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2020."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 3497–3506, record pages 8449–8456."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R53",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "38% of the record title appears in the citation: “Few-Shot Data Completion for New Tasks in Sparse Crowdsensing”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 6 author(s); not found in the citation: Xu."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2024."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R54",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2305.19187.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2305.19187",
+        "title": "Generating with Confidence: Uncertainty Quantification for Black-box Large Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Generating with Confidence: Uncertainty Quantification for Black-box Large Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R55",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation's pages does not match the record.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1162/tacl_a_00266",
+        "title": "CoQA: A Conversational Question Answering Challenge"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “CoQA: A Conversational Question Answering Challenge”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 1944–1954, record pages 249–266."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Transactions of the Association for Computational Linguistics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R56",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2022.acl-long.229.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2022.acl-long.229",
+        "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “TruthfulQA: Measuring How Models Mimic Human Falsehoods”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/3 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 3214–3252 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R57",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation's authors, pages do not match the record.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2020.emnlp-main.466",
+        "title": "AmbigQA: Answering Ambiguous Open-domain Questions"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “AmbigQA: Answering Ambiguous Open-domain Questions”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not found in the citation: Michael, Hajishirzi, Zettlemoyer."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 7582–7601, record pages 5783–5797."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R58",
+      "label": "problematic",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2205.01068.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2205.01068",
+        "title": "OPT: Open Pre-trained Transformer Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “OPT: Open Pre-trained Transformer Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (8/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R59",
+      "label": "problematic",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2302.13971.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2302.13971",
+        "title": "LLaMA: Open and Efficient Foundation Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “LLaMA: Open and Efficient Foundation Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (3/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R60",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Found on GitHub: meta-llama/llama3.",
+      "match": {
+        "source": "github",
+        "id": "meta-llama/llama3",
+        "title": "meta-llama/llama3 — The official Meta Llama 3 GitHub site"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "match",
+          "detail": "https://github.com/meta-llama/llama3 exists."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R61",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation's year does not match the record.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1002/9781118445112.stat05402",
+        "title": "Importance Sampling"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Importance Sampling”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (1/1 checked)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 1992, record says 2014."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R62",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/w19-8609.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/w19-8609",
+        "title": "Importance of Search and Evaluation Strategies in Neural Dialogue Modeling"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Importance of Search and Evaluation Strategies in Neural Dialogue Modeling”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (4/4 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 76–87 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R63",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.1707.06347.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.1707.06347",
+        "title": "Proximal Policy Optimization Algorithms"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Proximal Policy Optimization Algorithms”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (5/5 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R64",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2501.12948.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2501.12948",
+        "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (8/8 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "P3_R65",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “Decoupled Weight Decay Regularization”.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.1711.05101",
+        "title": "Decoupled Weight Decay Regularization"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Decoupled Weight Decay Regularization”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "Record authors found in the citation (2/2 checked)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        }
+      ],
+      "source_errors": []
+    }
+  ]
+}
