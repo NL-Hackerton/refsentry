@@ -61,11 +61,20 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 
 ### Unseen fabricated references (GPTZero NeurIPS 2025 table)
 
-87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.
+87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Never used for development; the result has not changed across engine versions since its first run.
 
 | Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |
 |---|---|---|---|---|---|
-| 85/87 | 59 | 26 | 2 | 0 | 98% (92%–99%) |
+| 85/87 | 60 | 25 | 2 | 0 | 98% (92%–99%) |
+
+### Unseen correct references (two published papers)
+
+Reference lists of two published papers that were never used in development (Badalova & Mayr 2026; Tian et al., EMNLP 2023), extracted from their PDFs. Every flag was checked by hand. First run: 6 of 52 references flagged, all false alarms; 3 came from PDF extraction (merged or split references), 3 from verification (a compound surname, a title ending in "?", a title that changed between preprint and publication). After fixing the first five, the same papers extract to 56 references and 2 are flagged.
+
+| Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |
+|---|---|---|---|---|
+| First run (unseen) | 52 | 6 | 12% (5%–23%) | 4 |
+| After the fixes it motivated (not unseen) | 56 | 2 | 4% (1%–12%) | 5 |
 
 ### Ablation (all 104 references)
 

@@ -6,6 +6,7 @@ All numbers on this page are produced by the scripts in `bench/` with the same e
 
 - **Badalova & Mayr (2026)**, *Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools*, Zenodo, [doi:10.5281/zenodo.24762550](https://doi.org/10.5281/zenodo.24762550), CC BY 4.0. 104 references from three documents, each manually labelled `verified` (68) or `problematic` (36), together with the binary outputs of six tools: CheckIfExist, HalluCiteChecker, Hallucinator, Hallucinated Reference Finder (HalRef), RefChecker and bibCheck. The paper describing it is [arXiv:2607.22693](https://arxiv.org/abs/2607.22693). File: `bench/data/badalova_mayr_2026.csv` (SHA-256 `27e9e9da5a729fb78484f8848dab8dc4a2b20d8ec0a953a44067e5ab57285da8`).
 - **GPTZero NeurIPS 2025 table** (`bench/data/gptzero_neurips2025.json`): fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers ([source](https://gptzero.me/news/neurips)). The 13 rows from the paper that is also document P3 above were removed, leaving 87 references never seen during development. Every item is problematic, so this set measures recall only.
+- **Unseen correct references** (`bench/data/unseen-real.json`): the complete reference lists of two published papers never used during development — Badalova & Mayr (2026, [arXiv:2607.22693v3](https://arxiv.org/abs/2607.22693v3)) and Tian et al. (EMNLP 2023, [ACL Anthology 2023.emnlp-main.330](https://aclanthology.org/2023.emnlp-main.330)) — extracted from their PDFs with `bench/pdfsplit.mjs`, the same code path as the app's PDF upload. The references are presumed correct; every one RefSentry flags is checked by hand (`bench/data/unseen-real-adjudication.json`). This set measures false alarms only, including errors from PDF extraction.
 - **Controlled corruptions** (`bench/synth.ts`): randomly sampled Crossref records, each cited correctly (control) and with five seeded corruptions. The sampled records are frozen in `bench/data/synthetic-source-records.json`.
 
 ## Protocol
@@ -14,6 +15,7 @@ All numbers on this page are produced by the scripts in `bench/` with the same e
 2. The engine was frozen (tag [`v0.1-frozen`](https://github.com/NL-Hackerton/refsentry/tree/v0.1-frozen)) and run **once** on document **P3** (65 references, a NeurIPS 2025 paper). This held-out run is the fair comparison with the six tools and is reported first. Its per-reference output is `bench/results/heldout-v0.1.json`; to reproduce: `git checkout v0.1-frozen && bun bench/run.ts --split test` (registries change over time, so a few answers may differ).
 3. The P3 errors were then analysed and the engine improved. Numbers on P3 after that point are **not held-out** and are labelled as such.
 4. The GPTZero set is run once with the final engine, as an unseen check of recall. Its result file is `bench/results/gptzero-current.json`; if that file is absent, the run has not been made yet and no result is claimed.
+5. The two unseen papers were run once (`bench/results/unseen-real-firstrun.json`, extraction in `bench/data/unseen-real-firstrun-extraction.json`). That run is the unseen result. Its flags were adjudicated, the causes fixed, and the papers run again; the second run is labelled as not unseen.
 
 A reference counts as **flagged** when RefSentry returns *Metadata mismatch* or *Not found*. *Can't check automatically* is reported separately, and every table also gives the result when it is counted as a flag. Intervals are Wilson 95% score intervals.
 
@@ -93,11 +95,20 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 
 ### Unseen fabricated references (GPTZero NeurIPS 2025 table)
 
-87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.
+87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Never used for development; the result has not changed across engine versions since its first run.
 
 | Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |
 |---|---|---|---|---|---|
-| 85/87 | 59 | 26 | 2 | 0 | 98% (92%–99%) |
+| 85/87 | 60 | 25 | 2 | 0 | 98% (92%–99%) |
+
+### Unseen correct references (two published papers)
+
+Reference lists of two published papers that were never used in development (Badalova & Mayr 2026; Tian et al., EMNLP 2023), extracted from their PDFs. Every flag was checked by hand. First run: 6 of 52 references flagged, all false alarms; 3 came from PDF extraction (merged or split references), 3 from verification (a compound surname, a title ending in "?", a title that changed between preprint and publication). After fixing the first five, the same papers extract to 56 references and 2 are flagged.
+
+| Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |
+|---|---|---|---|---|
+| First run (unseen) | 52 | 6 | 12% (5%–23%) | 4 |
+| After the fixes it motivated (not unseen) | 56 | 2 | 4% (1%–12%) | 5 |
 
 ### Ablation (all 104 references)
 
@@ -129,3 +140,19 @@ The frozen engine wrongly flagged 13 of 37 correct P3 references and missed 3 of
 <p>Table 1. Errors of the frozen engine on P3 and the resulting changes</p>
 
 Remaining known weaknesses: papers indexed by neither Crossref nor OpenAlex (some workshop and older conference papers) are reported as *Not found*; a sibling paper with a similar title by the same authors can be reported as *Metadata mismatch*; author mistakes hidden behind "et al." cannot be seen.
+
+## Failure analysis of the unseen correct references
+
+All 6 references flagged in the first run were correct references, so all 6 are false alarms:
+
+| Cause | Count | Example | Change made afterwards |
+|---|---|---|---|
+| PDF extraction merged two references | 2 | a URL broken by a space ("acl statement/"); a next reference starting with a three-word name ("Seo Yeon Park and") | A line ending in "/" can end a reference; "First Middle Last and" opens one; initials without a period ("Paul F Christiano") are recognised |
+| PDF extraction split a publisher line off a reference | 1 | "Curran Associates, Inc." | Short un-numbered fragments without a year are appended to the previous reference |
+| Compound surname cited with one part | 1 | "Chawla, D. S." for the record's "Singh Chawla" | One significant part of a compound surname is enough |
+| Title ending in "?" not separated from the venue | 1 | "…parameters of a language model? In Proceedings…" | A title can end at "?" before "In", "Proceedings", "arXiv" |
+| Citation uses the preprint title, record has the published title | 1 | Zhou et al., "Navigating the grey area" (EMNLP 2023) | Not fixed; still flagged in the second run |
+
+<p>Table 2. False alarms on the two unseen papers and the resulting changes</p>
+
+The fixed extraction also separated three other references that the first run had merged into their neighbours without raising a flag, which is why the same papers now yield 56 references instead of 52. In the second run the remaining false alarms are the preprint-title case and one of those three, an unpublished manuscript ("Ms., UIUC") that no registry indexes.

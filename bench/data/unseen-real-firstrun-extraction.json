@@ -1,0 +1,265 @@
+{
+ "note": "Extraction used by the first (unseen) run, before the fixes it motivated.",
+ "items": [
+  {
+   "document_id": "A1",
+   "reference_number": "R1",
+   "reference": "Abbonato, D. (2026). Checkifexist: Detecting citation hallucinations in the era of AI-generated content. arXiv preprint arXiv:2602.15871 . https://doi.org/10.48550/arXiv.2602.15871"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R2",
+   "reference": "Algaba, A., Holst, V., Tori, F., Mobin, M., Verbeken, B., Wenmackers, S., & Ginis, V. (2026). How deep do large language models internalize scientific literature and citation practices? Quantitative Science Studies , 7 , 1306–1321. https://doi.org/10.1162/QSS.a.502"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R3",
+   "reference": "Badalova, F., & Mayr, P. (2026). Manual reference verification dataset for hallucinated and suspicious citation detection tools. https://doi.org/10.5281/zenodo.24762550"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R4",
+   "reference": "Chawla, D. S. (2026). Researchers who use hallucinated references to face arXiv ban [Nature News article]. Nature . https://www.nature.com/articles/d41586-026-01595-5"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R5",
+   "reference": "Chen, Y., Quan, Y., Lin, X., & Tang, R. (2026). Where fake citations are made: Tracing field-level hallucination to specific neurons in LLMs. arXiv preprint arXiv:2604.18880 . https://doi.org/10.48550/arXiv.2604.18880"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R6",
+   "reference": "Emsley, R. (2023). ChatGPT: These are not hallucinations – they’re fabrications and falsifications. Schizophrenia , 9 , 52. https://doi.org/10.1038/s41537-023-00379-4"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R7",
+   "reference": "Erdem, O., Hassett, K., & Egriboyun, F. (2025). Hallucination in AI-generated financial literature reviews: Evaluating bibliographic accuracy. International Journal of Data Science and Analytics , 20 , 4501–4510. https://doi.org/10.1007/s41060-025-00731-0"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R8",
+   "reference": "Esau, P., Shmatko, N., Adam, A., & Cui, A. (2025, December). GPTZero finds over 50 new hallucinations in ICLR 2026 submissions [GPTZero news/investigation article, accessed 2026-06-23]. https://gptzero.me/news/iclr-2026/"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R9",
+   "reference": "Farquhar, S., Kossen, J., Kuhn, L., & Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. Nature , 630 , 625–630. https://doi.org/10.1038/s41586-024-07421-0"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R10",
+   "reference": "Gaillard, L. (n.d.). biblio-ref [GitHub repository, accessed 2026-12-02]. https://github.com/Inist-CNRS/web-services/tree/main/services/biblio-ref"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R11",
+   "reference": "Gaillard, L., Meneghel, V., Cuxac, P., & Cabanac, G. (2026). D´ etection de r´ ef´ erences bibliographiques hallucin´ ees ou r´ etract´ ees : bibCheck. INFORSID 2026: 44e congr` es de l’INFormatique des Organisations et Syst` emes d’Information et de D´ ecision , 247–262. https://cnrs.hal.science/hal-05633410"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R12",
+   "reference": "Gibney, E. (2025). Can researchers stop AI making up citations? [Nature News article]. Nature . https://www.nature.com/articles/d41586-025-02853-8"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R13",
+   "reference": "Jain, A., Nimonkar, P., & Jadhav, P. (2025). Citation integrity in the age of AI: Evaluating the risks of reference hallucination in maxillofacial literature. Journal of Cranio-Maxillofacial Surgery , 53 (10), 1871–1872. https://doi.org/10.1016/j.jcms.2025.08.004"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R14",
+   "reference": "Jurgens, D. (2026). Hallucinated-reference-finder [GitHub repository, accessed 2026-06-19]. https://github.com/davidjurgens/hallucinated-reference-finder"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R15",
+   "reference": "Jurgens, D., Liakata, M., Moreira, V., & Zhang, J. (2026). ACL statement on desk rejecting papers with hallucinated references [ACL 2026 official statement]. https://2026.aclweb.org/acl statement/ Lee, S., Kwon, J., Choi, J., Yun, J., Yu, S., Lee, Y., Jang, J., & Kim, Y. (2026). Reflens: End-to-end evidence-grounded citation verification with LLM agents. Proceedings of the AAAI Conference on Artificial Intelligence . https://doi.org/10.1609/aaai.v40i48.42361"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R16",
+   "reference": "Liu, Q., Zhou, Y., Portet, F., & Labb´ e, C. (2026). How are citations wrong? A taxonomy, dataset, and LLM analysis for scientific citation misrepresentation. https://arxiv.org/abs/2611.38957v1"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R17",
+   "reference": "Naddaf, M., & Quill, E. (2026). Hallucinated citations are polluting the scientific literature. What can be done? Nature , 652 , 26–29. https://doi.org/10.1038/d41586-026-00969-z Pangram. (2026). Pangram: AI writing and plagiarism detection . https://pangram.com/"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R18",
+   "reference": "Russinovich, M. (2026). Refchecker [GitHub repository, accessed 2026-06-19]. https://github.com/markrussinovich/refchecker"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R19",
+   "reference": "Russinovich, M., Kumar, R. S. S., & Salem, A. (2026). Phantom references: Hallucinated citations that survive peer review at top-tier conferences. https://arxiv.org/abs/2607.00738"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R20",
+   "reference": "Sakai, Y., Kamigaito, H., & Watanabe, T. (2026a). Hallucitation matters: Revealing the impact of hallucinated references with 300 hallucinated papers in ACL conferences. arXiv preprint arXiv:2601.18724 . https://doi.org/10.48550/arXiv.2601.18724"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R21",
+   "reference": "Sakai, Y., Kamigaito, H., & Watanabe, T. (2026b). Hallucitechecker: A lightweight toolkit for hallucinated citation detection and verification in the era of ai scientists. arXiv preprint arXiv:2604.26835 . https://doi.org/10.48550/arXiv.2604.26835"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R22",
+   "reference": "Shmatko, N., Adam, A., Esau, P., Cui, A., & Tian, E. (2026, January). GPTZero finds 100 new hallucinations in NeurIPS 2025 accepted papers [GPTZero news/investigation article, accessed 2026-06-23]. https://gptzero.me/news/neurips/"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R23",
+   "reference": "Spennemann, D. H. (2026). How unique are hallucinated citations offered by generative artificial intelligence models? arXiv preprint arXiv:2604.16407 . https://doi.org/10.48550/arXiv.2604.16407"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R24",
+   "reference": "Stringhini, G. (2026). Hallucinator: Detect hallucinated references in scientific papers [GitHub repository, accessed 13 May 2026]. https://github.com/gianlucasb/hallucinator"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R25",
+   "reference": "Topaz, M., Roguin, N., Gupta, P., Zhang, Z., & Peltonen, L.-M. (2026). Fabricated citations: An audit across 2.5 million biomedical papers. The Lancet , 407 (10541), 1779–1781. https://doi.org/10.1016/S0140-6736(26)00603-3"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R26",
+   "reference": "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports , 13 , 14045. https://doi.org/10.1038/s41598-023-41032-5"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R27",
+   "reference": "Watson, A. P. (2024). Hallucinated citation analysis: Delving into student-submitted AI-generated sources at the university of mississippi. The Serials Librarian . https://doi.org/10.1080/0361526X.2024.2433640"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R28",
+   "reference": "Wu, K., Wu, E., Wei, K., Zhang, A., Casasola, A., Nguyen, T., Riantawan, S., Shi, P., Ho, D., & Zou, J. (2025). An automated framework for assessing how well LLMs cite relevant medical references. Nature Communications , 16 , 3615. https://doi.org/10.1038/s41467-025-58551-6"
+  },
+  {
+   "document_id": "A1",
+   "reference_number": "R29",
+   "reference": "Zhao, Z., Wang, Y., Stuart, T., De Vaan, M., Ginsparg, P., & Yin, Y. (2026). LLM hallucinations in the wild: Large-scale evidence from non-existent citations. https://doi.org/10.48550/arXiv.2605.07723"
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R1",
+   "reference": "Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, Ben Mann, and Jared Kaplan. 2022a. Training a helpful and harmless assistant with reinforcement learning from human feedback."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R2",
+   "reference": "Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, Carol Chen, Catherine Olsson, Christopher Olah, Danny Hernandez, Dawn Drain, Deep Ganguli, Dustin Li, Eli Tran-Johnson, Ethan Perez, Jamie Kerr, Jared Mueller, Jeffrey Ladish, Joshua Landau, Kamal Ndousse, Kamile Lukosuite, Liane Lovitt, Michael Sellitto, Nelson Elhage, Nicholas Schiefer, Noemi Mercado, Nova DasSarma, Robert Lasenby, Robin Larson, Sam Ringer, Scott Johnston, Shauna Kravec, Sheer El Showk, Stanislav Fort, Tamera Lanham, Timothy Telleen-Lawton, Tom Conerly, Tom Henighan, Tristan Hume, Samuel R. Bowman, Zac Hatfield-Dodds, Ben Mann, Dario Amodei, Nicholas Joseph, Sam McCandlish, Tom Brown, and Jared Kaplan. 2022b. Constitutional AI: Harmlessness from ai feedback."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R3",
+   "reference": "Glenn W. Brier. 1950. Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review , 78(1):1–3."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R4",
+   "reference": "Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners. In Advances in Neural Information Processing Systems volume 33, pages 1877–1901. Curran Associates, Inc."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R5",
+   "reference": "Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, Harsha Nori, Hamid Palangi, Marco Tulio Ribeiro, and Yi Zhang. 2023. Sparks of artificial general intelligence: Early experiments with GPT-4. ArXiv preprint arXiv:2303.12712. Paul F Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, and Dario Amodei. 2017. Deep reinforcement learning from human preferences. In Advances in Neural Information Processing Systems , volume 30. Curran Associates, Inc. Wade Fagen-Ulmschneider. 2023. Perception of probability words. Ms., UIUC, 05-24-2023. Yonatan Geifman and Ran El-Yaniv. 2017. Selective classification for deep neural networks. In Proceedings of the 31st International Conference on Neural Information Processing Systems , NIPS’17, page 4885–4894, Red Hook, NY, USA. Curran Associates Inc."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R6",
+   "reference": "Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. 2017. On calibration of modern neural networks. In Proceedings of the 34th International Conference on Machine Learning , volume 70 of Proceedings of Machine Learning Research , pages 1321– 1330. PMLR."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R7",
+   "reference": "Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 1601–1611, Vancouver, Canada. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R8",
+   "reference": "Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan Perez, Nicholas Schiefer, Zac Hatfield-Dodds, Nova DasSarma, Eli Tran-Johnson, Scott Johnston, Sheer El-Showk, Andy Jones, Nelson Elhage, Tristan Hume, Anna Chen, Yuntao Bai, Sam Bowman, Stanislav Fort, Deep Ganguli, Danny Hernandez, Josh Jacobson, Jackson Kernion, Shauna Kravec, Liane Lovitt, Kamal Ndousse, Catherine Olsson, Sam Ringer, Dario Amodei, Tom Brown, Jack Clark, Nicholas Joseph, Ben Mann, Sam McCandlish, Chris Olah, and Jared Kaplan. 2022. Language models (mostly) know what they know. Arxiv arxiv:2207.05221."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R9",
+   "reference": "Lorenz Kuhn, Yarin Gal, and Sebastian Farquhar. 2023. Semantic uncertainty: Linguistic invariances for uncertainty estimation in natural language generation. In The Eleventh International Conference on Learning Representations ."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R10",
+   "reference": "Stephanie Lin, Jacob Hilton, and Owain Evans. 2022a. Teaching models to express their uncertainty in words. Transactions on Machine Learning Research . , Stephanie Lin, Jacob Hilton, and Owain Evans. 2022b. TruthfulQA: Measuring how models mimic human 5438 falsehoods. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 3214–3252, Dublin, Ireland. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R11",
+   "reference": "Charles Lord, Mark Lepper, and Elizabeth Preston. 1985. Considering the opposite: A corrective strategy for social judgment. Journal of personality and social psychology , 47:1231–43."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R12",
+   "reference": "Sabrina J. Mielke, Arthur Szlam, Emily Dinan, and Y- Lan Boureau. 2022. Reducing conversational agents’ overconfidence through linguistic calibration. Transactions of the Association for Computational Linguistics , 10:857–872."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R13",
+   "reference": "Thomas Mussweiler, Fritz Strack, and Tim Pfeiffer. 2000. Overcoming the inevitable anchoring effect: Considering the opposite compensates for selective accessibility. Personality and Social Psychology Bulletin , 26(9):1142–1150. OpenAI. 2023. Gpt-4 technical report."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R14",
+   "reference": "Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul F Christiano, Jan Leike, and Ryan Lowe. 2022. Training language models to follow instructions with human feedback. In Advances in Neural Information Processing Systems , volume 35, pages 27730–27744."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R15",
+   "reference": "Curran Associates, Inc."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R16",
+   "reference": "Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, D. Sculley, Sebastian Nowozin, Joshua V. Dillon, Balaji Lakshminarayanan, and Jasper Snoek. 2019. Can you trust your model’s uncertainty? evaluating predictive uncertainty under dataset shift. In Proceedings of the 33rd International Conference on Neural Information Processing Systems , Red Hook, NY, USA. Curran Associates Inc. Seo Yeon Park and Cornelia Caragea. 2022. On the calibration of pre-trained language models using mixup guided by area under the margin and saliency. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pages 5364–5374, Dublin, Ireland. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R17",
+   "reference": "Adam Roberts, Colin Raffel, and Noam Shazeer. 2020. How much knowledge can you pack into the parameters of a language model? In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) , pages 5418–5426, Online. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R18",
+   "reference": "Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei, and Paul Christiano. 2022. Learning to summarize from human feedback."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R19",
+   "reference": "Avijit Thawani, Jay Pujara, Filip Ilievski, and Pedro Szekely. 2021. Representing numbers in NLP: a survey and a vision. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies , pages 644–656, Online. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R20",
+   "reference": "Johannes Welbl, Nelson F. Liu, and Matt Gardner. 2017. Crowdsourcing multiple choice science questions. ArXiv , abs/1707.06209."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R21",
+   "reference": "Yuxin Xiao, Paul Pu Liang, Umang Bhatt, Willie Neiswanger, Ruslan Salakhutdinov, and Louis- Philippe Morency. 2022. Uncertainty quantification with pre-trained language models: A large-scale empirical analysis. In Findings of the Association for Computational Linguistics: EMNLP 2022 , pages 7273–7284, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R22",
+   "reference": "Kaitlyn Zhou, Dan Jurafsky, and Tatsunori Hashimoto. 2023. Navigating the grey area: Expressions of overconfidence and uncertainty in language models."
+  },
+  {
+   "document_id": "A2",
+   "reference_number": "R23",
+   "reference": "Daniel M. Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B. Brown, Alec Radford, Dario Amodei, Paul Christiano, and Geoffrey Irving. 2020. Fine-tuning language models from human preferences. 5439 Usage of likelihood expressions by 3.5-turbo 0.40 TriviaQA SciQ 0.35 TruthfulQA 0.30 0.25 0.20 0.15 0.10 0.05 Fraction of Responses 0.00 Almost No Chance Highly Unlikely Chances are Slight Little Chance Unlikely Probably Not About Even Better than Even Likely Probably Very Good Chance Highly Likely Almost Certain Likelihood Expression Figure 3: gpt-3.5-turbo usage rate of each likelihood expression; the model displays much lower verbalized confidence on TruthfulQA than on standard factual recall problems. Usage of likelihood expressions by GPT-4 TriviaQA 0.4 SciQ TruthfulQA 0.3 0.2 0.1 Fraction of Responses 0.0 Almost No Chance Highly Unlikely Chances are Slight Little Chance Unlikely Probably Not About Even Better than Even Likely Probably Very Good Chance Highly Likely Almost Certain Likelihood Expression Figure 4: gpt-4 usage rate of each likelihood expression; the model displays markedly lower verbalized confidence on TruthfulQA than on standard factual recall problems."
+  }
+ ]
+}

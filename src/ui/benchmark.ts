@@ -28,6 +28,7 @@ interface Summary {
   runs: Run[];
   synthetic?: { n: number; note: string; rows: { type: string; n: number; detected: number; rate: number; ci: [number, number] }[] };
   fresh?: { n: number; detected: number; rate: number; ci: [number, number]; note: string; counts: Record<string, number> };
+  unseenReal?: { note: string; adjudication: string; rows: { label: string; n: number; flagged: number; rate: number; ci: [number, number]; counts: Record<string, number> }[] };
   ablation?: { variant: string; change: string; m: Metric }[];
 }
 
@@ -72,6 +73,7 @@ export async function renderBenchmark(root: HTMLElement): Promise<void> {
     <div class="runs">${data.runs.map((r, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-run="${i}">${esc(r.label)}</button>`).join('')}</div>
     <div id="bench-run"></div>
     ${data.fresh ? `<h3>Unseen fabricated references</h3><p>${esc(data.fresh.note)}</p><p class="big"><b>${data.fresh.detected} of ${data.fresh.n}</b> flagged (${pct(data.fresh.rate)}, 95% CI ${pct(data.fresh.ci[0])}–${pct(data.fresh.ci[1])}); ${data.fresh.counts.unverifiable ?? 0} marked “Can’t check automatically”, ${data.fresh.counts.verified ?? 0} passed as verified.</p>` : ''}
+    ${data.unseenReal ? renderUnseenReal(data.unseenReal) : ''}
     ${data.ablation ? renderAblation(data.ablation) : ''}
     ${data.synthetic ? renderSynthetic(data.synthetic) : ''}
     <p class="muted small">Generated ${esc(data.generated)}. Reproduce with <code>npm run bench</code>; raw per-reference results are in the repository.</p>`;
@@ -118,6 +120,14 @@ function renderSynthetic(s: NonNullable<Summary['synthetic']>): string {
   return `<h3>Controlled corruptions</h3><p>${esc(s.note)}</p>
     <table class="metrics"><thead><tr><th>Corruption</th><th>n</th><th>Flagged</th><th>Rate (95% CI)</th></tr></thead><tbody>
     ${s.rows.map((r) => `<tr><td>${esc(r.type)}</td><td>${r.n}</td><td>${r.detected}</td><td>${pct(r.rate)} (${pct(r.ci[0])}–${pct(r.ci[1])})</td></tr>`).join('')}
+    </tbody></table>`;
+}
+
+function renderUnseenReal(u: NonNullable<Summary['unseenReal']>): string {
+  return `<h3>Unseen correct references</h3>
+    <p>${esc(u.note)} ${esc(u.adjudication)}</p>
+    <table class="metrics"><thead><tr><th>Run</th><th>References</th><th>Flagged (all false alarms)</th><th>False-alarm rate (95% CI)</th></tr></thead><tbody>
+    ${u.rows.map((r) => `<tr><td>${esc(r.label)}</td><td>${r.n}</td><td>${r.flagged}</td><td>${pct(r.rate)} (${pct(r.ci[0])}–${pct(r.ci[1])})</td></tr>`).join('')}
     </tbody></table>`;
 }
 

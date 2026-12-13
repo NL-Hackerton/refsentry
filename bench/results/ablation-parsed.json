@@ -12,7 +12,8 @@
     "mode": "parsed",
     "titleCheck": "reverse",
     "nonScholarly": true,
-    "openAlex": false
+    "openAlex": false,
+    "openAlexSearch": false
   },
   "status_counts": {
     "verified": 50,

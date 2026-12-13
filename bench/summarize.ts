@@ -92,11 +92,27 @@ if (existsSync(join(here, 'results/gptzero-current.json'))) {
     rate: m.recall,
     ci: m.recall_ci,
     counts: g.status_counts,
-    note: `${g.n} fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.`,
+    note: `${g.n} fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Never used for development; the result has not changed across engine versions since its first run.`,
+  };
+}
+// Correct references from two published papers never used in development (bench/data/unseen-real.json). The first
+// run is the unseen result; its flags were adjudicated by hand and motivated fixes, so the re-run is not unseen.
+let unseenReal;
+if (existsSync(join(here, 'results/unseen-real-firstrun.json')) && existsSync(join(here, 'results/unseen-real-current.json'))) {
+  const row = (file: string, label: string) => {
+    const r = load(file);
+    const m = r.refsentry.flag_mismatch_or_not_found;
+    return { label, n: r.n, flagged: m.fp, rate: m.false_positive_rate, ci: m.false_positive_rate_ci, counts: r.status_counts };
+  };
+  const adjudication = JSON.parse(readFileSync(join(here, 'data/unseen-real-adjudication.json'), 'utf8'));
+  unseenReal = {
+    note: 'Reference lists of two published papers that were never used in development (Badalova & Mayr 2026; Tian et al., EMNLP 2023), extracted from their PDFs. Every flag was checked by hand.',
+    rows: [row('unseen-real-firstrun.json', 'First run (unseen)'), row('unseen-real-current.json', 'After the fixes it motivated (not unseen)')],
+    adjudication: adjudication.summary as string,
   };
 }
 
-const out = { generated: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh, ablation };
+const out = { generated: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh, unseenReal, ablation };
 writeFileSync(join(here, '../public/benchmark.json'), JSON.stringify(out));
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -117,6 +133,10 @@ if (synthetic) {
 }
 if (fresh) {
   md += `\n### Unseen fabricated references (GPTZero NeurIPS 2025 table)\n\n${fresh.note}\n\n| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |\n|---|---|---|---|---|---|\n| ${fresh.detected}/${fresh.n} | ${fresh.counts.not_found} | ${fresh.counts.mismatch} | ${fresh.counts.unverifiable} | ${fresh.counts.verified} | ${pct(fresh.rate)} (${ci(fresh.ci)}) |\n`;
+}
+if (unseenReal) {
+  md += `\n### Unseen correct references (two published papers)\n\n${unseenReal.note} ${unseenReal.adjudication}\n\n| Run | References | Flagged (all false alarms) | False-alarm rate (95% CI) | Can't check automatically |\n|---|---|---|---|---|\n`;
+  for (const r of unseenReal.rows) md += `| ${r.label} | ${r.n} | ${r.flagged} | ${pct(r.rate)} (${ci(r.ci)}) | ${r.counts.unverifiable} |\n`;
 }
 if (ablation) {
   md += `\n### Ablation (all 104 references)\n\nEach variant switches off one component. The rows below the reference point run without the OpenAlex fallback, like the reference point itself. P1–P2 were used for development and P3 for error analysis, so these are comparisons between variants, not unbiased estimates.\n\n| Variant | Change | Caught | False alarms | Recall | False-positive rate (95% CI) |\n|---|---|---|---|---|---|\n`;

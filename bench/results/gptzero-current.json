@@ -2,7 +2,9 @@
   "tag": "gptzero-current",
   "split": "gptzero",
   "documents": [
-    "GZ"
+    "P1",
+    "P2",
+    "P3"
   ],
   "n": 87,
   "problematic": 87,
@@ -15,8 +17,8 @@
   },
   "status_counts": {
     "verified": 0,
-    "mismatch": 26,
-    "not_found": 59,
+    "mismatch": 25,
+    "not_found": 60,
     "unverifiable": 2
   },
   "refsentry": {
@@ -1293,17 +1295,13 @@
     {
       "id": "GZ_R48",
       "label": "problematic",
-      "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: year, pages.",
-      "match": {
-        "source": "crossref",
-        "id": "10.1002/9781119595663.ch27",
-        "title": "Delta Hedging"
-      },
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
       "checks": [
         {
           "field": "title",
-          "result": "match",
+          "result": "partial",
           "detail": "100% of the record title appears in the citation: “Delta Hedging”"
         },
         {
@@ -1548,17 +1546,17 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "60% of the record title appears in the citation: “An Empirical Study of Mamba-based Language Models”"
+          "detail": "33% of the record title appears in the citation: “Blockchains, Large Language Models, Cybercrime, and Forensics”"
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 16 author(s); not in the citation: Waleffe, Byeon, Riach, Norick."
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
           "result": "match",
-          "detail": "Year 2024 matches."
+          "detail": "Year 2012 matches."
         }
       ],
       "source_errors": []
@@ -2155,17 +2153,12 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Locating and removing foreign bodies”"
+          "detail": "14% of the record title appears in the citation: “Power transformer fault detection using intelligent neural networks”"
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 1 author(s); not in the citation: Moorhead."
-        },
-        {
-          "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2024, record says 1958."
+          "result": "match",
+          "detail": "All 0 expected record author(s) appear in the citation."
         }
       ],
       "source_errors": []

@@ -74,7 +74,7 @@ export function guessTitle(raw: string): string {
 }
 
 function cutVenue(text: string): string {
-  return text.split(/\.\s+(?=[A-Z0-9])|\.\s*(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)/)[0].trim();
+  return text.split(/\.\s+(?=[A-Z0-9])|\.\s*(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)|(?<=\?)\s+(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)/)[0].trim();
 }
 
 function looksLikeAuthors(segment: string): boolean {
@@ -123,15 +123,18 @@ function joinLines(s: string): string {
 
 /**
  * Group wrapped lines (copied from a PDF) into references. A new reference starts at a numbered marker,
- * or where the previous line closed a reference (ends with ".", a year, a DOI or URL) and the line opens
- * with an author-like token ("Surname," / "Firstname Surname" / "A. Surname").
+ * or where the previous line closed a reference (ends with ".", "/", a year, a DOI or URL) and the line opens
+ * with an author-like token ("Surname," / "Firstname Surname" / "Seo Yeon Park and" / "A. Surname").
+ * Short fragments without a year ("Curran Associates, Inc.") are appended to the previous reference.
  */
 export function splitReferenceLines(lines: string[]): string[] {
   const refs: string[] = [];
   let cur = '';
+  let numbered = false;
   const flush = () => {
     const r = cur.replace(/\s+/g, ' ').trim();
-    if (r.length > 20) refs.push(r);
+    if (!numbered && refs.length && r.length < 60 && !/\b(?:1[89]|20)\d{2}\b/.test(r)) refs[refs.length - 1] += ` ${r}`;
+    else if (r.length > 20) refs.push(r);
     cur = '';
   };
   for (const rawLine of lines) {
@@ -140,14 +143,19 @@ export function splitReferenceLines(lines: string[]): string[] {
     const marker = line.match(/^(?:\[\d{1,3}\]|\d{1,3}\.)\s+(.*)$/);
     // A line ending in an initial ("Tom B.") is a wrapped author list, not the end of a reference.
     const closes =
-      /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim()) && !/(?:^|[\s,])[A-Z]\.$/.test(cur.trim()) && !WRAPPED_ID.test(cur.trim());
-    const opens = /^(?:[A-Z\u00C0-\u024F][\w'’\u00C0-\u024F-]+,\s|[A-Z][a-z\u00C0-\u024F'’-]+\s+(?:[A-Z]\.\s*)*[A-Z][a-z\u00C0-\u024F'’-]+[,.]|[A-Z]\.\s*(?:[A-Z]\.\s*)*[A-Z][a-z])/.test(line);
+      /(?:[./]|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim()) && !/(?:^|[\s,])[A-Z]\.$/.test(cur.trim()) && !WRAPPED_ID.test(cur.trim());
+    const opens =
+      /^(?:[A-Z\u00C0-\u024F][\w'’\u00C0-\u024F-]+,\s|[A-Z][a-z\u00C0-\u024F'’-]+\s+(?:[A-Z]\.?\s+)*[A-Z][\w'’\u00C0-\u024F-]+[,.]|[A-Z][a-z\u00C0-\u024F'’-]+(?:\s+[A-Z][a-z\u00C0-\u024F'’-]+){1,2}\s+and\s|[A-Z]\.\s*(?:[A-Z]\.\s*)*[A-Z][a-z])/.test(
+        line,
+      );
     if (marker) {
       flush();
       cur = marker[1];
+      numbered = true;
     } else if (!cur || (closes && opens)) {
       flush();
       cur = line;
+      numbered = false;
     } else {
       cur = WRAPPED_ID.test(cur) ? cur + line : cur.endsWith('-') && /^[a-z]/.test(line) ? cur.slice(0, -1) + line : `${cur} ${line}`;
     }

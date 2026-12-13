@@ -921,27 +921,27 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Learning to predict code-switching points”"
+          "detail": "25% of the record title appears in the citation: “Models and Datasets for Cross-Lingual Summarisation”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 2 author(s); not in the citation: Solorio, Liu."
+          "detail": "Record lists 2 author(s); not in the citation: Lapata."
         },
         {
           "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2021, record says 2008."
+          "result": "match",
+          "detail": "Year 2021 matches."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 245–256, record pages 973–?."
+          "detail": "Citation pages 245–256, record pages 9408–9423."
         },
         {
           "field": "venue",
           "result": "match",
-          "detail": "Record venue: “Proceedings of the Conference on Empirical Methods in Natural Language Processing - EMNLP '08”."
+          "detail": "Record venue: “Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing”."
         }
       ],
       "source_errors": []

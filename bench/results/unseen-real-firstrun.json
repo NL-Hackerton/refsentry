@@ -1,0 +1,1572 @@
+{
+  "tag": "unseen-real-current",
+  "split": "unseen-real",
+  "documents": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "n": 52,
+  "problematic": 0,
+  "options": {
+    "mode": "raw",
+    "titleCheck": "reverse",
+    "nonScholarly": true,
+    "openAlex": true,
+    "openAlexSearch": false
+  },
+  "status_counts": {
+    "verified": 42,
+    "mismatch": 5,
+    "not_found": 1,
+    "unverifiable": 4
+  },
+  "refsentry": {
+    "flag_mismatch_or_not_found": {
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "tn": 46,
+      "recall": 0,
+      "recall_ci": [
+        0,
+        1
+      ],
+      "precision": 0,
+      "precision_ci": [
+        0,
+        0.3903430336530645
+      ],
+      "false_positive_rate": 0.11538461538461539,
+      "false_positive_rate_ci": [
+        0.05396895756082726,
+        0.22971918891062054
+      ],
+      "f1": 0
+    },
+    "flag_everything_not_verified": {
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "tn": 42,
+      "recall": 0,
+      "recall_ci": [
+        0,
+        1
+      ],
+      "precision": 0,
+      "precision_ci": [
+        0,
+        0.2775401687666166
+      ],
+      "false_positive_rate": 0.19230769230769232,
+      "false_positive_rate_ci": [
+        0.10795930648521072,
+        0.31899121069194747
+      ],
+      "f1": 0
+    }
+  },
+  "tools": {},
+  "details": [
+    {
+      "id": "A1_R1",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2602.15871.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2602.15871",
+        "title": "CheckIfExist: Detecting Citation Hallucinations in the Era of AI-Generated Content"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “CheckIfExist: Detecting Citation Hallucinations in the Era of AI-Generated Content”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R2",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1162/qss.a.502.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1162/qss.a.502",
+        "title": "How deep do large language models internalize scientific literature and citation practices?"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “How deep do large language models internalize scientific literature and citation practices?”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 7 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1306–1321 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R3",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.5281/zenodo.24762550.",
+      "match": {
+        "source": "datacite",
+        "id": "10.5281/zenodo.24762550",
+        "title": "Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R4",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/d41586-026-01595-5",
+        "title": "Researchers who use hallucinated references to face arXiv ban"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Researchers who use hallucinated references to face arXiv ban”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Singh Chawla."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R5",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2604.18880.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2604.18880",
+        "title": "Where Fake Citations Are Made: Tracing Field-Level Hallucination to Specific Neurons in LLMs"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Where Fake Citations Are Made: Tracing Field-Level Hallucination to Specific Neurons in LLMs”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R6",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/s41537-023-00379-4.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/s41537-023-00379-4",
+        "title": "ChatGPT: these are not hallucinations – they’re fabrications and falsifications"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “ChatGPT: these are not hallucinations – they’re fabrications and falsifications”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R7",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1007/s41060-025-00731-0.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1007/s41060-025-00731-0",
+        "title": "Hallucination in AI-generated financial literature reviews: evaluating bibliographic accuracy"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Hallucination in AI-generated financial literature reviews: evaluating bibliographic accuracy”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 4501–4510 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “International Journal of Data Science and Analytics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R8",
+      "label": "verified",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R9",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/s41586-024-07421-0.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/s41586-024-07421-0",
+        "title": "Detecting hallucinations in large language models using semantic entropy"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Detecting hallucinations in large language models using semantic entropy”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 625–630 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R10",
+      "label": "verified",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R11",
+      "label": "verified",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R12",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/d41586-025-02853-8.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/d41586-025-02853-8",
+        "title": "Can researchers stop AI making up citations?"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Can researchers stop AI making up citations?”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R13",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1016/j.jcms.2025.08.004.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1016/j.jcms.2025.08.004",
+        "title": "Citation integrity in the age of AI: evaluating the risks of reference hallucination in maxillofacial literature"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Citation integrity in the age of AI: evaluating the risks of reference hallucination in maxillofacial literature”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1871–1872 match."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 53 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Journal of Cranio-Maxillofacial Surgery”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R14",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Found on GitHub: davidjurgens/hallucinated-reference-finder.",
+      "match": {
+        "source": "github",
+        "id": "davidjurgens/hallucinated-reference-finder",
+        "title": "davidjurgens/hallucinated-reference-finder"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "match",
+          "detail": "https://github.com/davidjurgens/hallucinated-reference-finder exists and is named in the citation."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R15",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “RefLens: End-to-End Evidence-Grounded Citation Verification with LLM Agents”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1609/aaai.v40i48.42361",
+        "title": "RefLens: End-to-End Evidence-Grounded Citation Verification with LLM Agents"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “RefLens: End-to-End Evidence-Grounded Citation Verification with LLM Agents”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 8 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the AAAI Conference on Artificial Intelligence”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R16",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2611.38957.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2611.38957",
+        "title": "How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “How Are Citations Wrong? A Taxonomy, Dataset, and LLM Analysis for Scientific Citation Misrepresentation”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R17",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/d41586-026-00969-z.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/d41586-026-00969-z",
+        "title": "Hallucinated citations are polluting the scientific literature. What can be done?"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Hallucinated citations are polluting the scientific literature. What can be done?”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 26–29 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R18",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Found on GitHub: markrussinovich/refchecker.",
+      "match": {
+        "source": "github",
+        "id": "markrussinovich/refchecker",
+        "title": "markrussinovich/refchecker — A tool that validates academic paper references"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "match",
+          "detail": "https://github.com/markrussinovich/refchecker exists and is named in the citation."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R19",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2607.00738.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2607.00738",
+        "title": "Phantom References: Hallucinated Citations That Survive Peer Review at Top-Tier Conferences"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Phantom References: Hallucinated Citations That Survive Peer Review at Top-Tier Conferences”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R20",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2601.18724.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2601.18724",
+        "title": "HalluCitation Matters: Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in ACL Conferences"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “HalluCitation Matters: Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in ACL Conferences”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R21",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2604.26835.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2604.26835",
+        "title": "HalluCiteChecker: A Lightweight Toolkit for Hallucinated Citation Detection and Verification in the Era of AI Scientists"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “HalluCiteChecker: A Lightweight Toolkit for Hallucinated Citation Detection and Verification in the Era of AI Scientists”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R22",
+      "label": "verified",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R23",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2604.16407.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2604.16407",
+        "title": "How unique are hallucinated citations offered by generative Artificial Intelligence models?"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “How unique are hallucinated citations offered by generative Artificial Intelligence models?”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R24",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Found on GitHub: gianlucasb/hallucinator.",
+      "match": {
+        "source": "github",
+        "id": "gianlucasb/hallucinator",
+        "title": "gianlucasb/hallucinator — A tool to detect potentially hallucinated or fabricated references in academic PDF papers."
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "match",
+          "detail": "https://github.com/gianlucasb/hallucinator exists and is named in the citation."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R25",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1016/s0140-6736(26)00603-3.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1016/s0140-6736(26)00603-3",
+        "title": "Fabricated citations: an audit across 2·5 million biomedical papers"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Fabricated citations: an audit across 2·5 million biomedical papers”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 5 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1779–1781 match."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R26",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/s41598-023-41032-5.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/s41598-023-41032-5",
+        "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Fabrication and errors in the bibliographic citations generated by ChatGPT”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R27",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1080/0361526x.2024.2433640.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1080/0361526x.2024.2433640",
+        "title": "Hallucinated Citation Analysis: Delving into Student-Submitted AI-Generated Sources at the University of Mississippi"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Hallucinated Citation Analysis: Delving into Student-Submitted AI-Generated Sources at the University of Mississippi”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R28",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1038/s41467-025-58551-6.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/s41467-025-58551-6",
+        "title": "An automated framework for assessing how well LLMs cite relevant medical references"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “An automated framework for assessing how well LLMs cite relevant medical references”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 10 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2025 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A1_R29",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2605.07723.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2605.07723",
+        "title": "LLM hallucinations in the wild: Large-scale evidence from non-existent citations"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “LLM hallucinations in the wild: Large-scale evidence from non-existent citations”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 6 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2026 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R1",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2204.05862.",
+      "match": {
+        "source": "openalex",
+        "id": "W4223908421",
+        "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R2",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2212.08073.",
+      "match": {
+        "source": "openalex",
+        "id": "W4311991106",
+        "title": "Constitutional AI: Harmlessness from AI Feedback"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Constitutional AI: Harmlessness from AI Feedback”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R3",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1175/1520-0493(1950)078<0001:vofeit>2.0.co;2.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1175/1520-0493(1950)078<0001:vofeit>2.0.co;2",
+        "title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 1 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 1950 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1–3 match."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 78 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Monthly Weather Review”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R4",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2005.14165.",
+      "match": {
+        "source": "openalex",
+        "id": "W3030163527",
+        "title": "Language Models are Few-Shot Learners"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Language Models are Few-Shot Learners”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 33 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R5",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2303.12712.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2303.12712",
+        "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Sparks of Artificial General Intelligence: Early experiments with GPT-4”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R6",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.1706.04599.",
+      "match": {
+        "source": "openalex",
+        "id": "W2626967530",
+        "title": "On Calibration of Modern Neural Networks"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “On Calibration of Modern Neural Networks”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R7",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/p17-1147.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/p17-1147",
+        "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 55th Annual Meeting of the Association for\n          Computational Linguistics (Volume 1: Long Papers)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R8",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches DataCite record https://doi.org/10.48550/arxiv.2207.05221.",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2207.05221",
+        "title": "Language Models (Mostly) Know What They Know"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Language Models (Mostly) Know What They Know”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R9",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2302.09664.",
+      "match": {
+        "source": "openalex",
+        "id": "W4321594373",
+        "title": "Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R10",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2205.14334.",
+      "match": {
+        "source": "openalex",
+        "id": "W4281748205",
+        "title": "Teaching Models to Express Their Uncertainty in Words"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Teaching Models to Express Their Uncertainty in Words”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R11",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1037/0022-3514.47.6.1231.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1037/0022-3514.47.6.1231",
+        "title": "Considering the opposite: A corrective strategy for social judgment."
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Considering the opposite: A corrective strategy for social judgment.”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 1985, record says 1984."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Journal of Personality and Social Psychology”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R12",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1162/tacl_a_00494.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1162/tacl_a_00494",
+        "title": "Reducing Conversational Agents’ Overconfidence Through Linguistic Calibration"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Reducing Conversational Agents’ Overconfidence Through Linguistic Calibration”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 857–872 match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Transactions of the Association for Computational Linguistics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R13",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1177/01461672002611010.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1177/01461672002611010",
+        "title": "Overcoming the Inevitable Anchoring Effect: Considering the Opposite Compensates for Selective Accessibility"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Overcoming the Inevitable Anchoring Effect: Considering the Opposite Compensates for Selective Accessibility”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2000 matches."
+        },
+        {
+          "field": "pages",
+          "result": "match",
+          "detail": "Pages 1142–1150 match."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 26 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R14",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.52202/068431-2011.",
+      "match": {
+        "source": "crossref",
+        "id": "10.52202/068431-2011",
+        "title": "Training Language Models to Follow Instructions with Human Feedback"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Training Language Models to Follow Instructions with Human Feedback”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 12 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R15",
+      "label": "verified",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "0% of the record title appears in the citation: “Feasibility study for low-head hydropower on the Mill River, Northampton, Massachusetts”"
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R16",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: volume.",
+      "match": {
+        "source": "openalex",
+        "id": "W2948194985",
+        "title": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 9 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 1, record volume 32."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R17",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “How Much Knowledge Can You Pack Into the Parameters of a Language Model?”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2020.emnlp-main.437",
+        "title": "How Much Knowledge Can You Pack Into the Parameters of a Language Model?"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “How Much Knowledge Can You Pack Into the Parameters of a Language Model?”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R18",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.2009.01325.",
+      "match": {
+        "source": "openalex",
+        "id": "W3082115681",
+        "title": "Learning to summarize from human feedback"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Learning to summarize from human feedback”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 9 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2022, record says 2020 (first posted as a preprint)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R19",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2021.naacl-main.53.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2021.naacl-main.53",
+        "title": "Representing Numbers in NLP: a Survey and a Vision"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Representing Numbers in NLP: a Survey and a Vision”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 4 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2021 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R20",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/w17-4413.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/w17-4413",
+        "title": "Crowdsourcing Multiple Choice Science Questions"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Crowdsourcing Multiple Choice Science Questions”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2017 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R21",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.18653/v1/2022.findings-emnlp.538.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2022.findings-emnlp.538",
+        "title": "Uncertainty Quantification with Pre-trained Language Models: A Large-Scale Empirical Analysis"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Uncertainty Quantification with Pre-trained Language Models: A Large-Scale Empirical Analysis”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 6 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R22",
+      "label": "verified",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “Navigating the Grey Area: How Expressions of Uncertainty and Overconfidence Affect Language Models”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.18653/v1/2023.emnlp-main.335",
+        "title": "Navigating the Grey Area: How Expressions of Uncertainty and Overconfidence Affect Language Models"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "70% of the record title appears in the citation: “Navigating the Grey Area: How Expressions of Uncertainty and Overconfidence Affect Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "A2_R23",
+      "label": "verified",
+      "status": "verified",
+      "summary": "Matches OpenAlex record https://doi.org/10.48550/arxiv.1909.08593.",
+      "match": {
+        "source": "openalex",
+        "id": "W2973379954",
+        "title": "Fine-Tuning Language Models from Human Preferences"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Fine-Tuning Language Models from Human Preferences”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 8 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2020, record says 2019 (first posted as a preprint)."
+        }
+      ],
+      "source_errors": []
+    }
+  ]
+}

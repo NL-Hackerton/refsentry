@@ -1,0 +1,53 @@
+{
+ "run": "bench/results/unseen-real-firstrun.json",
+ "adjudicated_at": "2026-12-14",
+ "method": "Each flagged reference was compared by hand with the cited work's publisher or registry page and with the PDF it was extracted from.",
+ "items": [
+  {
+   "id": "A1_R4",
+   "verdict": "correct reference, false alarm",
+   "cause": "compound surname: the record lists 'Singh Chawla', the citation 'Chawla, D. S.'"
+  },
+  {
+   "id": "A1_R15",
+   "verdict": "correct references, false alarm",
+   "cause": "PDF extraction merged two references (the first ends in a URL broken by a space)"
+  },
+  {
+   "id": "A2_R15",
+   "verdict": "not a reference, false alarm",
+   "cause": "PDF extraction split 'Curran Associates, Inc.' off the previous reference"
+  },
+  {
+   "id": "A2_R16",
+   "verdict": "correct references, false alarm",
+   "cause": "PDF extraction merged two references (the second starts with a three-word name, 'Seo Yeon Park')"
+  },
+  {
+   "id": "A2_R17",
+   "verdict": "correct reference, false alarm",
+   "cause": "title ending in '?' followed by 'In Proceedings' was not isolated, so the reverse title check failed"
+  },
+  {
+   "id": "A2_R22",
+   "verdict": "correct reference, false alarm",
+   "cause": "the citation uses the arXiv title; the published EMNLP title is different"
+  }
+ ],
+ "summary": "First run: 6 of 52 references flagged, all false alarms; 3 came from PDF extraction (merged or split references), 3 from verification (a compound surname, a title ending in \"?\", a title that changed between preprint and publication). After fixing the first five, the same papers extract to 56 references and 2 are flagged.",
+ "after_fixes": {
+  "run": "bench/results/unseen-real-current.json",
+  "items": [
+   {
+    "id": "A2_R7",
+    "verdict": "correct reference, false alarm",
+    "cause": "unpublished manuscript (Fagen-Ulmschneider 2023, \"Ms., UIUC\") that no registry indexes"
+   },
+   {
+    "id": "A2_R25",
+    "verdict": "correct reference, false alarm",
+    "cause": "the citation uses the arXiv title; the published EMNLP title is different (same as A2_R22 in the first run)"
+   }
+  ]
+ }
+}

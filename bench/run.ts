@@ -152,10 +152,21 @@ async function main() {
 
   // "gptzero": 87 fabricated references from GPTZero's NeurIPS 2025 table, disjoint from the Badalova & Mayr documents.
   const gptzero = split === 'gptzero';
-  const docs = split === 'dev' ? DEV_DOCS : split === 'test' ? TEST_DOCS : split === 'gptzero' ? ['GZ'] : [...DEV_DOCS, ...TEST_DOCS];
-  const fresh: { items: { reference: string }[] } = gptzero ? JSON.parse(readFileSync(join(here, 'data/gptzero_neurips2025.json'), 'utf8')) : { items: [] };
-  const rows: Row[] = gptzero
-    ? fresh.items.map((it, i) => ({ document_id: 'GZ', reference_number: `R${i + 1}`, reference: it.reference, manual_label: 'problematic' as const }))
+  // "unseen-real": reference lists of two published papers never used in development, presumed correct; flags are
+  // adjudicated by hand afterwards (bench/data/unseen-real-adjudication.json).
+  const unseenReal = split === 'unseen-real';
+  const external = gptzero || unseenReal;
+  const docs = split === 'dev' ? DEV_DOCS : split === 'test' ? TEST_DOCS : [...DEV_DOCS, ...TEST_DOCS];
+  const extFile: { items: { reference: string; document_id?: string; reference_number?: string }[] } = external
+    ? JSON.parse(readFileSync(join(here, gptzero ? 'data/gptzero_neurips2025.json' : 'data/unseen-real.json'), 'utf8'))
+    : { items: [] };
+  const rows: Row[] = external
+    ? extFile.items.map((it, i) => ({
+        document_id: it.document_id ?? 'GZ',
+        reference_number: it.reference_number ?? `R${i + 1}`,
+        reference: it.reference,
+        manual_label: gptzero ? ('problematic' as const) : ('verified' as const),
+      }))
     : parseCsv(readFileSync(join(here, 'data/badalova_mayr_2026.csv'), 'utf8')).filter((r) => docs.includes(r.document_id));
 
   const cache = new FileCache(join(here, 'cache/http-cache.json'));
@@ -183,7 +194,7 @@ async function main() {
 
   const strict = confusion(rows, (r) => ['mismatch', 'not_found'].includes(statuses.get(r)!));
   const broad = confusion(rows, (r) => statuses.get(r) !== 'verified');
-  const tools: Record<string, Metrics> = gptzero ? {} : Object.fromEntries(TOOLS.map((t) => [t, metrics(confusion(rows, (r) => r[t] === 'flagged'))]));
+  const tools: Record<string, Metrics> = external ? {} : Object.fromEntries(TOOLS.map((t) => [t, metrics(confusion(rows, (r) => r[t] === 'flagged'))]));
   const counts = Object.fromEntries(['verified', 'mismatch', 'not_found', 'unverifiable'].map((s) => [s, [...statuses.values()].filter((v) => v === s).length]));
 
   const out = {

@@ -188,3 +188,31 @@ describe('review regressions', () => {
     expect(extractIdentifiers(ref).dois).toEqual(['10.1038/s41597-022-01328-8']);
   });
 });
+
+describe('unseen-set regressions', () => {
+  test('PDF lines: a name with three words, a URL broken by a space, and a publisher fragment', () => {
+    const refs = splitReferences(
+      [
+        'Yaniv Ovadia and Jasper Snoek. 2019. Can you trust your model’s uncertainty? In NeurIPS, Red Hook, NY, USA.',
+        'Curran Associates, Inc.',
+        'Seo Yeon Park and Cornelia Caragea. 2022. On the calibration of pre-trained language models. In ACL.',
+        'Jurgens, D. (2026). ACL statement on hallucinated references. https://2026.aclweb.org/acl statement/',
+        'Lee, S., & Kim, Y. (2026). Reflens: End-to-end citation verification. AAAI.',
+      ].join('\n'),
+    );
+    expect(refs).toHaveLength(4);
+    expect(refs[0]).toEndWith('Curran Associates, Inc.');
+  });
+
+  test('a title ending in "?" is separated from "In Proceedings"', () => {
+    expect(guessTitle('Adam Roberts, Colin Raffel, and Noam Shazeer. 2020. How much knowledge can you pack into the parameters of a language model? In Proceedings of EMNLP, pages 5418–5426.')).toBe(
+      'How much knowledge can you pack into the parameters of a language model?',
+    );
+  });
+
+  test('one part of a compound surname is enough ("Singh Chawla" cited as "Chawla")', async () => {
+    const news: Candidate = { source: 'crossref', id: '10.1000/news', url: 'https://doi.org/10.1000/news', title: 'Researchers who use hallucinated references to face arXiv ban', authors: ['Singh Chawla'], given: ['Dalmeet'], year: 2026 };
+    const r = await verifyReference('Chawla, D. S. (2026). Researchers who use hallucinated references to face arXiv ban. Nature.', { sources: new FakeSources({}, [news]) });
+    expect(r.status).toBe('verified');
+  });
+});

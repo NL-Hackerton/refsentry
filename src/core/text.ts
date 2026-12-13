@@ -83,10 +83,11 @@ export function containsName(haystackTokens: string[], familyName: string): bool
   const words = familyName.split(/[\s'’-]+/).filter(Boolean);
   const parts = words.map((w) => ({ folded: fold(w).replace(/\s+/g, ''), original: w.toLowerCase() })).filter((p) => p.folded.length > 1);
   if (parts.length === 0) return false;
-  // Every significant part of a compound surname must be present ("van der Berg" -> "berg").
+  // Particles are ignored ("van der Berg" -> "berg"). When a compound surname has several significant parts, one is
+  // enough: citations often keep only one of them ("Singh Chawla" cited as "Chawla", "García Márquez" as "García").
   const significant = parts.filter((p) => p.folded.length > 3);
-  const check = significant.length ? significant : parts;
-  return check.every((p) => haystackTokens.some((t) => nameTokenEq(t, p.folded, p.original)));
+  const has = (p: { folded: string; original: string }) => haystackTokens.some((t) => nameTokenEq(t, p.folded, p.original));
+  return significant.length > 1 ? significant.some(has) : (significant.length ? significant : parts).every(has);
 }
 
 function nameTokenEq(token: string, folded: string, original: string): boolean {
