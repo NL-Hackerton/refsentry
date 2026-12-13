@@ -74,7 +74,7 @@ export function guessTitle(raw: string): string {
 }
 
 function cutVenue(text: string): string {
-  return text.split(/\.\s+(?=[A-Z])|\.\s*(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)/)[0].trim();
+  return text.split(/\.\s+(?=[A-Z0-9])|\.\s*(?=[Aa]r[Xx]iv|In[: ]|Proc|Advances|Journal)/)[0].trim();
 }
 
 function looksLikeAuthors(segment: string): boolean {

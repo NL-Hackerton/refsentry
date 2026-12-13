@@ -1,0 +1,101 @@
+# Benchmark
+
+All numbers on this page are produced by the scripts in `bench/` with the same engine the web app uses. Per-reference outputs are in `bench/results/*.json`.
+
+## Data
+
+- **Badalova & Mayr (2026)**, *Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools*, Zenodo, [doi:10.5281/zenodo.24762550](https://doi.org/10.5281/zenodo.24762550), CC BY 4.0. 104 references from three documents, each manually labelled `verified` (68) or `problematic` (36), together with the binary outputs of six tools: CheckIfExist, HalluCiteChecker, Hallucinator, Hallucinated Reference Finder (HalRef), RefChecker and bibCheck. The paper describing it is [arXiv:2607.22693](https://arxiv.org/abs/2607.22693). File: `bench/data/badalova_mayr_2026.csv` (SHA-256 `27e9e9da5a729fb78484f8848dab8dc4a2b20d8ec0a953a44067e5ab57285da8`).
+- **GPTZero NeurIPS 2025 table** (`bench/data/gptzero_neurips2025.json`): fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers ([source](https://gptzero.me/news/neurips)). The 13 rows from the paper that is also document P3 above were removed, leaving 87 references never seen during development. Every item is problematic, so this set measures recall only.
+- **Controlled corruptions** (`bench/synth.ts`): randomly sampled Crossref records, each cited correctly (control) and with five seeded corruptions. The sampled records are frozen in `bench/data/synthetic-source-records.json`.
+
+## Protocol
+
+1. Rules were developed on documents **P1–P2** (39 references) only.
+2. The engine was frozen at commit `b27833c` and run **once** on document **P3** (65 references, a NeurIPS 2025 paper). This held-out run is the fair comparison with the six tools and is reported first.
+3. The P3 errors were then analysed and the engine improved. Numbers on P3 after that point are **not held-out** and are labelled as such.
+4. The GPTZero set was added after the improvements and run once with the final engine, as an unseen check of recall.
+
+A reference counts as **flagged** when RefSentry returns *Metadata mismatch* or *Not found*. *Can't check automatically* is reported separately, and every table also gives the result when it is counted as a flag. Intervals are Wilson 95% score intervals.
+
+## Results
+
+<!-- results:start -->
+### Held-out test (frozen v0.1)
+
+Document P3 (a NeurIPS 2025 paper). Rules were frozen at commit b27833c after tuning on P1–P2 only, then run once. This is the fair comparison. (65 references, 28 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 25 | 3 | 13 | 24 | 89% (73%–96%) | 35% (22%–51%) |
+| CheckIfExist | 25 | 3 | 17 | 20 | 89% (73%–96%) | 46% (31%–62%) |
+| HalluCiteChecker | 18 | 10 | 0 | 37 | 64% (46%–79%) | 0% (0%–9%) |
+| Hallucinator | 26 | 2 | 17 | 20 | 93% (77%–98%) | 46% (31%–62%) |
+| HalRef | 21 | 7 | 24 | 13 | 75% (57%–87%) | 65% (49%–78%) |
+| RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
+| bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
+
+Counting "Can't check automatically" as a flag too: recall 89%, false-positive rate 38%.
+
+### P3 with current engine
+
+Same P3 references after error analysis of the held-out run. Not held-out any more: treat as an optimistic estimate. (65 references, 28 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 28 | 0 | 3 | 34 | 100% (88%–100%) | 8% (3%–21%) |
+| CheckIfExist | 25 | 3 | 17 | 20 | 89% (73%–96%) | 46% (31%–62%) |
+| HalluCiteChecker | 18 | 10 | 0 | 37 | 64% (46%–79%) | 0% (0%–9%) |
+| Hallucinator | 26 | 2 | 17 | 20 | 93% (77%–98%) | 46% (31%–62%) |
+| HalRef | 21 | 7 | 24 | 13 | 75% (57%–87%) | 65% (49%–78%) |
+| RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
+| bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
+
+Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 14%.
+
+### Development set (P1–P2)
+
+Documents P1 and P2, used to develop the rules. Optimistic by construction. (39 references, 8 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 6 | 2 | 1 | 30 | 75% (41%–93%) | 3% (1%–16%) |
+| CheckIfExist | 6 | 2 | 17 | 14 | 75% (41%–93%) | 55% (38%–71%) |
+| HalluCiteChecker | 0 | 8 | 20 | 11 | 0% (0%–32%) | 65% (47%–79%) |
+| Hallucinator | 4 | 4 | 10 | 21 | 50% (22%–78%) | 32% (19%–50%) |
+| HalRef | 6 | 2 | 26 | 5 | 75% (41%–93%) | 84% (67%–93%) |
+| RefChecker | 7 | 1 | 10 | 21 | 88% (53%–98%) | 32% (19%–50%) |
+| bibCheck | 5 | 3 | 10 | 21 | 63% (31%–86%) | 32% (19%–50%) |
+
+Counting "Can't check automatically" as a flag too: recall 75%, false-positive rate 19%.
+
+### Controlled corruptions
+
+95 randomly sampled Crossref records, each cited correctly (control) and with five seeded corruptions. Because the records come from an index RefSentry searches, this is an upper bound on detection, not an independent test. Its first run exposed two bugs (venue text mistaken for a title; a replaced first author tolerated as a typo) that were fixed before the numbers shown, so treat it as a diagnostic.
+
+| Variant | n | Flagged | Rate (95% CI) |
+|---|---|---|---|
+| original (control) | 95 | 2 | 2% (1%–7%) |
+| two title words replaced | 95 | 89 | 94% (87%–97%) |
+| first author replaced | 95 | 90 | 95% (88%–98%) |
+| year shifted by 2–3 | 95 | 71 | 75% (65%–82%) |
+| another work's DOI attached | 95 | 95 | 100% (96%–100%) |
+| fully fabricated | 95 | 94 | 99% (94%–100%) |
+<!-- results:end -->
+
+## Failure analysis of the held-out run (v0.1)
+
+The frozen engine wrongly flagged 13 of 37 correct P3 references and missed 3 of 28 problematic ones. Causes, in order of frequency:
+
+| Cause | Count | Example | Change made afterwards |
+|---|---|---|---|
+| Title not isolated in "Authors. Title. arXiv preprint …" style, so the record title failed the reverse check | 4 | "The curious case of neural text degeneration. arXiv preprint arXiv:1904.09751" | Split on sentence boundaries before venue cues such as "arXiv", "In", "Proceedings" |
+| Author names damaged by encoding ("Gy”rgy", "Szepesv ri") or written with a hyphenated given name | 2 | Abbasi Yadkori et al., 2024 | Tolerate truncated surnames; one missing surname in a list of four or more is a warning, not a mismatch |
+| Work not found in Crossref/OpenAlex (ICML, NeurIPS 2011, 1968 journal) | 4 | "Experts don't cheat", ICML 2024 | Pre-1990 works and technical reports are reported as *Can't check automatically*; the rest remain open |
+| Cited title differs slightly from the record (word dropped, "knowledgebase" vs "Knowledge-Base") | 2 | TriviaQA, ACL 2017 | Allow one missing word in titles of eight or more content words; compare hyphenated and joined forms |
+| Preprint year earlier than the cited version | 1 | Diverse Beam Search (arXiv 2016, cited 2018) | A later year than an arXiv record is a warning only |
+| Missed: real paper with a wrong co-author first name | 1 | "Weizhu Liu" for Xiaodong Liu (DeBERTa) | Compare written first names and initials with the record |
+| Missed: real paper with fabricated co-authors after the first few | 2 | OPT, LLaMA | With "et al.", require every written-out author to be in the record |
+
+<p>Table 1. Errors of the frozen engine on P3 and the resulting changes</p>
+
+Remaining known weaknesses: papers indexed by neither Crossref nor OpenAlex (some workshop and older conference papers) are reported as *Not found*; a sibling paper with a similar title by the same authors can be reported as *Metadata mismatch*; author mistakes hidden behind "et al." cannot be seen.

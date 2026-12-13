@@ -27,6 +27,7 @@ interface Summary {
   dataset: string;
   runs: Run[];
   synthetic?: { n: number; note: string; rows: { type: string; n: number; detected: number; rate: number; ci: [number, number] }[] };
+  fresh?: { n: number; detected: number; rate: number; ci: [number, number]; note: string; counts: Record<string, number> };
 }
 
 const TOOL_NAMES: Record<string, string> = {
@@ -56,6 +57,7 @@ export async function renderBenchmark(root: HTMLElement): Promise<void> {
     overlapping intervals mean the difference is not established.</p>
     <div class="runs">${data.runs.map((r, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-run="${i}">${r.label}</button>`).join('')}</div>
     <div id="bench-run"></div>
+    ${data.fresh ? `<h3>Unseen fabricated references</h3><p>${data.fresh.note}</p><p class="big"><b>${data.fresh.detected} of ${data.fresh.n}</b> flagged (${pct(data.fresh.rate)}, 95% CI ${pct(data.fresh.ci[0])}–${pct(data.fresh.ci[1])}); ${data.fresh.counts.unverifiable ?? 0} marked “Can’t check automatically”, ${data.fresh.counts.verified ?? 0} passed as verified.</p>` : ''}
     ${data.synthetic ? renderSynthetic(data.synthetic) : ''}
     <p class="muted small">Generated ${data.generated}. Reproduce with <code>npm run bench</code>; raw per-reference results are in the repository.</p>`;
   const show = (i: number) => {

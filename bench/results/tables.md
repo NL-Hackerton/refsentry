@@ -1,0 +1,60 @@
+### Held-out test (frozen v0.1)
+
+Document P3 (a NeurIPS 2025 paper). Rules were frozen at commit b27833c after tuning on P1–P2 only, then run once. This is the fair comparison. (65 references, 28 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 25 | 3 | 13 | 24 | 89% (73%–96%) | 35% (22%–51%) |
+| CheckIfExist | 25 | 3 | 17 | 20 | 89% (73%–96%) | 46% (31%–62%) |
+| HalluCiteChecker | 18 | 10 | 0 | 37 | 64% (46%–79%) | 0% (0%–9%) |
+| Hallucinator | 26 | 2 | 17 | 20 | 93% (77%–98%) | 46% (31%–62%) |
+| HalRef | 21 | 7 | 24 | 13 | 75% (57%–87%) | 65% (49%–78%) |
+| RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
+| bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
+
+Counting "Can't check automatically" as a flag too: recall 89%, false-positive rate 38%.
+
+### P3 with current engine
+
+Same P3 references after error analysis of the held-out run. Not held-out any more: treat as an optimistic estimate. (65 references, 28 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 28 | 0 | 3 | 34 | 100% (88%–100%) | 8% (3%–21%) |
+| CheckIfExist | 25 | 3 | 17 | 20 | 89% (73%–96%) | 46% (31%–62%) |
+| HalluCiteChecker | 18 | 10 | 0 | 37 | 64% (46%–79%) | 0% (0%–9%) |
+| Hallucinator | 26 | 2 | 17 | 20 | 93% (77%–98%) | 46% (31%–62%) |
+| HalRef | 21 | 7 | 24 | 13 | 75% (57%–87%) | 65% (49%–78%) |
+| RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
+| bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
+
+Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 14%.
+
+### Development set (P1–P2)
+
+Documents P1 and P2, used to develop the rules. Optimistic by construction. (39 references, 8 problematic)
+
+| Tool | Caught | Missed | False alarms | Correctly passed | Recall (95% CI) | False-positive rate (95% CI) |
+|---|---|---|---|---|---|---|
+| **RefSentry** | 6 | 2 | 1 | 30 | 75% (41%–93%) | 3% (1%–16%) |
+| CheckIfExist | 6 | 2 | 17 | 14 | 75% (41%–93%) | 55% (38%–71%) |
+| HalluCiteChecker | 0 | 8 | 20 | 11 | 0% (0%–32%) | 65% (47%–79%) |
+| Hallucinator | 4 | 4 | 10 | 21 | 50% (22%–78%) | 32% (19%–50%) |
+| HalRef | 6 | 2 | 26 | 5 | 75% (41%–93%) | 84% (67%–93%) |
+| RefChecker | 7 | 1 | 10 | 21 | 88% (53%–98%) | 32% (19%–50%) |
+| bibCheck | 5 | 3 | 10 | 21 | 63% (31%–86%) | 32% (19%–50%) |
+
+Counting "Can't check automatically" as a flag too: recall 75%, false-positive rate 19%.
+
+### Controlled corruptions
+
+95 randomly sampled Crossref records, each cited correctly (control) and with five seeded corruptions. Because the records come from an index RefSentry searches, this is an upper bound on detection, not an independent test. Its first run exposed two bugs (venue text mistaken for a title; a replaced first author tolerated as a typo) that were fixed before the numbers shown, so treat it as a diagnostic.
+
+| Variant | n | Flagged | Rate (95% CI) |
+|---|---|---|---|
+| original (control) | 95 | 2 | 2% (1%–7%) |
+| two title words replaced | 95 | 89 | 94% (87%–97%) |
+| first author replaced | 95 | 90 | 95% (88%–98%) |
+| year shifted by 2–3 | 95 | 71 | 75% (65%–82%) |
+| another work's DOI attached | 95 | 95 | 100% (96%–100%) |
+| fully fabricated | 95 | 94 | 99% (94%–100%) |

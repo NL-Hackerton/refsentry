@@ -43,6 +43,7 @@ export interface HttpOptions {
  */
 export class Http {
   private queues = new Map<string, HostQueue>();
+  private downUntil = new Map<string, number>();
   private readonly opts: Required<Omit<HttpOptions, 'cache'>> & { cache?: CacheStore };
 
   constructor(opts: HttpOptions = {}) {
@@ -63,6 +64,8 @@ export class Http {
       return { status: c.status, body: c.body, cached: true };
     }
     const host = new URL(url).host;
+    const downUntil = this.downUntil.get(host) ?? 0;
+    if (Date.now() < downUntil) throw new SourceUnavailableError(host, 'temporarily unavailable (recent failures or quota exhausted)');
     let lastReason = 'unknown error';
     for (let attempt = 0; attempt <= this.opts.retries; attempt++) {
       if (attempt > 0) await sleep(800 * 2 ** (attempt - 1) + Math.random() * 300);
@@ -82,6 +85,11 @@ export class Http {
           return { status: res.status, body, cached: false };
         }
         lastReason = `HTTP ${res.status}`;
+        if (res.status === 429 && Number(res.headers.get('retry-after') ?? 0) > 30) {
+          // A long Retry-After means a daily quota, not a burst limit: stop asking this host for a while.
+          lastReason = 'daily quota exhausted';
+          break;
+        }
         if (res.status !== 429 && res.status < 500) {
           // Other client errors (400 for malformed DOI etc.) are definitive for this URL but not cached.
           return { status: res.status, body: null, cached: false };
@@ -92,6 +100,8 @@ export class Http {
         release();
       }
     }
+    // Circuit breaker: after a host has failed every retry, skip it for five minutes instead of stalling each reference.
+    this.downUntil.set(host, Date.now() + 5 * 60_000);
     throw new SourceUnavailableError(host, lastReason);
   }
 

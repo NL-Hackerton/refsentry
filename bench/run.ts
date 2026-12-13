@@ -147,9 +147,13 @@ async function main() {
   const openAlex = !args.includes('--no-openalex');
   const tag = opt('tag', `${split}-${mode}${nonScholarly ? '' : '-nons'}`);
 
-  const all = parseCsv(readFileSync(join(here, 'data/badalova_mayr_2026.csv'), 'utf8'));
-  const docs = split === 'dev' ? DEV_DOCS : split === 'test' ? TEST_DOCS : [...DEV_DOCS, ...TEST_DOCS];
-  const rows = all.filter((r) => docs.includes(r.document_id));
+  // "gptzero": 87 fabricated references from GPTZero's NeurIPS 2025 table, disjoint from the Badalova & Mayr documents.
+  const gptzero = split === 'gptzero';
+  const docs = split === 'dev' ? DEV_DOCS : split === 'test' ? TEST_DOCS : split === 'gptzero' ? ['GZ'] : [...DEV_DOCS, ...TEST_DOCS];
+  const fresh: { items: { reference: string }[] } = gptzero ? JSON.parse(readFileSync(join(here, 'data/gptzero_neurips2025.json'), 'utf8')) : { items: [] };
+  const rows: Row[] = gptzero
+    ? fresh.items.map((it, i) => ({ document_id: 'GZ', reference_number: `R${i + 1}`, reference: it.reference, manual_label: 'problematic' as const }))
+    : parseCsv(readFileSync(join(here, 'data/badalova_mayr_2026.csv'), 'utf8')).filter((r) => docs.includes(r.document_id));
 
   const cache = new FileCache(join(here, 'cache/http-cache.json'));
   const http = new Http({ cache, perHost: 2, minIntervalMs: 150 });
@@ -176,7 +180,7 @@ async function main() {
 
   const strict = confusion(rows, (r) => ['mismatch', 'not_found'].includes(statuses.get(r)!));
   const broad = confusion(rows, (r) => statuses.get(r) !== 'verified');
-  const tools = Object.fromEntries(TOOLS.map((t) => [t, metrics(confusion(rows, (r) => r[t] === 'flagged'))]));
+  const tools: Record<string, Metrics> = gptzero ? {} : Object.fromEntries(TOOLS.map((t) => [t, metrics(confusion(rows, (r) => r[t] === 'flagged'))]));
   const counts = Object.fromEntries(['verified', 'mismatch', 'not_found', 'unverifiable'].map((s) => [s, [...statuses.values()].filter((v) => v === s).length]));
 
   const out = {
@@ -201,7 +205,7 @@ async function main() {
   console.log(`\n${tag}: n=${out.n} problematic=${out.problematic} ${JSON.stringify(counts)}`);
   console.log(`RefSentry (strict)  ${fmt(out.refsentry.flag_mismatch_or_not_found)}`);
   console.log(`RefSentry (broad)   ${fmt(out.refsentry.flag_everything_not_verified)}`);
-  for (const t of TOOLS) console.log(`${t.padEnd(19)} ${fmt(tools[t])}`);
+  for (const [t, m] of Object.entries(tools)) console.log(`${t.padEnd(19)} ${fmt(m)}`);
 }
 
 if (import.meta.main) await main();

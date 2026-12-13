@@ -54,12 +54,26 @@ if (existsSync(join(here, 'results/synthetic.json'))) {
   const s = load('synthetic.json');
   synthetic = {
     n: s.records,
-    note: `${s.records} randomly sampled Crossref records, each cited correctly and with five seeded corruptions. Because the records come from an index RefSentry searches, this is an upper bound on detection, not an independent test.`,
+    note: `${s.records} randomly sampled Crossref records, each cited correctly (control) and with five seeded corruptions. Because the records come from an index RefSentry searches, this is an upper bound on detection, not an independent test. Its first run exposed two bugs (venue text mistaken for a title; a replaced first author tolerated as a typo) that were fixed before the numbers shown, so treat it as a diagnostic.`,
     rows: s.table,
   };
 }
 
-const out = { generated: new Date().toISOString().slice(0, 10), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic };
+let fresh;
+if (existsSync(join(here, 'results/gptzero-current.json'))) {
+  const g = load('gptzero-current.json');
+  const m = g.refsentry.flag_mismatch_or_not_found;
+  fresh = {
+    n: g.n,
+    detected: m.tp,
+    rate: m.recall,
+    ci: m.recall_ci,
+    counts: g.status_counts,
+    note: `${g.n} fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.`,
+  };
+}
+
+const out = { generated: new Date().toISOString().slice(0, 10), dataset: 'Badalova & Mayr 2026, doi:10.5281/zenodo.24762550 (CC BY 4.0)', runs, synthetic, fresh };
 writeFileSync(join(here, '../public/benchmark.json'), JSON.stringify(out));
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -78,5 +92,13 @@ if (synthetic) {
   md += `### Controlled corruptions\n\n${synthetic.note}\n\n| Variant | n | Flagged | Rate (95% CI) |\n|---|---|---|---|\n`;
   for (const t of synthetic.rows) md += `| ${t.type} | ${t.n} | ${t.detected} | ${pct(t.rate)} (${ci(t.ci)}) |\n`;
 }
+if (fresh) {
+  md += `\n### Unseen fabricated references (GPTZero NeurIPS 2025 table)\n\n${fresh.note}\n\n| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |\n|---|---|---|---|---|---|\n| ${fresh.detected}/${fresh.n} | ${fresh.counts.not_found} | ${fresh.counts.mismatch} | ${fresh.counts.unverifiable} | ${fresh.counts.verified} | ${pct(fresh.rate)} (${ci(fresh.ci)}) |\n`;
+}
 writeFileSync(join(here, 'results/tables.md'), md);
+const benchDoc = join(here, '../BENCHMARK.md');
+writeFileSync(
+  benchDoc,
+  readFileSync(benchDoc, 'utf8').replace(/<!-- results:start -->[\s\S]*<!-- results:end -->/, `<!-- results:start -->\n${md.trim()}\n<!-- results:end -->`),
+);
 console.log(md);

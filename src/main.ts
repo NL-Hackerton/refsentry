@@ -41,8 +41,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <section id="tab-check" class="tab">
   <div class="hero">
     <h1>Catch fabricated references before your reviewers do.</h1>
-    <p class="lede">AI writing tools invent plausible citations. In 2026 audits found fabricated references in
-    <strong>1 in 277</strong> new biomedical papers and in more than <strong>100</strong> accepted NeurIPS 2025 papers.
+    <p class="lede">AI writing tools invent plausible citations, and peer review misses them: GPTZero confirmed
+    <a href="https://gptzero.me/news/neurips" target="_blank" rel="noopener"><strong>100</strong> fabricated citations in 53 accepted NeurIPS 2025 papers</a>, and a
+    <a href="https://doi.org/10.1016/S0140-6736(26)00603-3" target="_blank" rel="noopener">Lancet audit</a> found one in <strong>277</strong> biomedical papers from early 2026 citing a fabricated reference.
     Paste a bibliography: RefSentry checks every entry against Crossref, DataCite, OpenAlex, Hugging Face and GitHub,
     and shows <em>why</em> each one passes or fails. No account, no install, nothing stored on a server.</p>
   </div>
@@ -246,7 +247,12 @@ function renderResult(r: VerifyResult, i: number): string {
   const checks = r.checks
     .map((c) => `<li class="fc ${c.result}" title="${esc(c.detail)}"><span aria-hidden="true">${FIELD_ICON[c.result]}</span> ${c.field}<span class="detail">${esc(c.detail)}</span></li>`)
     .join('');
-  const link = r.match ? `<a href="${esc(r.match.url)}" target="_blank" rel="noopener">Open matched record ↗</a>` : '';
+  const closest = !r.match && r.status === 'not_found' && r.checks.some((c) => c.field === 'title') ? r.considered[0] : undefined;
+  const link = r.match
+    ? `<a href="${esc(r.match.url)}" target="_blank" rel="noopener">Open matched record ↗</a>`
+    : closest
+      ? `<span class="muted">Closest record compared above:</span> <a href="${esc(closest.url)}" target="_blank" rel="noopener">${esc(closest.title)} ↗</a>`
+      : '';
   const errs = r.sourceErrors.length ? `<div class="muted small">Unreachable: ${esc(r.sourceErrors.join('; '))}</div>` : '';
   return `<li class="ref ${st.cls}" id="ref-${i}">
     <div class="raw">${esc(r.raw)}</div>

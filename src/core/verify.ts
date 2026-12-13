@@ -128,8 +128,8 @@ function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): Fi
     const conflicts = givenNameConflicts(c, raw, expectedCount);
     let result: FieldCheck['result'];
     if (missing.length === 0 && conflicts.length === 0) result = 'match';
-    // One missing surname in a long list is usually a typo; a contradicted first name is not.
-    else if (conflicts.length === 0 && missing.length === 1 && expected.length >= 4) result = 'partial';
+    // One missing co-author surname in a long list is usually a typo; a missing first author or a contradicted first name is not.
+    else if (conflicts.length === 0 && missing.length === 1 && missing[0] !== expected[0] && expected.length >= 4) result = 'partial';
     else result = 'mismatch';
     const problems = [
       missing.length ? `not in the citation: ${missing.slice(0, 4).join(', ')}` : '',
@@ -332,7 +332,7 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
     }
     const where = good.c.source === 'crossref' ? 'Crossref' : good.c.source === 'openalex' ? 'OpenAlex' : 'DataCite';
     if (bad.length === 0) return result('verified', `Matches ${where} record ${good.c.url}.`, checks, good.c);
-    return result('mismatch', `The work exists, but the citation's ${bad.map((b) => b.field).join(', ')} ${bad.length > 1 ? 'do' : 'does'} not match the record.`, checks, good.c);
+    return result('mismatch', `The work exists, but the citation contradicts the record on: ${bad.map((b) => b.field).join(', ')}.`, checks, good.c);
   }
   // Same (long, specific) title but none of the record's authors: likely misattributed.
   const conflict = titleMatches.find((s) => contentTokens(s.c.title).length >= 6);
