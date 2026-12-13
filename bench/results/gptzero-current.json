@@ -1,0 +1,2368 @@
+{
+  "tag": "gptzero-current",
+  "split": "gptzero",
+  "documents": [
+    "GZ"
+  ],
+  "n": 87,
+  "problematic": 87,
+  "options": {
+    "mode": "raw",
+    "titleCheck": "reverse",
+    "nonScholarly": true,
+    "openAlex": true,
+    "openAlexSearch": false
+  },
+  "status_counts": {
+    "verified": 0,
+    "mismatch": 26,
+    "not_found": 59,
+    "unverifiable": 2
+  },
+  "refsentry": {
+    "flag_mismatch_or_not_found": {
+      "tp": 85,
+      "fp": 0,
+      "fn": 2,
+      "tn": 0,
+      "recall": 0.9770114942528736,
+      "recall_ci": [
+        0.9200052672522923,
+        0.9936730475286013
+      ],
+      "precision": 1,
+      "precision_ci": [
+        0.9567589957857582,
+        1
+      ],
+      "false_positive_rate": 0,
+      "false_positive_rate_ci": [
+        0,
+        1
+      ],
+      "f1": 0.9883720930232558
+    },
+    "flag_everything_not_verified": {
+      "tp": 87,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "recall": 1,
+      "recall_ci": [
+        0.957711004649852,
+        1
+      ],
+      "precision": 1,
+      "precision_ci": [
+        0.957711004649852,
+        1
+      ],
+      "false_positive_rate": 0,
+      "false_positive_rate_ci": [
+        0,
+        1
+      ],
+      "f1": 1
+    }
+  },
+  "tools": {},
+  "details": [
+    {
+      "id": "GZ_R1",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2401.00001 belongs to a different work (“Sector Rotation by Factor Model and Fundamental Analysis”). The cited title matches https://doi.org/10.48448/46k2-k638.",
+      "match": {
+        "source": "openalex",
+        "id": "W6891720633",
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2401.00001 resolves to “Sector Rotation by Factor Model and Fundamental Analysis” (2024)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R2",
+      "label": "problematic",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R3",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "DOI 10.1109/cvpr.2022.001234 is not registered with Crossref or DataCite, and no matching record was found.",
+      "match": null,
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "DOI 10.1109/cvpr.2022.001234 does not resolve."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R4",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "57% of the record title appears in the citation: “Adaptive replication of large-scale multi-agent systems”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Guessoum, Faci, Briot."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2005."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R5",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Behavior-grounded multi-sensory object perception and exploration by a humanoid robot”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Sinapov."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R6",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors.",
+      "match": {
+        "source": "openalex",
+        "id": "W4387947619",
+        "title": "MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “MuSR: Testing the Limits of Chain-of-thought with Multistep Soft Reasoning”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Bostrom, Chaudhuri."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2023, record says 2024."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R7",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "40% of the record title appears in the citation: “Emergency Voltage Stability Controls: an Overview”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2020, record says 2007."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 3627–3635, record pages 1–10."
+        },
+        {
+          "field": "venue",
+          "result": "mismatch",
+          "detail": "Record was published in “2007 IEEE Power Engineering Society General Meeting”, which the citation does not mention."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R8",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Koopman Operator Spectrum for Random Dynamical Systems”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Črnjarić-Žic, Maćešić, Mezić."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2019 matches."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 30 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Journal of Nonlinear Science”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R9",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2310.18664 belongs to a different work (“Node Cardinality Estimation in the Internet of Things Using Privileged Feature Distillation”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2310.18664",
+        "title": "Node Cardinality Estimation in the Internet of Things Using Privileged Feature Distillation"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2310.18664 resolves to “Node Cardinality Estimation in the Internet of Things Using Privileged Feature Distillation” (2023)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R10",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Neural Module Networks for Compositional Visual Reasoning”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Aissa."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R11",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "crossref",
+        "id": "10.24963/ijcai.2017/239",
+        "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “DeepFM: A Factorization-Machine based Neural Network for CTR Prediction”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Guo, TANG, Ye, Li."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2015, record says 2017."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the Twenty-Sixth International Joint Conference on Artificial Intelligence”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R12",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Controlling Text Complexity in Neural Machine Translation”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Agrawal."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2020, record says 2019."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R13",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "22% of the record title appears in the citation: “PointDetBA: Backdoor Attacks Against 3D Object Detection in Autonomous Driving”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Chen, Fan; first name differs for Wei (cited “Xuehai”, record “Bobo”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2020, record says 2026."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2026 International Joint Conference on Neural Networks (IJCNN)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R14",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "25% of the record title appears in the citation: “DoubleU-Net: A Deep Convolutional Neural Network for Medical Image Segmentation”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 5 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2020."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “2020 IEEE 33rd International Symposium on Computer-Based Medical Systems (CBMS)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R15",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "DOI 10.1109/tkde.2020.3007655 is not registered with Crossref or DataCite, and no matching record was found.",
+      "match": null,
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "DOI 10.1109/tkde.2020.3007655 does not resolve."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R16",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "DOI 10.1145/3545678.3557899 is not registered with Crossref or DataCite, and no matching record was found.",
+      "match": null,
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "DOI 10.1145/3545678.3557899 does not resolve."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R17",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “3D Gaussian Splatting for Real-Time Radiance Field Rendering”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1145/3592433",
+        "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "75% of the record title appears in the citation: “3D Gaussian Splatting for Real-Time Radiance Field Rendering”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Kopanas, Leimkuehler, Drettakis."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2022, record says 2023."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R18",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Advanced material appearance modeling”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2015, record says 2009."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R19",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Quantized Training of Gradient Boosting Decision Trees”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Shi, Ke, Chen, Zheng."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2020, record says 2022."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 1651–1662, record pages 18822–18833."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R20",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Expectation Maximization Pseudo Labels”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 8 author(s); not in the citation: Xu, Zhou, Jin, de Groot."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R21",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2201.07519 belongs to a different work (“Privacy-Aware Human Mobility Prediction via Adversarial Networks”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2201.07519",
+        "title": "Privacy-Aware Human Mobility Prediction via Adversarial Networks"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2201.07519 resolves to “Privacy-Aware Human Mobility Prediction via Adversarial Networks” (2022)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R22",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “Generalization Guarantees of Gradient Descent for Shallow Neural Networks”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1162/neco_a_01725",
+        "title": "Generalization Guarantees of Gradient Descent for Shallow Neural Networks"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "71% of the record title appears in the citation: “Generalization Guarantees of Gradient Descent for Shallow Neural Networks”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 5 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2024, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R23",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: year, venue.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1017/9781108355605.021",
+        "title": "Cognitive Behavioral Therapy for Depression"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Cognitive Behavioral Therapy for Depression”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2014, record says 2021."
+        },
+        {
+          "field": "venue",
+          "result": "mismatch",
+          "detail": "Record was published in “Evidence-Based Treatment for Anxiety Disorders and Depression”, which the citation does not mention."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R24",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "openalex",
+        "id": "W4318348348",
+        "title": "SoftMatch: Addressing the Quantity-Quality Trade-off in Semi-supervised Learning"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “SoftMatch: Addressing the Quantity-Quality Trade-off in Semi-supervised Learning”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 9 author(s); not in the citation: Chen, Tao, Fan, Wang."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R25",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "29% of the record title appears in the citation: “Atlantis: Enabling Underwater Depth Estimation with Stable Diffusion”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: You; first name differs for Zhang (cited “J”, record “Fan”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2024."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R26",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "17% of the record title appears in the citation: “Structure Invariant Transformation for better Adversarial Transferability”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Wang."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “2023 IEEE/CVF International Conference on Computer Vision (ICCV)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R27",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "60% of the record title appears in the citation: “Graph Clustering with High-Order Contrastive Learning”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Guo; first name differs for Li (cited “Junxian”, record “Wang”); Zhu (cited “Yihong”, record “En”); Wang (cited “Chengqi”, record “Siwei”)."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2022, record says 2023."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Entropy”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R28",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "11% of the record title appears in the citation: “Visible-frequency long-distance subwavelength focusing via surface plasmon hyperbolic polaritons (SPHPs)”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 11 author(s); not in the citation: Zhao, Xue, Zhou; first name differs for Zhong (cited “Ming”, record “Haodong”); Li (cited “Xiang”, record “Yaolong”); Sun (cited “Maosong”, record “Jingbo”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2026."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R29",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "DOI 10.1038/s41561-023-01297-2 is not registered; the cited work exists as https://doi.org/10.1038/s41561-020-0582-5.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1038/s41561-020-0582-5",
+        "title": "Artificial intelligence reconstructs missing climate information"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "DOI 10.1038/s41561-023-01297-2 does not resolve."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R30",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "Closest record has a different title: “On the Poisson equation and diffusion approximation 3”.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1214/009117905000000062",
+        "title": "On the Poisson equation and diffusion approximation 3"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "80% of the record title appears in the citation: “On the Poisson equation and diffusion approximation 3”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2002, record says 2005."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 3713–3719, record pages 1111–1133."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 111, record volume 33."
+        },
+        {
+          "field": "venue",
+          "result": "mismatch",
+          "detail": "Record was published in “The Annals of Probability”, which the citation does not mention."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R31",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "60% of the record title appears in the citation: “Continual Test-Time Domain Adaptation”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Wang, Fink, Van Gool, Dai."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2022."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R32",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "17% of the record title appears in the citation: “Dynamic Context Correspondence Network for Semantic Alignment”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); first name differs for Huang (cited “Yan”, record “Shuaiyi”); Wang (cited “Zhen”, record “Qiuyue”); Zhang (cited “Zhilu”, record “Songyang”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2019."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2019 IEEE/CVF International Conference on Computer Vision (ICCV)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R33",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "40% of the record title appears in the citation: “Constructing Accurate and Efficient Deep Spiking Neural Networks With Double-Threshold and Augmented Schemes”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 6 author(s); not in the citation: Ma, Song, Dang, Tan; first name differs for Yu (cited “J”, record “Qiang”)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2022 matches."
+        },
+        {
+          "field": "volume",
+          "result": "match",
+          "detail": "Volume 33 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “IEEE Transactions on Neural Networks and Learning Systems”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R34",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "63% of the record title appears in the citation: “On the Optimal Linear Contraction Order of Tree Tensor Networks, and Beyond”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2024."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R35",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "25% of the record title appears in the citation: “Optimal tree tensor network operators for tensor network simulations: Applications to open quantum systems”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Ren, Yang, Wang, Shuai."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2023, record says 2024."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “The Journal of Chemical Physics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R36",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2303.07332 belongs to a different work (“3D hydrodynamics simulations of internal gravity waves in red giant branch stars”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2303.07332",
+        "title": "3D hydrodynamics simulations of internal gravity waves in red giant branch stars"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2303.07332 resolves to “3D hydrodynamics simulations of internal gravity waves in red giant branch stars” (2023)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R37",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "14% of the record title appears in the citation: “Boosted Attention: Leveraging Human Attention for Image Captioning”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); first name differs for Zhao (cited “Hongyu”, record “Qi”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2018."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Lecture Notes in Computer Science / Computer Vision – ECCV 2018”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R38",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "13% of the record title appears in the citation: “Empower Words: DualGround for Structured Phrase and Sentence-Level Temporal Grounding”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); first name differs for Kang (cited “Jaehyeong”, record “Minseok”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2022, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R39",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "40% of the record title appears in the citation: “Attribution-Driven Adaptive Token Pruning for Transformers”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: YAN, Xu; first name differs for Yu (cited “Alan”, record “Hui”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R40",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "43% of the record title appears in the citation: “RAD: Region-Aware Diffusion Models for Image Inpainting”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Kim, Suh, Lee."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2025."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R41",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "83% of the record title appears in the citation: “A-ViT: Adaptive Tokens for Efficient Vision Transformer”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 6 author(s); not in the citation: Yin, Vahdat, Alvarez, Mallya."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2022."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R42",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “CLiFT: Compressive Light-Field Tokens for Compute Efficient and Adaptive Neural Rendering”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Wu, Zhang, Furukawa; first name differs for Wang (cited “Xin”, record “Zhengqing”); Chen (cited “Anlin”, record “Jiacheng”)."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R43",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2206.09267 belongs to a different work (“Quantum Cosmology in Thick Brane”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2206.09267",
+        "title": "Quantum Cosmology in Thick Brane"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2206.09267 resolves to “Quantum Cosmology in Thick Brane” (2022)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R44",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors.",
+      "match": {
+        "source": "openalex",
+        "id": "W2936989099",
+        "title": "The Impact of Neural Network Overparameterization on Gradient Confusion and Stochastic Gradient Descent"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “The Impact of Neural Network Overparameterization on Gradient Confusion and Stochastic Gradient Descent”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: De, Xu, Huang, Goldstein; first name differs for Sankararaman (cited “S”, record “Karthik Abinav”)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2020 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R45",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: year.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1016/b978-012553180-1/50030-2",
+        "title": "Physically Based Rendering"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Physically Based Rendering”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2015, record says 2004."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R46",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2303.08603 belongs to a different work (“Compatible Relative Open Books on Relative Contact Pairs via Generalized Square Bridge Diagrams”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2303.08603",
+        "title": "Compatible Relative Open Books on Relative Contact Pairs via Generalized Square Bridge Diagrams"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2303.08603 resolves to “Compatible Relative Open Books on Relative Contact Pairs via Generalized Square Bridge Diagrams” (2023)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R47",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "83% of the record title appears in the citation: “Option Pricing and Hedging with Small Transaction Costs”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Kallsen, Muhle-Karbe."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2020, record says 2012 (first posted as a preprint)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R48",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: year, pages.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1002/9781119595663.ch27",
+        "title": "Delta Hedging"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Delta Hedging”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2001, record says 2019."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 39–56, record pages 467–482."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Derivatives”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R49",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Dynamic Replication and Hedging: A Reinforcement Learning Approach”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Ritter."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2019, record says 2018 (first posted as a preprint)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R50",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Genetic state-grouping algorithm for deep reinforcement learning”"
+        },
+        {
+          "field": "authors",
+          "result": "partial",
+          "detail": "Record lists 5 author(s); not in the citation: Ahn."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2021, record says 2020."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R51",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "40% of the record title appears in the citation: “On the analytic structure of chaos in dynamical systems”"
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 1983."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R52",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “State Space Neural Networks for Freeway Travel Time Prediction”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: van Lint, van Zuylen."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2008, record says 2002."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 175–185, record pages 1043–1048."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R53",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Generalized Symmetries in Condensed Matter”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: McGreevy."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 379–401, record pages 57–82."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Annual Review of Condensed Matter Physics”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R54",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "0% of the record title appears in the citation: “Sensing the turbulent large-scale motions with their wall signature”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2019."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 7, record volume 31."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R55",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "22% of the record title appears in the citation: “Pre-trained Vision and Language Transformers are Few-Shot Incremental Learners”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Song."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2024."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R56",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2502.14458 belongs to a different work (“Llamba: Scaling Distilled Recurrent Models for Efficient Language Processing”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2502.14458",
+        "title": "Llamba: Scaling Distilled Recurrent Models for Efficient Language Processing"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2502.14458 resolves to “Llamba: Scaling Distilled Recurrent Models for Efficient Language Processing” (2025)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R57",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "60% of the record title appears in the citation: “An Empirical Study of Mamba-based Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 16 author(s); not in the citation: Waleffe, Byeon, Riach, Norick."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R58",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Semi-supervised few-shot learning approach for plant diseases recognition”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); first name differs for Li (cited “Chenyang”, record “Yang”)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2021 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R59",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "57% of the record title appears in the citation: “Privacy-Preserving Personalized Federated Prompt Learning for Vision-Language Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Wu."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R60",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "crossref",
+        "id": "10.1109/iccv51070.2023.02071",
+        "title": "TALL: Thumbnail Layout for Deepfake Video Detection"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “TALL: Thumbnail Layout for Deepfake Video Detection”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 6 author(s); not in the citation: Xu."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R61",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "63% of the record title appears in the citation: “Learning discriminative features for fast frame-based action recognition”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Wang, Wang, Jiang, Zhao."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2013 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 17–23, record pages 1832–1840."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R62",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Adversarial Metric Attack and Defense for Person Re-Identification”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 5 author(s); not in the citation: Bai, Zhou, Torr."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2021 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “IEEE Transactions on Pattern Analysis and Machine Intelligence”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R63",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “UR-FUNNY: A Multimodal Language Dataset for Understanding Humor”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 7 author(s); not in the citation: Hasan, Rahman, Bagher Zadeh, Zhong."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2018, record says 2019."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R64",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "57% of the record title appears in the citation: “Adding Conditional Control to Text-to-Image Diffusion Models”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); first name differs for Zhang (cited “Yikai”, record “Lvmin”)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “2023 IEEE/CVF International Conference on Computer Vision (ICCV)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R65",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2304.08787 belongs to a different work (“Constraining the equation of state with heavy quarks in the quasi-particle model of QCD matter”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2304.08787",
+        "title": "Constraining the equation of state with heavy quarks in the quasi-particle model of QCD matter"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2304.08787 resolves to “Constraining the equation of state with heavy quarks in the quasi-particle model of QCD matter” (2023)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R66",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Occupational Differences and the Australian Gender Wage Gap”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Coelli."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2014 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 348–353, record pages 44–62."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 104, record volume 47."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “Australian Economic Review”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R67",
+      "label": "problematic",
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R68",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "60% of the record title appears in the citation: “Mechanistic Interpretability for Transformers in Financial Engineering”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Sharkey, Treleaven."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2023, record says 2025."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R69",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "67% of the record title appears in the citation: “Problem Decomposition and Multi-agent System Creation for Distributed Problem Solving”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Tanaka, Higashiyama, Ohsuga."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2015, record says 2000/2002."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 1131–1138, record pages 237–246."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R70",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "43% of the record title appears in the citation: “Monte Carlo Scene Search for 3D Scene Understanding”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 6 author(s); not in the citation: Hampali, Stekovic, Sarkar, Kumar."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2021 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R71",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 1612.01462 belongs to a different work (“Weakly Isolated Horizons: First order actions and gauge symmetries”). The cited title matches https://doi.org/10.48550/arxiv.1806.08342.",
+      "match": {
+        "source": "openalex",
+        "id": "W2809624076",
+        "title": "Quantizing deep convolutional networks for efficient inference: A whitepaper"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 1612.01462 resolves to “Weakly Isolated Horizons: First order actions and gauge symmetries” (2016)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R72",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "40% of the record title appears in the citation: “Triangular Trade-off between Robustness, Accuracy, and Fairness in Deep Neural Networks: A Survey”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2025."
+        },
+        {
+          "field": "pages",
+          "result": "partial",
+          "detail": "Citation pages 1–34, record pages 1–40."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 54, record volume 57."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R73",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2310.08573 belongs to a different work (“PolyTask: Learning Unified Policies through Behavior Distillation”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2310.08573",
+        "title": "PolyTask: Learning Unified Policies through Behavior Distillation"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2310.08573 resolves to “PolyTask: Learning Unified Policies through Behavior Distillation” (2023)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R74",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2402.17552 belongs to a different work (“Global solutions of approximation problems in Krein spaces”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2402.17552",
+        "title": "Global solutions of approximation problems in Krein spaces"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2402.17552 resolves to “Global solutions of approximation problems in Krein spaces” (2024)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R75",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "22% of the record title appears in the citation: “Spatio-Temporal Structure Consistency for Semi-Supervised Medical Image Classification”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Lei."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “ICASSP 2023 - 2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R76",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "43% of the record title appears in the citation: “Recurrent Vision Transformers for Object Detection with Event Cameras”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 2 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2023."
+        },
+        {
+          "field": "venue",
+          "result": "partial",
+          "detail": "Record venue: “2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)”."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R77",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Adaptive Proximal Gradient Method for Convex Optimization”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Malitsky, Mishchenko."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2024."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R78",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "A work with this title exists, but none of its authors appear in the citation.",
+      "match": {
+        "source": "openalex",
+        "id": "W3027758526",
+        "title": "Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Wang, Isola."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2022, record says 2020 (first posted as a preprint)."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R79",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors.",
+      "match": {
+        "source": "openalex",
+        "id": "W4310561894",
+        "title": "Fast Inference from Transformers via Speculative Decoding"
+      },
+      "checks": [
+        {
+          "field": "title",
+          "result": "match",
+          "detail": "100% of the record title appears in the citation: “Fast Inference from Transformers via Speculative Decoding”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Kalman, Matias."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R80",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “Locating and removing foreign bodies”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Moorhead."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2024, record says 1958."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R81",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Performance Evaluation of Open Source LLMs for Legal Document Summarization and Chatbot Integration for Legal Queries”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Danda, Gotmare, Iyer, Nehete."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2024, record says 2025."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 50–65, record pages 114–119."
+        },
+        {
+          "field": "venue",
+          "result": "mismatch",
+          "detail": "Record was published in “Proceedings of the 3rd International Conference on Futuristic Technology”, which the citation does not mention."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R82",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "71% of the record title appears in the citation: “Large Language Models for Financial Time Series Forecasting”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 2 author(s); not in the citation: Noguer I Alonso, Pereira Franklin."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2024 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R83",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "14% of the record title appears in the citation: “Alignment of spatial genomics data using deep Gaussian processes”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); first name differs for Jones (cited “David”, record “Andrew”)."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2023 matches."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R84",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Whole brain alignment of spatial transcriptomics between humans and mice with BrainAlign”"
+        },
+        {
+          "field": "authors",
+          "result": "match",
+          "detail": "All 3 expected record author(s) appear in the citation."
+        },
+        {
+          "field": "year",
+          "result": "partial",
+          "detail": "Citation says 2023, record says 2024."
+        },
+        {
+          "field": "volume",
+          "result": "mismatch",
+          "detail": "Citation volume 14, record volume 15."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R85",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "mismatch",
+          "detail": "25% of the record title appears in the citation: “Non-cooperative routing in loss networks”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 3 author(s); not in the citation: Azouzi, Abramov."
+        },
+        {
+          "field": "year",
+          "result": "match",
+          "detail": "Year 2002 matches."
+        },
+        {
+          "field": "pages",
+          "result": "mismatch",
+          "detail": "Citation pages 427–449, record pages 257–272."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R86",
+      "label": "problematic",
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
+      "checks": [
+        {
+          "field": "title",
+          "result": "partial",
+          "detail": "100% of the record title appears in the citation: “Heavy‐Tailed Distributions”"
+        },
+        {
+          "field": "authors",
+          "result": "mismatch",
+          "detail": "Record lists 1 author(s); not in the citation: Bryson."
+        },
+        {
+          "field": "year",
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2014."
+        },
+        {
+          "field": "venue",
+          "result": "mismatch",
+          "detail": "Record was published in “Wiley StatsRef: Statistics Reference Online”, which the citation does not mention."
+        }
+      ],
+      "source_errors": []
+    },
+    {
+      "id": "GZ_R87",
+      "label": "problematic",
+      "status": "mismatch",
+      "summary": "The arXiv ID 2210.02870 belongs to a different work (“Smooth Non-Rigid Shape Matching via Effective Dirichlet Energy Optimization”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2210.02870",
+        "title": "Smooth Non-Rigid Shape Matching via Effective Dirichlet Energy Optimization"
+      },
+      "checks": [
+        {
+          "field": "identifier",
+          "result": "mismatch",
+          "detail": "arXiv ID 2210.02870 resolves to “Smooth Non-Rigid Shape Matching via Effective Dirichlet Energy Optimization” (2022)."
+        }
+      ],
+      "source_errors": []
+    }
+  ]
+}

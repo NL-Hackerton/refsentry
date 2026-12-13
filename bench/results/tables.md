@@ -59,6 +59,14 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 | another work's DOI attached | 95 | 95 | 100% (96%–100%) |
 | fully fabricated | 95 | 94 | 99% (94%–100%) |
 
+### Unseen fabricated references (GPTZero NeurIPS 2025 table)
+
+87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.
+
+| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |
+|---|---|---|---|---|---|
+| 85/87 | 59 | 26 | 2 | 0 | 98% (92%–99%) |
+
 ### Ablation (all 104 references)
 
 Each variant switches off one component. The rows below the reference point run without the OpenAlex fallback, like the reference point itself. P1–P2 were used for development and P3 for error analysis, so these are comparisons between variants, not unbiased estimates.

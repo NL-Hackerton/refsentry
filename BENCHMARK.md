@@ -17,13 +17,15 @@ All numbers on this page are produced by the scripts in `bench/` with the same e
 
 A reference counts as **flagged** when RefSentry returns *Metadata mismatch* or *Not found*. *Can't check automatically* is reported separately, and every table also gives the result when it is counted as a flag. Intervals are Wilson 95% score intervals.
 
+Sources used by the benchmark runs: Crossref, DataCite, Hugging Face, GitHub, and OpenAlex autocomplete and record lookups. OpenAlex full-text search, which the web app tries as a last resort, draws on a per-IP daily budget, so it is switched off in the benchmark (`--openalex-search` turns it on) to keep results independent of how much budget is left. The frozen v0.1 run predates this switch and used full-text search instead of autocomplete.
+
 ### Threats to validity
 
 - **One held-out document.** P3 has 65 references (28 problematic). The dataset authors chose their three documents as a convenience sample that includes known hallucinations; their README says it "should not be treated as representative". Differences within overlapping intervals are not evidence of superiority.
 - **The other tools were not re-run.** Their outputs come from the dataset (evaluated June–July 2026, bibCheck in November 2026) and are binary flags; RefSentry was run live in December 2026 against registries that have changed since. A tool's "flagged" may also be defined slightly differently from RefSentry's.
 - **Author familiarity.** After the held-out run, P3's errors were read and fixed; every later number on P3 is optimistic.
 - **Synthetic data is circular.** Corruptions are built from Crossref records that RefSentry searches, so detection there is an upper bound.
-- **Live services.** Answers depend on Crossref, DataCite and OpenAlex at run time; the HTTP cache used for the published runs is not committed, so a re-run may differ on a handful of references.
+- **Live services.** Answers depend on Crossref, DataCite and OpenAlex at run time. The HTTP responses used for the published runs are committed in `bench/cache/http-cache.json` (as of 2026-12-14), so re-running the scripts replays them exactly; delete the file to query the live services again.
 
 ## Results
 
@@ -88,6 +90,14 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 | year shifted by 2–3 | 95 | 70 | 74% (64%–81%) |
 | another work's DOI attached | 95 | 95 | 100% (96%–100%) |
 | fully fabricated | 95 | 94 | 99% (94%–100%) |
+
+### Unseen fabricated references (GPTZero NeurIPS 2025 table)
+
+87 fabricated references that GPTZero verified by hand in accepted NeurIPS 2025 papers, excluding the one paper shared with the dataset above. Run once with the final engine; never used for development.
+
+| Flagged | Not found | Metadata mismatch | Can't check automatically | Verified (missed) | Recall (95% CI) |
+|---|---|---|---|---|---|
+| 85/87 | 59 | 26 | 2 | 0 | 98% (92%–99%) |
 
 ### Ablation (all 104 references)
 

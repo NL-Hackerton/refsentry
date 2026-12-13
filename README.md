@@ -54,6 +54,19 @@ flowchart LR
 
 The engine (`src/core/`) is plain TypeScript with no DOM dependency; the web app and the benchmark run exactly the same code.
 
+## Results
+
+Full tables, intervals and failure analysis: [BENCHMARK.md](BENCHMARK.md).
+
+| Test | What it measures | Result |
+|---|---|---|
+| Held-out paper (NeurIPS 2025, 65 refs), rules frozen before the run ([`v0.1-frozen`](https://github.com/NL-Hackerton/refsentry/tree/v0.1-frozen)) | Fair comparison with six published checkers on the same manually verified data | Caught 25/28 problematic (89%), wrongly flagged 13/37 correct (35%). Checkers with equal or higher recall flagged 17–24 correct ones. Intervals overlap: not a proven difference on one paper |
+| 87 fabricated references from GPTZero's NeurIPS 2025 table, never seen during development | Recall on unseen hallucinations | 85/87 flagged (98%); the other 2 marked "Can't check automatically"; none passed as verified |
+| Same 104 references, current engine (not held-out) | Optimistic estimate after error analysis | 34/36 caught, 2/68 false alarms (3%) |
+| 95 random Crossref records × 5 controlled corruptions | Detection per corruption type (upper bound) | 1% of correct citations flagged; 95–100% of title, first-author, DOI and fabrication corruptions flagged; 74% of 2–3 year shifts |
+
+<p>Table 2. Evaluation summary</p>
+
 ## Privacy
 
 Everything runs client-side on a static page. Only individual reference strings are sent to public scholarly APIs (Crossref, DataCite, OpenAlex, Hugging Face, GitHub); uploaded PDFs and pasted manuscripts are never uploaded anywhere. Answers are cached in the browser's local storage for seven days.
@@ -97,7 +110,7 @@ Requires Node 20+ and [Bun](https://bun.sh) for tests and benchmarks.
 | Badalova & Mayr (2026), *Manual Reference Verification Dataset*, [doi:10.5281/zenodo.24762550](https://doi.org/10.5281/zenodo.24762550) | Benchmark data and the outputs of six existing tools | CC BY 4.0 |
 | GPTZero, [NeurIPS 2025 hallucination table](https://gptzero.me/news/neurips) | Additional unseen fabricated references for evaluation | Quoted for evaluation with attribution |
 
-<p>Table 2. Third-party resources</p>
+<p>Table 3. Third-party resources</p>
 
 Existing checkers (RefChecker, Hallucinator, Hallucinated Reference Finder, CheckIfExist, HalluCiteChecker, bibCheck) were studied as references for verdict categories; no code was copied.
 

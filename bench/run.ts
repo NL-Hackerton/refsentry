@@ -146,6 +146,8 @@ async function main() {
   const titleCheck = opt('title', 'reverse') as 'reverse' | 'parsed';
   const nonScholarly = !args.includes('--no-nonscholarly');
   const openAlex = !args.includes('--no-openalex');
+  // OpenAlex full-text search spends a per-IP daily budget; off by default so runs do not depend on what is left of it.
+  const openAlexSearch = args.includes('--openalex-search');
   const tag = opt('tag', `${split}-${mode}${nonScholarly ? '' : '-nons'}`);
 
   // "gptzero": 87 fabricated references from GPTZero's NeurIPS 2025 table, disjoint from the Badalova & Mayr documents.
@@ -163,7 +165,7 @@ async function main() {
   const statuses = new Map<Row, Status>();
   const details: unknown[] = [];
   for (const r of rows) {
-    const res = await verifyReference(r.reference, { sources, queryMode: mode, titleCheck, nonScholarly, openAlex });
+    const res = await verifyReference(r.reference, { sources, queryMode: mode, titleCheck, nonScholarly, openAlex, openAlexSearch });
     statuses.set(r, res.status);
     details.push({
       id: `${r.document_id}_${r.reference_number}`,
@@ -190,7 +192,7 @@ async function main() {
     documents: docs,
     n: rows.length,
     problematic: rows.filter((r) => r.manual_label === 'problematic').length,
-    options: { mode, titleCheck, nonScholarly, openAlex },
+    options: { mode, titleCheck, nonScholarly, openAlex, openAlexSearch },
     status_counts: counts,
     refsentry: {
       flag_mismatch_or_not_found: metrics(strict),

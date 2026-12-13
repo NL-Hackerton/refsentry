@@ -15,8 +15,13 @@ export interface VerifyOptions {
   titleCheck?: 'reverse' | 'parsed';
   /** Ablation: skip Hugging Face / GitHub / web-resource handling. */
   nonScholarly?: boolean;
-  /** Use OpenAlex as a fallback search (it has a small anonymous daily budget). */
+  /** Use OpenAlex (autocomplete and record lookups, which are free) as a fallback source. */
   openAlex?: boolean;
+  /**
+   * Also try OpenAlex full-text search as a last resort. It draws on a small per-IP daily budget, so results can depend
+   * on how much of it is left; the benchmark switches it off for reproducibility.
+   */
+  openAlexSearch?: boolean;
 }
 
 const TITLE_MATCH = 0.9;
@@ -281,7 +286,7 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
     // budget. The search is a best-effort extra: when its quota is exhausted the verdict rests on the other sources.
     pool.push(...((await guard(sources.lookupOpenAlexTitle(titleGuess))) ?? []));
     scored = rank(pool, raw, rawTokens, titleGuess, titleText);
-    if (!confirmed()) {
+    if (!confirmed() && (opts.openAlexSearch ?? true)) {
       pool.push(...((await sources.searchOpenAlex(titleGuess).catch(() => [])) ?? []));
       scored = rank(pool, raw, rawTokens, titleGuess, titleText);
     }

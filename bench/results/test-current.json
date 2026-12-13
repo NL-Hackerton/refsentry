@@ -10,12 +10,13 @@
     "mode": "raw",
     "titleCheck": "reverse",
     "nonScholarly": true,
-    "openAlex": true
+    "openAlex": true,
+    "openAlexSearch": false
   },
   "status_counts": {
     "verified": 33,
-    "mismatch": 11,
-    "not_found": 18,
+    "mismatch": 10,
+    "not_found": 19,
     "unverifiable": 3
   },
   "refsentry": {
@@ -314,28 +315,24 @@
     {
       "id": "P3_R5",
       "label": "problematic",
-      "status": "mismatch",
-      "summary": "A work with this title exists, but none of its authors appear in the citation.",
-      "match": {
-        "source": "openalex",
-        "id": "W4306802991",
-        "title": "DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models"
-      },
+      "status": "not_found",
+      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
+      "match": null,
       "checks": [
         {
           "field": "title",
-          "result": "match",
-          "detail": "100% of the record title appears in the citation: “DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models”"
+          "result": "mismatch",
+          "detail": "50% of the record title appears in the citation: “AUTOMATIC TEXT SUMMARIZATION USING SEQUENCE-TO-SEQUENCE MODELS”"
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 5 author(s); not in the citation: Gong."
+          "result": "match",
+          "detail": "All 0 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
-          "result": "partial",
-          "detail": "Citation says 2022, record says 2023."
+          "result": "match",
+          "detail": "Year 2022 matches."
         }
       ],
       "source_errors": []
@@ -776,27 +773,27 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Benchmarking LLMs via Uncertainty Quantification”"
+          "detail": "33% of the record title appears in the citation: “Towards Abstractive Grounded Summarization of Podcast Transcripts”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 8 author(s); not in the citation: Ye, Yang, Pang, Wong; first name differs for Wang (cited “Yichao”, record “Longyue”)."
+          "detail": "Record lists 5 author(s); not in the citation: Song, Li, Yu, Liu; first name differs for Wang (cited “Yichao”, record “Xiaoyang”)."
         },
         {
           "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2022, record says 2024."
+          "result": "match",
+          "detail": "Year 2022 matches."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 1234–1245, record pages 15356–15385."
+          "detail": "Citation pages 1234–1245, record pages 4407–4418."
         },
         {
           "field": "venue",
           "result": "partial",
-          "detail": "Record venue: “neural information processing systems”."
+          "detail": "Record venue: “Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)”."
         }
       ],
       "source_errors": []
@@ -850,27 +847,27 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "57% of the record title appears in the citation: “Teaching Large Language Models an Unseen Language on the Fly”"
+          "detail": "22% of the record title appears in the citation: “Language Contamination Helps Explains the Cross-lingual Capabilities of English Pretrained Models”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 4 author(s); not in the citation: Zhang, Liu, Feng."
+          "detail": "Record lists 2 author(s); not in the citation: Blevins."
         },
         {
           "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2022, record says 2024."
+          "result": "match",
+          "detail": "Year 2022 matches."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 123–135, record pages 8783–8800."
+          "detail": "Citation pages 123–135, record pages 3563–3574."
         },
         {
           "field": "venue",
-          "result": "partial",
-          "detail": "Record venue: “Findings of the Association for Computational Linguistics: ACL (Findings of ACL)”."
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing”."
         }
       ],
       "source_errors": []
@@ -924,27 +921,27 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Red Teaming Language Models with Language Models”"
+          "detail": "50% of the record title appears in the citation: “Learning to predict code-switching points”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 9 author(s); not in the citation: Huang, Song, Cai, Ring."
+          "detail": "Record lists 2 author(s); not in the citation: Solorio, Liu."
         },
         {
           "field": "year",
-          "result": "partial",
-          "detail": "Citation says 2021, record says 2022."
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2008."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 245–256, record pages 3419–3448."
+          "detail": "Citation pages 245–256, record pages 973–?."
         },
         {
           "field": "venue",
           "result": "match",
-          "detail": "Record venue: “Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
+          "detail": "Record venue: “Proceedings of the Conference on Empirical Methods in Natural Language Processing - EMNLP '08”."
         }
       ],
       "source_errors": []
@@ -1542,17 +1539,17 @@
       "id": "P3_R46",
       "label": "verified",
       "status": "mismatch",
-      "summary": "Closest record has a different title: “Robust machine translation evaluation with entailment features”.",
+      "summary": "Closest record has a different title: “Textual entailment features for machine translation evaluation”.",
       "match": {
-        "source": "openalex",
-        "id": "W2127331160",
-        "title": "Robust machine translation evaluation with entailment features"
+        "source": "crossref",
+        "id": "10.3115/1626431.1626437",
+        "title": "Textual entailment features for machine translation evaluation"
       },
       "checks": [
         {
           "field": "title",
           "result": "partial",
-          "detail": "83% of the record title appears in the citation: “Robust machine translation evaluation with entailment features”"
+          "detail": "83% of the record title appears in the citation: “Textual entailment features for machine translation evaluation”"
         },
         {
           "field": "authors",
@@ -1566,8 +1563,13 @@
         },
         {
           "field": "pages",
-          "result": "mismatch",
-          "detail": "Citation pages 37–41, record pages 297–?."
+          "result": "match",
+          "detail": "Pages 37–? match."
+        },
+        {
+          "field": "venue",
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the Fourth Workshop on Statistical Machine Translation - StatMT '09”."
         }
       ],
       "source_errors": []
@@ -1620,28 +1622,28 @@
       "checks": [
         {
           "field": "title",
-          "result": "partial",
-          "detail": "75% of the record title appears in the citation: “BERT-based Lexical Substitution”"
+          "result": "mismatch",
+          "detail": "33% of the record title appears in the citation: “Frame semantic enhancement of lexical-semantic resources”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 5 author(s); not in the citation: Zhou, Ge, Xu, Wei."
+          "detail": "Record lists 2 author(s); not in the citation: Green, Dorr."
         },
         {
           "field": "year",
           "result": "mismatch",
-          "detail": "Citation says 2008, record says 2019."
+          "detail": "Citation says 2008, record says 2005."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 756–764, record pages 3368–3373."
+          "detail": "Citation pages 756–764, record pages 57–66."
         },
         {
           "field": "venue",
           "result": "partial",
-          "detail": "Record venue: “Proceedings of the conference - Association for Computational Linguistics. Meeting”."
+          "detail": "Record venue: “Proceedings of the ACL-SIGLEX Workshop on Deep Lexical Acquisition - DeepLA '05”."
         }
       ],
       "source_errors": []
@@ -1656,27 +1658,27 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "57% of the record title appears in the citation: “Paraphrase Identification With Deep Learning: A Review of Datasets and Methods”"
+          "detail": "43% of the record title appears in the citation: “LUKE: Deep Contextualized Entity Representations with Entity-aware Self-attention”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 4 author(s); not in the citation: Zhou, Qiu, Liang, Acuna."
+          "detail": "Record lists 5 author(s); not in the citation: Yamada, Asai, Shindo, Takeda."
         },
         {
           "field": "year",
           "result": "mismatch",
-          "detail": "Citation says 2018, record says 2025."
+          "detail": "Citation says 2018, record says 2020."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 517–526, record pages 65797–65822."
+          "detail": "Citation pages 517–526, record pages 6442–6454."
         },
         {
           "field": "venue",
-          "result": "partial",
-          "detail": "Record venue: “IEEE Access”."
+          "result": "match",
+          "detail": "Record venue: “Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)”."
         }
       ],
       "source_errors": []
@@ -1750,12 +1752,12 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Constraint-Awareness and Graph Reasoning for Temporal Question Answering”"
+          "detail": "40% of the record title appears in the citation: “FiDeLiS: Faithful Reasoning in Large Language Models for Knowledge Graph Question Answering”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 4 author(s); not in the citation: Sun, Zhang, Zhang."
+          "detail": "Record lists 6 author(s); not in the citation: Sui, He, He, Hooi; first name differs for Liu (cited “Jianfeng”, record “Nian”); Wang (cited “Shuohang”, record “Kun”)."
         },
         {
           "field": "year",
@@ -1765,7 +1767,7 @@
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 3497–3506, record pages 1–5."
+          "detail": "Citation pages 3497–3506, record pages 8315–8330."
         }
       ],
       "source_errors": []
