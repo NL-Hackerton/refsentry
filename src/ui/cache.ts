@@ -6,14 +6,9 @@ const TTL_MS = 7 * 24 * 3600 * 1000;
 /** Browser cache for API answers (7 days). Falls back to memory when storage is full or unavailable. */
 export class LocalCache implements CacheStore {
   private memory = new Map<string, unknown>();
-  /** Keys answered from storage during the current run; used to label results as cached. */
-  hits = 0;
 
   async get(key: string): Promise<unknown | undefined> {
-    if (this.memory.has(key)) {
-      this.hits++;
-      return this.memory.get(key);
-    }
+    if (this.memory.has(key)) return this.memory.get(key);
     try {
       const raw = localStorage.getItem(PREFIX + key);
       if (!raw) return undefined;
@@ -23,7 +18,6 @@ export class LocalCache implements CacheStore {
         return undefined;
       }
       this.memory.set(key, v);
-      this.hits++;
       return v;
     } catch {
       return undefined;
@@ -32,12 +26,25 @@ export class LocalCache implements CacheStore {
 
   async set(key: string, value: unknown): Promise<void> {
     this.memory.set(key, value);
+    const entry = JSON.stringify({ t: Date.now(), v: value });
     try {
-      localStorage.setItem(PREFIX + key, JSON.stringify({ t: Date.now(), v: value }));
+      localStorage.setItem(PREFIX + key, entry);
     } catch {
-      // Quota exceeded: drop our oldest half and keep going with the in-memory copy.
-      const keys = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX));
-      for (const k of keys.slice(0, Math.ceil(keys.length / 2))) localStorage.removeItem(k);
+      // Quota exceeded or storage blocked: evict entries older than a day (or all of ours), then try once more.
+      try {
+        const keys = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX));
+        const old = keys.filter((k) => {
+          try {
+            return Date.now() - ((JSON.parse(localStorage.getItem(k) ?? '{}') as { t?: number }).t ?? 0) > 24 * 3600 * 1000;
+          } catch {
+            return true;
+          }
+        });
+        for (const k of old.length ? old : keys) localStorage.removeItem(k);
+        localStorage.setItem(PREFIX + key, entry);
+      } catch {
+        // Storage unavailable: the in-memory copy still serves this session.
+      }
     }
   }
 }

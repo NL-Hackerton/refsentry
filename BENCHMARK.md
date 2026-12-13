@@ -58,7 +58,7 @@ Same P3 references after error analysis of the held-out run. Not held-out any mo
 | RefChecker | 27 | 1 | 24 | 13 | 96% (82%–99%) | 65% (49%–78%) |
 | bibCheck | 10 | 18 | 7 | 30 | 36% (21%–54%) | 19% (9%–34%) |
 
-Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 8%.
+Counting "Can't check automatically" as a flag too: recall 100%, false-positive rate 11%.
 
 ### Development set (P1–P2)
 
@@ -82,10 +82,10 @@ Counting "Can't check automatically" as a flag too: recall 75%, false-positive r
 
 | Variant | n | Flagged | Rate (95% CI) |
 |---|---|---|---|
-| original (control) | 95 | 2 | 2% (1%–7%) |
-| two title words replaced | 95 | 89 | 94% (87%–97%) |
-| first author replaced | 95 | 90 | 95% (88%–98%) |
-| year shifted by 2–3 | 95 | 71 | 75% (65%–82%) |
+| original (control) | 95 | 1 | 1% (0%–6%) |
+| two title words replaced | 95 | 90 | 95% (88%–98%) |
+| first author replaced | 95 | 91 | 96% (90%–98%) |
+| year shifted by 2–3 | 95 | 70 | 74% (64%–81%) |
 | another work's DOI attached | 95 | 95 | 100% (96%–100%) |
 | fully fabricated | 95 | 94 | 99% (94%–100%) |
 

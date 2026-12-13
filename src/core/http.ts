@@ -77,7 +77,7 @@ export class Http {
     // its autocomplete and record lookups are not), so an exhausted search must not block the free endpoints.
     const scope = `${host}/${u.pathname.split('/')[1] ?? ''}${u.searchParams.has('search') ? '?search' : ''}`;
     const downUntil = this.downUntil.get(scope) ?? 0;
-    if (Date.now() < downUntil) throw new SourceUnavailableError(host, 'temporarily unavailable (recent failures or quota exhausted)');
+    if (Date.now() < downUntil) throw new SourceUnavailableError(host, 'paused after its quota or rate limit was reached');
     let lastReason = 'unknown error';
     for (let attempt = 0; attempt <= this.opts.retries; attempt++) {
       if (attempt > 0) await sleep(800 * 2 ** (attempt - 1) + Math.random() * 300);
@@ -86,22 +86,29 @@ export class Http {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), this.opts.timeoutMs);
         let res: Response;
+        let body: unknown = null;
         try {
           res = await this.opts.fetchImpl(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+          // The timeout covers the body too: a stalled body must not hold the host slot forever.
+          if (res.status === 200) body = await res.json();
         } finally {
           clearTimeout(timer);
         }
         if (res.status === 200 || res.status === 404) {
-          const body = res.status === 200 ? await res.json() : null;
-          await this.opts.cache?.set(url, { status: res.status, body });
+          try {
+            await this.opts.cache?.set(url, { status: res.status, body });
+          } catch {
+            // The cache is best-effort (storage may be blocked); never lose a good answer because of it.
+          }
           return { status: res.status, body, cached: false };
         }
         lastReason = `HTTP ${res.status}`;
         const retryAfter = Number(res.headers.get('retry-after') ?? 0);
-        if (res.status === 429 && retryAfter > 30) {
-          // A long Retry-After means a daily quota, not a burst limit: stop asking this endpoint for a while.
+        const githubLimit = res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0';
+        if ((res.status === 429 && retryAfter > 30) || githubLimit) {
+          // A long Retry-After (or GitHub's hourly limit) is a quota, not a burst: stop asking this endpoint for a while.
           this.downUntil.set(scope, Date.now() + 5 * 60_000);
-          throw new SourceUnavailableError(host, 'daily quota exhausted');
+          throw new SourceUnavailableError(host, githubLimit ? 'hourly rate limit reached' : 'daily quota exhausted');
         }
         if (res.status === 429 && retryAfter > 0) await sleep(retryAfter * 1000);
         if (res.status !== 429 && res.status < 500) {

@@ -41,13 +41,24 @@ const TOOL_NAMES: Record<string, string> = {
 };
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 let loaded: Promise<Summary> | null = null;
 
 export async function renderBenchmark(root: HTMLElement): Promise<void> {
   if (root.dataset.ready) return;
   root.innerHTML = '<p class="muted">Loading benchmark…</p>';
-  loaded ??= fetch(`${import.meta.env.BASE_URL}benchmark.json`).then((r) => r.json() as Promise<Summary>);
-  const data = await loaded;
+  loaded ??= fetch(`${import.meta.env.BASE_URL}benchmark.json`).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json() as Promise<Summary>;
+  });
+  let data: Summary;
+  try {
+    data = await loaded;
+  } catch (err) {
+    loaded = null;
+    root.innerHTML = `<p class="muted">Could not load the benchmark (${esc(err instanceof Error ? err.message : err)}). It is also in BENCHMARK.md in the repository.</p>`;
+    return;
+  }
   root.dataset.ready = '1';
   root.innerHTML = `
     <h2>Benchmark</h2>
@@ -57,12 +68,12 @@ export async function renderBenchmark(root: HTMLElement): Promise<void> {
     (104 references, 36 problematic), which also ships the outputs of six existing checkers. Lower false-positive
     rate means fewer real references wrongly flagged. Whiskers are Wilson 95% intervals; with samples this small,
     overlapping intervals mean the difference is not established.</p>
-    <div class="runs">${data.runs.map((r, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-run="${i}">${r.label}</button>`).join('')}</div>
+    <div class="runs">${data.runs.map((r, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-run="${i}">${esc(r.label)}</button>`).join('')}</div>
     <div id="bench-run"></div>
-    ${data.fresh ? `<h3>Unseen fabricated references</h3><p>${data.fresh.note}</p><p class="big"><b>${data.fresh.detected} of ${data.fresh.n}</b> flagged (${pct(data.fresh.rate)}, 95% CI ${pct(data.fresh.ci[0])}–${pct(data.fresh.ci[1])}); ${data.fresh.counts.unverifiable ?? 0} marked “Can’t check automatically”, ${data.fresh.counts.verified ?? 0} passed as verified.</p>` : ''}
+    ${data.fresh ? `<h3>Unseen fabricated references</h3><p>${esc(data.fresh.note)}</p><p class="big"><b>${data.fresh.detected} of ${data.fresh.n}</b> flagged (${pct(data.fresh.rate)}, 95% CI ${pct(data.fresh.ci[0])}–${pct(data.fresh.ci[1])}); ${data.fresh.counts.unverifiable ?? 0} marked “Can’t check automatically”, ${data.fresh.counts.verified ?? 0} passed as verified.</p>` : ''}
     ${data.ablation ? renderAblation(data.ablation) : ''}
     ${data.synthetic ? renderSynthetic(data.synthetic) : ''}
-    <p class="muted small">Generated ${data.generated}. Reproduce with <code>npm run bench</code>; raw per-reference results are in the repository.</p>`;
+    <p class="muted small">Generated ${esc(data.generated)}. Reproduce with <code>npm run bench</code>; raw per-reference results are in the repository.</p>`;
   const show = (i: number) => {
     root.querySelectorAll('[data-run]').forEach((b) => b.classList.toggle('on', Number((b as HTMLElement).dataset.run) === i));
     (root.querySelector('#bench-run') as HTMLElement).innerHTML = renderRun(data.runs[i]);
@@ -84,15 +95,15 @@ function renderRun(run: Run): string {
         `<rect x="${left}" y="${y + dy}" width="${scale(v) - left}" height="14" class="${cls}${ours ? ' ours' : ''}" rx="3"/>
          <line x1="${scale(ci[0])}" x2="${scale(ci[1])}" y1="${y + dy + 7}" y2="${y + dy + 7}" class="ci"/>
          <text x="${scale(Math.max(v, ci[1])) + 6}" y="${y + dy + 12}" class="val">${pct(v)}</text>`;
-      return `<text x="${left - 10}" y="${y + 18}" text-anchor="end" class="${ours ? 'name ours' : 'name'}">${name}</text>
+      return `<text x="${left - 10}" y="${y + 18}" text-anchor="end" class="${ours ? 'name ours' : 'name'}">${esc(name)}</text>
         ${bar(m.recall, m.recall_ci, 0, 'recall')}${bar(m.false_positive_rate, m.false_positive_rate_ci, 16, 'fpr')}`;
     })
     .join('');
   const table = rows
-    .map(([name, m, ours]) => `<tr class="${ours ? 'ours' : ''}"><td>${name}</td><td>${m.tp}</td><td>${m.fn}</td><td>${m.fp}</td><td>${m.tn}</td><td>${pct(m.recall)}</td><td>${pct(m.false_positive_rate)}</td><td>${pct(m.precision)}</td></tr>`)
+    .map(([name, m, ours]) => `<tr class="${ours ? 'ours' : ''}"><td>${esc(name)}</td><td>${m.tp}</td><td>${m.fn}</td><td>${m.fp}</td><td>${m.tn}</td><td>${pct(m.recall)}</td><td>${pct(m.false_positive_rate)}</td><td>${pct(m.precision)}</td></tr>`)
     .join('');
   return `
-    <p>${run.note} <span class="muted">(${run.n} references, ${run.problematic} problematic)</span></p>
+    <p>${esc(run.note)} <span class="muted">(${run.n} references, ${run.problematic} problematic)</span></p>
     <svg class="chart" viewBox="0 0 ${W} ${60 + rows.length * rowH}" role="img" aria-label="Recall and false-positive rate per tool">
       <g class="legend"><rect x="${left}" y="4" width="12" height="12" class="recall"/><text x="${left + 18}" y="14">Problematic references caught (recall) — higher is better</text>
       <rect x="${left}" y="24" width="12" height="12" class="fpr"/><text x="${left + 18}" y="34">Real references wrongly flagged (false-positive rate) — lower is better</text></g>
@@ -103,9 +114,9 @@ function renderRun(run: Run): string {
 }
 
 function renderSynthetic(s: NonNullable<Summary['synthetic']>): string {
-  return `<h3>Controlled corruptions</h3><p>${s.note}</p>
+  return `<h3>Controlled corruptions</h3><p>${esc(s.note)}</p>
     <table class="metrics"><thead><tr><th>Corruption</th><th>n</th><th>Flagged</th><th>Rate (95% CI)</th></tr></thead><tbody>
-    ${s.rows.map((r) => `<tr><td>${r.type}</td><td>${r.n}</td><td>${r.detected}</td><td>${pct(r.rate)} (${pct(r.ci[0])}–${pct(r.ci[1])})</td></tr>`).join('')}
+    ${s.rows.map((r) => `<tr><td>${esc(r.type)}</td><td>${r.n}</td><td>${r.detected}</td><td>${pct(r.rate)} (${pct(r.ci[0])}–${pct(r.ci[1])})</td></tr>`).join('')}
     </tbody></table>`;
 }
 
@@ -113,6 +124,6 @@ function renderAblation(rows: NonNullable<Summary['ablation']>): string {
   return `<h3>What each component contributes</h3>
     <p>All 104 references, one component switched off at a time. These references were used during development, so compare rows with each other rather than reading them as unbiased accuracy.</p>
     <table class="metrics"><thead><tr><th>Variant</th><th>Change</th><th>Caught</th><th>False alarms</th><th>False-positive rate (95% CI)</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${r.variant}</td><td>${r.change}</td><td>${r.m.tp}/${r.m.tp + r.m.fn}</td><td>${r.m.fp}/${r.m.fp + r.m.tn}</td><td>${pct(r.m.false_positive_rate)} (${pct(r.m.false_positive_rate_ci[0])}–${pct(r.m.false_positive_rate_ci[1])})</td></tr>`).join('')}
+    ${rows.map((r) => `<tr><td>${esc(r.variant)}</td><td>${esc(r.change)}</td><td>${r.m.tp}/${r.m.tp + r.m.fn}</td><td>${r.m.fp}/${r.m.fp + r.m.tn}</td><td>${pct(r.m.false_positive_rate)} (${pct(r.m.false_positive_rate_ci[0])}–${pct(r.m.false_positive_rate_ci[1])})</td></tr>`).join('')}
     </tbody></table>`;
 }

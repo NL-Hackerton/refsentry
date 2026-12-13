@@ -3,7 +3,7 @@
 **Catch fabricated references before your reviewers do.** RefSentry checks every entry of a bibliography against Crossref, DataCite, OpenAlex, Hugging Face and GitHub — in your browser, with no account and no install — and shows, field by field, why each reference passes or fails.
 
 - **Live demo:** https://nl-hackerton.github.io/refsentry/
-- **Demo video:** see the Devpost entry for FRONTIER//26 (SHIP track)
+- **Demo video (1:44):** https://youtu.be/q-xW4owGCpY
 - **Benchmark:** [BENCHMARK.md](BENCHMARK.md) · in-app "Benchmark" tab
 
 ## The problem

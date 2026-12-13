@@ -156,3 +156,35 @@ describe('http resilience', () => {
     await expect(http.getJson('https://api.crossref.org/works?query=x')).rejects.toThrow('quota');
   });
 });
+
+describe('review regressions', () => {
+  test('an unterminated quoted BibTeX value does not hang', () => {
+    const entries = parseBibtex('@article{k, author = {Doe, Jane}, title = "An unterminated title');
+    expect(entries).toHaveLength(1);
+  });
+
+  test('a common word is not mistaken for a surname ("when" vs Chen)', async () => {
+    const rec: Candidate = { ...deberta, id: '10.1000/when', title: 'When do neural networks generalize to unseen compositions', authors: ['Chen', 'Hall'], given: ['Wei', 'Anna'] };
+    const r = await verifyReference('John Smith and Mary Jones. When do neural networks generalize to unseen compositions? All results. 2021.', {
+      sources: new FakeSources({}, [rec]),
+    });
+    expect(r.status).not.toBe('verified');
+  });
+
+  test('a real repository link appended to an invented paper does not verify it', async () => {
+    class WithRepo extends FakeSources {
+      override async github() {
+        return { source: 'github' as const, id: 'pytorch/pytorch', url: 'https://github.com/pytorch/pytorch', title: 'pytorch/pytorch', authors: ['pytorch'], viaIdentifier: true };
+      }
+    }
+    const r = await verifyReference('Jane Doe. A study that does not exist at all. Journal of Nothing 3(2), 2021. Code: https://github.com/pytorch/pytorch', {
+      sources: new WithRepo({}),
+    });
+    expect(r.status).not.toBe('verified');
+  });
+
+  test('a DOI broken across two lines is rejoined', () => {
+    const [ref] = splitReferences('Schindler, D. (2022). SoMeSci. Scientific Data. https://doi.org/10.1038/s41597-\n022-01328-8');
+    expect(extractIdentifiers(ref).dois).toEqual(['10.1038/s41597-022-01328-8']);
+  });
+});

@@ -74,7 +74,7 @@ function openalexToCandidate(w: Json, viaIdentifier: boolean): Candidate {
   return {
     source: 'openalex',
     id: String(w.id).replace('https://openalex.org/', ''),
-    url: doi ? `https://doi.org/${doi}` : String(w.id),
+    url: doi ? `https://doi.org/${doi}` : `https://openalex.org/${String(w.id).replace('https://openalex.org/', '')}`,
     title: decodeEntities(w.display_name ?? w.title ?? ''),
     ...persons(
       (w.authorships ?? []).map((a: Json) => {
@@ -217,7 +217,7 @@ export class Sources {
     return {
       source: 'github',
       id: String(b.full_name),
-      url: String(b.html_url),
+      url: `https://github.com/${String(b.full_name)}`,
       title: [b.full_name, b.description].filter(Boolean).join(' — '),
       authors: [String(b.owner?.login ?? '')],
       year: b.created_at ? new Date(b.created_at).getUTCFullYear() : undefined,

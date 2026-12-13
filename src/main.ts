@@ -131,7 +131,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
 // ---------- tabs ----------
 function showTab() {
-  const tab = (location.hash.replace('#', '') || 'check') as 'check' | 'benchmark' | 'how';
+  const known = ['check', 'benchmark', 'how'];
+  const hash = location.hash.replace('#', '');
+  const tab = known.includes(hash) ? hash : 'check';
   for (const id of ['check', 'benchmark', 'how']) {
     ($(`#tab-${id}`) as HTMLElement).hidden = id !== tab;
     document.querySelector(`nav a[data-tab="${id}"]`)?.classList.toggle('active', id === tab);
@@ -145,6 +147,7 @@ showTab();
 const textarea = $<HTMLTextAreaElement>('#refs');
 for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-example]')) {
   btn.addEventListener('click', () => {
+    if (running) return;
     const ex = EXAMPLES.find((e) => e.id === btn.dataset.example)!;
     textarea.value = ex.text;
     void run();
@@ -154,6 +157,10 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-example]')
 $<HTMLInputElement>('#file').addEventListener('change', async (ev) => {
   const file = (ev.target as HTMLInputElement).files?.[0];
   if (!file) return;
+  if (running) {
+    $('#status').textContent = 'A check is still running; upload again when it has finished.';
+    return;
+  }
   const status = $('#status');
   try {
     if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
@@ -189,20 +196,26 @@ function toReferences(text: string): string[] {
 let results: VerifyResult[] = [];
 let fromCache: boolean[] = [];
 let running = false;
+/** Incremented per run so that a late Retry from an earlier run cannot overwrite the current report. */
+let generation = 0;
 
 /** Check one reference with its own Sources view (shared HTTP client and cache) so cache use can be reported per item. */
-async function checkOne(raw: string, i: number): Promise<void> {
+async function checkOne(raw: string, i: number, gen: number): Promise<void> {
   const sources = new Sources({ http });
+  let res: VerifyResult;
   try {
-    results[i] = await verifyReference(raw, { sources });
+    res = await verifyReference(raw, { sources });
   } catch (err) {
-    results[i] = {
+    res = {
       raw, status: 'unverifiable', summary: `Check failed: ${err instanceof Error ? err.message : String(err)}`,
       checks: [], considered: [], identifiers: { dois: [], arxiv: [], urls: [], huggingface: [], github: [] }, sourceErrors: ['internal'],
     };
   }
+  if (gen !== generation) return;
+  results[i] = res;
   fromCache[i] = sources.stats.network === 0 && sources.stats.cached > 0;
-  $(`#ref-${i}`).outerHTML = renderResult(results[i], i);
+  const card = document.getElementById(`ref-${i}`);
+  if (card) card.outerHTML = renderResult(res, i);
   renderSummary();
 }
 
@@ -216,33 +229,39 @@ async function run() {
     return;
   }
   running = true;
+  const gen = ++generation;
   $<HTMLButtonElement>('#run').disabled = true;
-  const capped = refs.slice(0, MAX_REFS);
-  results = new Array(capped.length);
-  fromCache = new Array(capped.length).fill(false);
-  list.innerHTML = capped.map((r, i) => `<li class="ref pending" id="ref-${i}"><div class="raw">${esc(r)}</div><div class="verdict"><span class="badge grey">Checking…</span></div></li>`).join('');
-  $('#summary').hidden = true;
-  $('#export').hidden = true;
-  const started = performance.now();
-  let done = 0;
-  const queue = capped.map((r, i) => [r, i] as const);
-  const worker = async () => {
-    for (let item = queue.shift(); item; item = queue.shift()) {
-      await checkOne(item[0], item[1]);
-      done++;
-      status.textContent = `Checked ${done} of ${capped.length}…`;
-    }
-  };
-  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-  const secs = ((performance.now() - started) / 1000).toFixed(1);
-  const paused = results.filter((r) => r.sourceErrors.length).length;
-  status.textContent =
-    `Done: ${capped.length} reference${capped.length === 1 ? '' : 's'} in ${secs}s.` +
-    (refs.length > MAX_REFS ? ` Only the first ${MAX_REFS} were checked.` : '') +
-    (paused ? ` ${paused} could not reach every source — use “Retry” on those cards.` : '');
-  $('#export').hidden = false;
-  running = false;
-  $<HTMLButtonElement>('#run').disabled = false;
+  try {
+    const capped = refs.slice(0, MAX_REFS);
+    results = new Array(capped.length);
+    fromCache = new Array(capped.length).fill(false);
+    list.innerHTML = capped.map((r, i) => `<li class="ref pending" id="ref-${i}"><div class="raw">${esc(r)}</div><div class="verdict"><span class="badge grey">Checking…</span></div></li>`).join('');
+    $('#summary').hidden = true;
+    $('#export').hidden = true;
+    const started = performance.now();
+    let done = 0;
+    const queue = capped.map((r, i) => [r, i] as const);
+    const worker = async () => {
+      for (let item = queue.shift(); item; item = queue.shift()) {
+        await checkOne(item[0], item[1], gen);
+        done++;
+        status.textContent = `Checked ${done} of ${capped.length}…`;
+      }
+    };
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+    const secs = ((performance.now() - started) / 1000).toFixed(1);
+    const paused = results.filter((r) => r.sourceErrors.length).length;
+    status.textContent =
+      `Done: ${capped.length} reference${capped.length === 1 ? '' : 's'} in ${secs}s.` +
+      (refs.length > MAX_REFS ? ` Only the first ${MAX_REFS} were checked.` : '') +
+      (paused ? ` ${paused} could not reach every source — use “Retry” on those cards.` : '');
+    $('#export').hidden = false;
+  } catch (err) {
+    status.textContent = `Something went wrong: ${err instanceof Error ? err.message : String(err)}`;
+  } finally {
+    running = false;
+    $<HTMLButtonElement>('#run').disabled = false;
+  }
 }
 
 $('#results').addEventListener('click', (ev) => {
@@ -252,7 +271,7 @@ $('#results').addEventListener('click', (ev) => {
   btn.disabled = true;
   btn.textContent = 'Retrying…';
   http.resetBreaker();
-  void checkOne(results[i].raw, i);
+  void checkOne(results[i].raw, i, generation);
 });
 
 function renderSummary() {

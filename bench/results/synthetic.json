@@ -4,25 +4,15 @@
     {
       "type": "original (control)",
       "n": 95,
-      "detected": 2,
-      "rate": 0.021052631578947368,
+      "detected": 1,
+      "rate": 0.010526315789473684,
       "ci": [
-        0.0057923854515239195,
-        0.07354263138349293
+        0.0018605283639709959,
+        0.05724009323665061
       ]
     },
     {
       "type": "two title words replaced",
-      "n": 95,
-      "detected": 89,
-      "rate": 0.9368421052631579,
-      "ci": [
-        0.8689918917654831,
-        0.9707355104619193
-      ]
-    },
-    {
-      "type": "first author replaced",
       "n": 95,
       "detected": 90,
       "rate": 0.9473684210526315,
@@ -32,13 +22,23 @@
       ]
     },
     {
+      "type": "first author replaced",
+      "n": 95,
+      "detected": 91,
+      "rate": 0.9578947368421052,
+      "ci": [
+        0.8966896986726255,
+        0.9835064940235673
+      ]
+    },
+    {
       "type": "year shifted by 2–3",
       "n": 95,
-      "detected": 71,
-      "rate": 0.7473684210526316,
+      "detected": 70,
+      "rate": 0.7368421052631579,
       "ci": [
-        0.6515525060749564,
-        0.8239557819333315
+        0.6403379066787737,
+        0.814935986095119
       ]
     },
     {
@@ -930,8 +930,8 @@
     {
       "type": "original (control)",
       "raw": "Dawalibi, F. (2009). Computerized Analysis of Grounding Plates in Multilayer Soils. IEEE Transactions on Power Delivery, 24(2), 650-655.",
-      "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: authors."
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1109/tpwrd.2008.2005887."
     },
     {
       "type": "two title words replaced",
@@ -949,7 +949,7 @@
       "type": "year shifted by 2–3",
       "raw": "Dawalibi, F. (2006). Computerized Analysis of Grounding Plates in Multilayer Soils. IEEE Transactions on Power Delivery, 24(2), 650-655.",
       "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: authors, year."
+      "summary": "The work exists, but the citation contradicts the record on: year."
     },
     {
       "type": "another work's DOI attached",
@@ -1254,14 +1254,14 @@
     {
       "type": "original (control)",
       "raw": "Yıldırım, T., & Fidan, M. (2024). Sosyal bilgiler öğretmen adaylarının çevre eğitimine yönelik söz varlıklarının çeşitli değişkenler açısından incelenmesi. lnternational Journal of Geography and Geography Education, 37-51.",
-      "status": "verified",
-      "summary": "Matches Crossref record https://doi.org/10.32003/igge.1429401."
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors."
     },
     {
       "type": "two title words replaced",
       "raw": "Yıldırım, T., & Fidan, M. (2024). Sosyal planning öğretmen adaylarının çevre eğitimine yönelik söz varlıklarının çeşitli değişkenler açısından adaptive. lnternational Journal of Geography and Geography Education, 37-51.",
-      "status": "verified",
-      "summary": "Matches Crossref record https://doi.org/10.32003/igge.1429401."
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors."
     },
     {
       "type": "first author replaced",
@@ -1273,7 +1273,7 @@
       "type": "year shifted by 2–3",
       "raw": "Yıldırım, T., & Fidan, M. (2026). Sosyal bilgiler öğretmen adaylarının çevre eğitimine yönelik söz varlıklarının çeşitli değişkenler açısından incelenmesi. lnternational Journal of Geography and Geography Education, 37-51.",
       "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: year."
+      "summary": "The work exists, but the citation contradicts the record on: authors, year."
     },
     {
       "type": "another work's DOI attached",
@@ -2262,8 +2262,8 @@
     {
       "type": "original (control)",
       "raw": "Manda Vy, R. N. (2013). Bridge implementation between IP network and GSM network. 2013 World Congress on Computer and Information Technology (WCCIT), 1-4.",
-      "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: authors."
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1109/wccit.2013.6618671."
     },
     {
       "type": "two title words replaced",
@@ -2280,8 +2280,8 @@
     {
       "type": "year shifted by 2–3",
       "raw": "Manda Vy, R. N. (2015). Bridge implementation between IP network and GSM network. 2013 World Congress on Computer and Information Technology (WCCIT), 1-4.",
-      "status": "mismatch",
-      "summary": "The work exists, but the citation contradicts the record on: authors."
+      "status": "verified",
+      "summary": "Matches Crossref record https://doi.org/10.1109/wccit.2013.6618671."
     },
     {
       "type": "another work's DOI attached",
@@ -3030,8 +3030,8 @@
     {
       "type": "first author replaced",
       "raw": "Nurken, M., Dhamala, T. N., & Dempe, S. (2021). A Bicriteria Model for Saving a Path Minimizing the Time Horizon of a Dynamic Contraflow. The 1st International Electronic Conference on Algorithms, 2.",
-      "status": "verified",
-      "summary": "Matches Crossref record https://doi.org/10.3390/ioca2021-10897."
+      "status": "mismatch",
+      "summary": "The work exists, but the citation contradicts the record on: authors."
     },
     {
       "type": "year shifted by 2–3",

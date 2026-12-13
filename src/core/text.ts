@@ -48,8 +48,8 @@ export function orderedCoverage(candidateTitle: string, haystack: string): numbe
   return prev[m] / n;
 }
 
-/** Tolerates single-character damage (encoding loss such as "Krger" for "Kruger") on long tokens. */
-export function fuzzyTokenEq(a: string, b: string): boolean {
+/** Tolerates single-character damage (encoding loss, typos) when comparing long title words. */
+function fuzzyTokenEq(a: string, b: string): boolean {
   if (a === b) return true;
   if (a.length < 6 || b.length < 6) return false;
   return editDistance(a, b, 1) <= 1;
@@ -73,39 +73,33 @@ export function editDistance(a: string, b: string, cap = Infinity): number {
   return dp[b.length];
 }
 
-/** Does the folded reference contain this family name as a whole word (with tolerance for damaged characters)? */
-export function containsName(haystackTokens: string[], familyName: string): boolean {
-  const parts = tokens(familyName).filter((p) => p.length > 1);
-  if (parts.length === 0) return false;
-  // Every part of a compound surname must be present ("van der Berg" -> "berg" is enough when particles are short).
-  const significant = parts.filter((p) => p.length > 3);
-  const check = significant.length ? significant : parts;
-  return check.every((p) => haystackTokens.some((t) => t === p || fuzzyTokenEq(t, p) || damagedEq(t, p) || truncatedEq(t, p)));
-}
-
-/** "Szepesv ri" for "Szepesvári": a long leading fragment of the name survived the damage. */
-function truncatedEq(token: string, name: string): boolean {
-  return token.length >= 5 && name.startsWith(token) && token.length >= name.length * 0.6;
-}
-
 /**
- * Reference strings in the wild often lose non-ASCII letters ("Krger" for "Krüger", "Marci?czuk").
- * Accept a match when the token equals the name with its non-ASCII letters removed.
+ * Does the citation (as folded tokens) contain this family name as a whole word?
+ * Exact match on the folded name, plus two tolerances that apply only to names with non-ASCII letters, because
+ * those are what encodings damage: "Krger"/"Marciczuk" (letters dropped) and "Szepesv ri" (cut at the damaged letter).
+ * A generic edit-distance match is limited to long names so that "when" never counts as "Chen".
  */
-function damagedEq(token: string, name: string): boolean {
-  if (token.length < 3) return false;
-  const stripped = name.replace(/[^a-z]/g, '');
-  return stripped.length > 3 && (token === stripped || editDistance(token, stripped, 2) <= Math.min(2, Math.floor(stripped.length / 4)));
+export function containsName(haystackTokens: string[], familyName: string): boolean {
+  const words = familyName.split(/[\s'’-]+/).filter(Boolean);
+  const parts = words.map((w) => ({ folded: fold(w).replace(/\s+/g, ''), original: w.toLowerCase() })).filter((p) => p.folded.length > 1);
+  if (parts.length === 0) return false;
+  // Every significant part of a compound surname must be present ("van der Berg" -> "berg").
+  const significant = parts.filter((p) => p.folded.length > 3);
+  const check = significant.length ? significant : parts;
+  return check.every((p) => haystackTokens.some((t) => nameTokenEq(t, p.folded, p.original)));
 }
 
-export function jaccard(a: string[], b: string[]): number {
-  if (!a.length || !b.length) return 0;
-  const A = new Set(a);
-  const B = new Set(b);
-  let inter = 0;
-  for (const x of A) if (B.has(x)) inter++;
-  return inter / (A.size + B.size - inter);
+function nameTokenEq(token: string, folded: string, original: string): boolean {
+  if (token === folded) return true;
+  if (token.length >= 7 && folded.length >= 7 && editDistance(token, folded, 1) <= 1) return true;
+  const firstNonAscii = original.search(/[^\x00-\x7f]/);
+  if (firstNonAscii < 0) return false;
+  const stripped = original.replace(/[^a-z]/g, '');
+  if (stripped.length >= 3 && (token === stripped || (token.length >= 5 && editDistance(token, stripped, 1) <= 1))) return true;
+  const prefix = folded.slice(0, firstNonAscii);
+  return prefix.length >= 5 && token === prefix;
 }
+
 
 export function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

@@ -28,8 +28,9 @@ export function parseBibtex(src: string): BibEntry[] {
       j += sep ? sep[0].length : 0;
       if (/^\s*[})]/.test(src.slice(j))) break;
     }
-    if (!['comment', 'string', 'preamble'].includes(type)) entries.push({ key: head[2], type, fields });
-    i = j;
+    // Entries without author or title (stray "@handle (" in plain text, truncated pastes) carry nothing to check.
+    if (!['comment', 'string', 'preamble'].includes(type) && (fields.title || fields.author)) entries.push({ key: head[2], type, fields });
+    i = Math.max(j, i + 1);
   }
   return entries;
 }
@@ -46,6 +47,7 @@ function readValue(src: string, start: number): [string, number] {
   }
   if (ch === '"') {
     const end = src.indexOf('"', start + 1);
+    if (end < 0) return [src.slice(start + 1), src.length];
     return [src.slice(start + 1, end), end + 1];
   }
   const m = src.slice(start).match(/^[^,}\n]+/);

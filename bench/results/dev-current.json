@@ -330,7 +330,7 @@
         {
           "field": "identifier",
           "result": "match",
-          "detail": "https://huggingface.co/cometadata/citation-parsing-lora-qwen3-0.6b exists."
+          "detail": "https://huggingface.co/cometadata/citation-parsing-lora-qwen3-0.6b exists and is named in the citation."
         }
       ],
       "source_errors": []
@@ -629,7 +629,7 @@
         {
           "field": "identifier",
           "result": "match",
-          "detail": "https://github.com/microsoft/markitdown exists."
+          "detail": "https://github.com/microsoft/markitdown exists and is named in the citation."
         }
       ],
       "source_errors": []
@@ -653,7 +653,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 18 expected record author(s) appear in the citation."
+          "detail": "All 17 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -807,7 +807,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 10 expected record author(s) appear in the citation."
+          "detail": "All 9 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -831,7 +831,7 @@
         {
           "field": "identifier",
           "result": "mismatch",
-          "detail": "DOI resolves to “Recognizing the value of software: a software citation guide” (2021)."
+          "detail": "DOI 10.12688/f1000research.26932.2 resolves to “Recognizing the value of software: a software citation guide” (2021)."
         }
       ],
       "source_errors": []
@@ -1104,7 +1104,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 3 expected record author(s) appear in the citation."
+          "detail": "All 2 expected record author(s) appear in the citation."
         },
         {
           "field": "year",

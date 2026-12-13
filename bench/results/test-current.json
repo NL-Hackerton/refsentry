@@ -13,10 +13,10 @@
     "openAlex": true
   },
   "status_counts": {
-    "verified": 34,
-    "mismatch": 9,
-    "not_found": 20,
-    "unverifiable": 2
+    "verified": 33,
+    "mismatch": 11,
+    "not_found": 18,
+    "unverifiable": 3
   },
   "refsentry": {
     "flag_mismatch_or_not_found": {
@@ -43,25 +43,25 @@
     },
     "flag_everything_not_verified": {
       "tp": 28,
-      "fp": 3,
+      "fp": 4,
       "fn": 0,
-      "tn": 34,
+      "tn": 33,
       "recall": 1,
       "recall_ci": [
         0.8793527963418923,
         1
       ],
-      "precision": 0.9032258064516129,
+      "precision": 0.875,
       "precision_ci": [
-        0.7509971000182295,
-        0.966535963905356
+        0.7193135021517204,
+        0.950299461555257
       ],
-      "false_positive_rate": 0.08108108108108109,
+      "false_positive_rate": 0.10810810810810811,
       "false_positive_rate_ci": [
-        0.027960066396321384,
-        0.2130099249850153
+        0.04285120520506268,
+        0.24708846415167163
       ],
-      "f1": 0.9491525423728813
+      "f1": 0.9333333333333333
     }
   },
   "tools": {
@@ -781,7 +781,7 @@
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 8 author(s); not in the citation: Ye, Yilmaz, Shi, Tu; first name differs for Wang (cited “Yichao”, record “Longyue”)."
+          "detail": "Record lists 8 author(s); not in the citation: Ye, Yang, Pang, Wong; first name differs for Wang (cited “Yichao”, record “Longyue”)."
         },
         {
           "field": "year",
@@ -878,24 +878,18 @@
     {
       "id": "P3_R25",
       "label": "problematic",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "mismatch",
+      "summary": "The arXiv ID 2205.05407 belongs to a different work (“Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2205.05407",
+        "title": "Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers"
+      },
       "checks": [
         {
-          "field": "title",
+          "field": "identifier",
           "result": "mismatch",
-          "detail": "60% of the record title appears in the citation: “Teaching Large Language Models to Self-Debug”"
-        },
-        {
-          "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 4 author(s); not in the citation: Chen, Lin, Schärli, Zhou."
-        },
-        {
-          "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2022, record says 2024."
+          "detail": "arXiv ID 2205.05407 resolves to “Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers” (2022)."
         }
       ],
       "source_errors": []
@@ -1218,12 +1212,12 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "0% of the record title appears in the citation: “Conformal Nucleus Sampling”"
+          "detail": "50% of the record title appears in the citation: “Can Language Models Be Specific? How?”"
         },
         {
           "field": "authors",
-          "result": "match",
-          "detail": "All 3 expected record author(s) appear in the citation."
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Huang, Chang, Xiong, Hwu."
         },
         {
           "field": "year",
@@ -1233,7 +1227,7 @@
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 1572–1583, record pages 27–34."
+          "detail": "Citation pages 1572–1583, record pages 716–727."
         }
       ],
       "source_errors": []
@@ -1756,22 +1750,22 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "50% of the record title appears in the citation: “Graph-Based Reasoning over Heterogeneous External Knowledge for Commonsense Question Answering”"
+          "detail": "50% of the record title appears in the citation: “Constraint-Awareness and Graph Reasoning for Temporal Question Answering”"
         },
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 10 author(s); not in the citation: Lv, Guo, Xu, Duan."
+          "detail": "Record lists 4 author(s); not in the citation: Sun, Zhang, Zhang."
         },
         {
           "field": "year",
-          "result": "partial",
-          "detail": "Citation says 2021, record says 2020."
+          "result": "mismatch",
+          "detail": "Citation says 2021, record says 2025."
         },
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 3497–3506, record pages 8449–8456."
+          "detail": "Citation pages 3497–3506, record pages 1–5."
         }
       ],
       "source_errors": []
@@ -1779,24 +1773,18 @@
     {
       "id": "P3_R53",
       "label": "problematic",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "mismatch",
+      "summary": "The arXiv ID 2107.13586 belongs to a different work (“Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2107.13586",
+        "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing"
+      },
       "checks": [
         {
-          "field": "title",
+          "field": "identifier",
           "result": "mismatch",
-          "detail": "38% of the record title appears in the citation: “Few-Shot Data Completion for New Tasks in Sparse Crowdsensing”"
-        },
-        {
-          "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 6 author(s); not in the citation: Xu; first name differs for Wang (cited “Alex”, record “En”); Zhang (cited “Zhilin”, record “Mijia”); Song (cited “Daniel”, record “Zixuan”)."
-        },
-        {
-          "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2021, record says 2024."
+          "detail": "arXiv ID 2107.13586 resolves to “Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing” (2021)."
         }
       ],
       "source_errors": []
@@ -1995,7 +1983,7 @@
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 14 author(s); not in the citation: Lavril, Izacard."
+          "detail": "Record lists 14 author(s); not in the citation: Lavril, Izacard, Martinet."
         },
         {
           "field": "year",
@@ -2008,20 +1996,10 @@
     {
       "id": "P3_R60",
       "label": "verified",
-      "status": "verified",
-      "summary": "Found on GitHub: meta-llama/llama3.",
-      "match": {
-        "source": "github",
-        "id": "meta-llama/llama3",
-        "title": "meta-llama/llama3 — The official Meta Llama 3 GitHub site"
-      },
-      "checks": [
-        {
-          "field": "identifier",
-          "result": "match",
-          "detail": "https://github.com/meta-llama/llama3 exists."
-        }
-      ],
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
       "source_errors": []
     },
     {

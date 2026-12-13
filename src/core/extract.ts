@@ -107,8 +107,18 @@ export function splitReferences(text: string): string[] {
   return splitReferenceLines(clean.split(/\n/));
 }
 
+/**
+ * A DOI or URL broken across lines ("…/s41597-" + newline + "022-01328-8") is rejoined without a space.
+ * Only hyphen/underscore (and "/" inside a DOI) count as a break: a trailing "." or a URL's final "/" usually ends the reference.
+ */
+const WRAPPED_ID = /(?:10\.\d{4,9}\/\S*[-_/]|https?:\/\/\S*[-_])$/;
+
 function joinLines(s: string): string {
-  return s.replace(/-\n(?=[a-z])/g, '').replace(/\s*\n\s*/g, ' ').trim();
+  return s
+    .replace(/(10\.\d{4,9}\/\S*[-_/]|https?:\/\/\S*[-_])\s*\n\s*(?=\S)/g, '$1')
+    .replace(/-\n(?=[a-z])/g, '')
+    .replace(/\s*\n\s*/g, ' ')
+    .trim();
 }
 
 /**
@@ -129,7 +139,8 @@ export function splitReferenceLines(lines: string[]): string[] {
     if (!line) continue;
     const marker = line.match(/^(?:\[\d{1,3}\]|\d{1,3}\.)\s+(.*)$/);
     // A line ending in an initial ("Tom B.") is a wrapped author list, not the end of a reference.
-    const closes = /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim()) && !/(?:^|[\s,])[A-Z]\.$/.test(cur.trim());
+    const closes =
+      /(?:\.|\d{4}[a-z]?\)?\.?|https?:\/\/\S+|10\.\d{4,9}\/\S+)$/.test(cur.trim()) && !/(?:^|[\s,])[A-Z]\.$/.test(cur.trim()) && !WRAPPED_ID.test(cur.trim());
     const opens = /^(?:[A-Z\u00C0-\u024F][\w'’\u00C0-\u024F-]+,\s|[A-Z][a-z\u00C0-\u024F'’-]+\s+(?:[A-Z]\.\s*)*[A-Z][a-z\u00C0-\u024F'’-]+[,.]|[A-Z]\.\s*(?:[A-Z]\.\s*)*[A-Z][a-z])/.test(line);
     if (marker) {
       flush();
@@ -138,7 +149,7 @@ export function splitReferenceLines(lines: string[]): string[] {
       flush();
       cur = line;
     } else {
-      cur = cur.endsWith('-') && /^[a-z]/.test(line) ? cur.slice(0, -1) + line : `${cur} ${line}`;
+      cur = WRAPPED_ID.test(cur) ? cur + line : cur.endsWith('-') && /^[a-z]/.test(line) ? cur.slice(0, -1) + line : `${cur} ${line}`;
     }
   }
   flush();

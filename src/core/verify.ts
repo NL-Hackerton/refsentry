@@ -128,13 +128,17 @@ function fieldChecks(s: Scored, raw: string, years: number[], etAl: boolean): Fi
     const total = c.authors.length;
     // With "et al." only the names actually written out are expected; otherwise every record author (up to 12).
     const expectedCount = etAl ? Math.max(1, Math.min(citedAuthorCount(raw), total)) : Math.min(total, 12);
-    const expected = c.authors.slice(0, expectedCount).filter((a) => /[A-Za-z\u00C0-\u024F]{2}/.test(a));
+    // Entries without a given name are usually collectives ("Qwen", "OpenAI") that citations list differently or omit.
+    const expected = c.authors
+      .slice(0, expectedCount)
+      .filter((a, k) => /[A-Za-z\u00C0-\u024F]{2}/.test(a) && (c.given === undefined || (c.given[k] ?? '').trim() !== ''));
     const missing = expected.filter((a) => !containsName(s.rawTokens, a));
     const conflicts = givenNameConflicts(c, raw, expectedCount);
     let result: FieldCheck['result'];
     if (missing.length === 0 && conflicts.length === 0) result = 'match';
-    // One missing co-author surname in a long list is usually a typo; a missing first author or a contradicted first name is not.
-    else if (conflicts.length === 0 && missing.length === 1 && missing[0] !== expected[0] && expected.length >= 4) result = 'partial';
+    // A missing co-author surname or two in a long list is usually a typo or a different author order in the record;
+    // a missing first author or a contradicted first name is not.
+    else if (conflicts.length === 0 && missing[0] !== expected[0] && expected.length >= 4 && missing.length <= Math.max(1, Math.floor(expected.length / 10))) result = 'partial';
     else result = 'mismatch';
     const problems = [
       missing.length ? `not in the citation: ${missing.slice(0, 4).join(', ')}` : '',
@@ -225,10 +229,11 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   const titleGuess = guessTitle(raw);
   const etAl = hasEtAl(raw) || /\s\?\s+[A-Z][a-z]+,/.test(raw);
   // Template identifiers left in place by a text generator ("arXiv:2305.XXXX", "10.1000/xxxx").
-  const placeholder = raw.match(/\barxiv:\s*\d{4}\.[x?]{3,}\b|\b10\.\d{4,9}\/\S*x{4,}\S*|\bdoi:\s*x{3,}/i)?.[0];
+  const placeholder = raw.match(/\barxiv:\s*\d{4}\.[x?]{3,}(?!\w)|\b10\.\d{4,9}\/\S*x{4,}\S*|\bdoi:\s*x{3,}/i)?.[0];
   const sourceErrors: string[] = [];
   const pool: Candidate[] = [];
-  const unresolvedDois: string[] = [];
+  /** Identifiers that no registry knows, as shown to the user ("DOI 10.x/y", "arXiv 2401.01234"). */
+  const unresolvedIds: string[] = [];
 
   const guard = async <T>(p: Promise<T>): Promise<T | null> => {
     try {
@@ -243,16 +248,16 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
   };
 
   // 1. Identifier lookups.
-  const arxivDois = new Set(ids.arxiv.map((a) => `10.48550/arxiv.${a}`));
   for (const doi of ids.dois) {
     const c = await guard(sources.byDoi(doi));
     if (c) pool.push(c);
-    else if (!sourceErrors.length) unresolvedDois.push(doi);
+    else if (!sourceErrors.length) unresolvedIds.push(`DOI ${doi}`);
   }
   for (const ax of ids.arxiv) {
     if (ids.dois.includes(`10.48550/arxiv.${ax}`)) continue;
     const c = await guard(sources.byArxiv(ax));
     if (c) pool.push(c);
+    else if (!sourceErrors.length) unresolvedIds.push(`arXiv ${ax}`);
   }
   if (nonScholarly) {
     for (const hf of ids.huggingface) {
@@ -295,37 +300,48 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
 
   const best = scored[0];
 
-  // Software / model references resolved through their own registries.
-  const registry = scored.find((s) => s.c.source === 'huggingface' || s.c.source === 'github');
-  if (registry && (!best || best.titleCov < TITLE_MATCH || best === registry)) {
-    return result('verified', `Found on ${registry.c.source === 'github' ? 'GitHub' : 'Hugging Face'}: ${registry.c.id}.`, [
-      { field: 'identifier', result: 'match', detail: `${registry.c.url} exists.` },
-    ], registry.c);
-  }
+  const sourceLabel: Record<Candidate['source'], string> = { crossref: 'Crossref', openalex: 'OpenAlex', datacite: 'DataCite', github: 'GitHub', huggingface: 'Hugging Face' };
 
-  // DOI that resolves to a different work, or does not resolve at all.
+  // An identifier (DOI or arXiv ID) that resolves to a different work. arXiv titles change between versions, so the
+  // bar is lower for them.
   for (const s of scored) {
-    if (!s.c.viaIdentifier || !s.c.doi || arxivDois.has(s.c.doi)) continue;
-    if (s.titleCov < 0.5 && contentTokens(titleGuess).length >= 3) {
+    if (!s.c.viaIdentifier || !s.c.doi) continue;
+    const isArxiv = s.c.doi.startsWith('10.48550/arxiv.');
+    if (s.titleCov < (isArxiv ? 0.4 : 0.5) && contentTokens(titleGuess).length >= 3) {
       const alt = scored.find((o) => o !== s && o.titleCov >= TITLE_MATCH);
+      const label = isArxiv ? `arXiv ID ${s.c.doi.slice('10.48550/arxiv.'.length)}` : `DOI ${s.c.doi}`;
       return result(
         'mismatch',
-        `The DOI ${s.c.doi} belongs to a different work (“${s.c.title}”).` + (alt ? ` The cited title matches ${alt.c.url}.` : ''),
-        [{ field: 'identifier', result: 'mismatch', detail: `DOI resolves to “${s.c.title}” (${s.c.year ?? 'n.d.'}).` }],
+        `The ${label} belongs to a different work (“${s.c.title}”).` + (alt ? ` The cited title matches ${alt.c.url}.` : ''),
+        [{ field: 'identifier', result: 'mismatch', detail: `${label} resolves to “${s.c.title}” (${s.c.year ?? 'n.d.'}).` }],
         alt?.c ?? s.c,
       );
     }
   }
-  if (unresolvedDois.length && !sourceErrors.length) {
+  // An identifier no registry knows. A DOI cut short by a line break is not counted when a matched record extends it.
+  const unresolved = unresolvedIds.filter((id) => !scored.some((s) => s.c.doi && id.startsWith('DOI ') && s.c.doi.startsWith(id.slice(4)) && s.c.doi !== id.slice(4)));
+  if (unresolved.length && !sourceErrors.length) {
     const alt = best && best.titleCov >= TITLE_MATCH ? best : undefined;
     return result(
       alt ? 'mismatch' : 'not_found',
       alt
-        ? `DOI ${unresolvedDois[0]} is not registered; the cited work exists as ${alt.c.url}.`
-        : `DOI ${unresolvedDois[0]} is not registered with Crossref or DataCite, and no matching record was found.`,
-      [{ field: 'identifier', result: 'mismatch', detail: `DOI ${unresolvedDois[0]} does not resolve.` }],
+        ? `${unresolved[0]} is not registered; the cited work exists as ${alt.c.url}.`
+        : `${unresolved[0]} is not registered with Crossref or DataCite, and no matching record was found.`,
+      [{ field: 'identifier', result: 'mismatch', detail: `${unresolved[0]} does not resolve.` }],
       alt?.c,
     );
+  }
+
+  // Software, models and datasets resolved through their own registries. Only when the citation names the repository
+  // in its text: a real repository link appended to an invented paper must not make the paper "verified".
+  const textTokens = tokens(raw.replace(/https?:\/\/\S+/g, ' '));
+  const registry = scored.find(
+    (s) => (s.c.source === 'huggingface' || s.c.source === 'github') && contentTokens(s.c.id.split('/').pop() ?? '').every((t) => textTokens.includes(t)),
+  );
+  if (registry && !placeholder && (!best || best.titleCov < TITLE_MATCH || best === registry)) {
+    return result('verified', `Found on ${sourceLabel[registry.c.source]}: ${registry.c.id}.`, [
+      { field: 'identifier', result: 'match', detail: `${registry.c.url} exists and is named in the citation.` },
+    ], registry.c);
   }
 
   // Among records whose title matches, prefer the version (journal, proceedings, preprint) the citation agrees with best.
@@ -342,7 +358,7 @@ export async function verifyReference(raw: string, opts: VerifyOptions): Promise
       checks.push({ field: 'identifier', result: 'mismatch', detail: `Placeholder identifier “${placeholder}”.` });
       bad.push(checks[checks.length - 1]);
     }
-    const where = good.c.source === 'crossref' ? 'Crossref' : good.c.source === 'openalex' ? 'OpenAlex' : 'DataCite';
+    const where = sourceLabel[good.c.source];
     if (bad.length === 0) return result('verified', `Matches ${where} record ${good.c.url}.`, checks, good.c);
     return result('mismatch', `The work exists, but the citation contradicts the record on: ${bad.map((b) => b.field).join(', ')}.`, checks, good.c);
   }

@@ -15,10 +15,10 @@
     "openAlex": false
   },
   "status_counts": {
-    "verified": 51,
-    "mismatch": 8,
-    "not_found": 36,
-    "unverifiable": 9
+    "verified": 50,
+    "mismatch": 10,
+    "not_found": 34,
+    "unverifiable": 10
   },
   "refsentry": {
     "flag_mismatch_or_not_found": {
@@ -45,25 +45,25 @@
     },
     "flag_everything_not_verified": {
       "tp": 35,
-      "fp": 18,
+      "fp": 19,
       "fn": 1,
-      "tn": 50,
+      "tn": 49,
       "recall": 0.9722222222222222,
       "recall_ci": [
         0.8582996626496918,
         0.9950797197044302
       ],
-      "precision": 0.660377358490566,
+      "precision": 0.6481481481481481,
       "precision_ci": [
-        0.5259453611082096,
-        0.773131371425709
+        0.5148458381779774,
+        0.7617716827757998
       ],
-      "false_positive_rate": 0.2647058823529412,
+      "false_positive_rate": 0.27941176470588236,
       "false_positive_rate_ci": [
-        0.17449602975254203,
-        0.3800795921712458
+        0.18677805007008424,
+        0.3956365954834669
       ],
-      "f1": 0.7865168539325842
+      "f1": 0.7777777777777778
     }
   },
   "tools": {
@@ -327,7 +327,7 @@
         {
           "field": "identifier",
           "result": "match",
-          "detail": "https://huggingface.co/cometadata/citation-parsing-lora-qwen3-0.6b exists."
+          "detail": "https://huggingface.co/cometadata/citation-parsing-lora-qwen3-0.6b exists and is named in the citation."
         }
       ],
       "source_errors": []
@@ -596,7 +596,7 @@
         {
           "field": "identifier",
           "result": "match",
-          "detail": "https://github.com/microsoft/markitdown exists."
+          "detail": "https://github.com/microsoft/markitdown exists and is named in the citation."
         }
       ],
       "source_errors": []
@@ -620,7 +620,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 18 expected record author(s) appear in the citation."
+          "detail": "All 17 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -775,7 +775,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 10 expected record author(s) appear in the citation."
+          "detail": "All 9 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -799,7 +799,7 @@
         {
           "field": "identifier",
           "result": "mismatch",
-          "detail": "DOI resolves to “Recognizing the value of software: a software citation guide” (2021)."
+          "detail": "DOI 10.12688/f1000research.26932.2 resolves to “Recognizing the value of software: a software citation guide” (2021)."
         }
       ],
       "source_errors": []
@@ -1628,7 +1628,7 @@
         {
           "field": "authors",
           "result": "match",
-          "detail": "All 1 expected record author(s) appear in the citation."
+          "detail": "All 0 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -1742,8 +1742,8 @@
         },
         {
           "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 2 author(s); not in the citation: Ruizhong Wei."
+          "result": "match",
+          "detail": "All 0 expected record author(s) appear in the citation."
         },
         {
           "field": "year",
@@ -1925,24 +1925,18 @@
     {
       "id": "P3_R25",
       "label": "problematic",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "mismatch",
+      "summary": "The arXiv ID 2205.05407 belongs to a different work (“Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2205.05407",
+        "title": "Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers"
+      },
       "checks": [
         {
-          "field": "title",
+          "field": "identifier",
           "result": "mismatch",
-          "detail": "36% of the record title appears in the citation: “Question–Answer Readability Alignment in Patient Education: A Comparative Evaluation of Prompting Strategies in Large Language Models (Preprint)”"
-        },
-        {
-          "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 4 author(s); not in the citation: Bulla, Lavinsky, Rosa, Carricondo."
-        },
-        {
-          "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2022, record says 2026."
+          "detail": "arXiv ID 2205.05407 resolves to “Gamma-ray Diagnostics of r-process Nucleosynthesis in the Remnants of Galactic Binary Neutron-Star Mergers” (2022)."
         }
       ],
       "source_errors": []
@@ -2265,12 +2259,12 @@
         {
           "field": "title",
           "result": "mismatch",
-          "detail": "0% of the record title appears in the citation: “Conformal Nucleus Sampling”"
+          "detail": "50% of the record title appears in the citation: “Can Language Models Be Specific? How?”"
         },
         {
           "field": "authors",
-          "result": "match",
-          "detail": "All 3 expected record author(s) appear in the citation."
+          "result": "mismatch",
+          "detail": "Record lists 4 author(s); not in the citation: Huang, Chang, Xiong, Hwu."
         },
         {
           "field": "year",
@@ -2280,7 +2274,7 @@
         {
           "field": "pages",
           "result": "mismatch",
-          "detail": "Citation pages 1572–1583, record pages 27–34."
+          "detail": "Citation pages 1572–1583, record pages 716–727."
         }
       ],
       "source_errors": []
@@ -2814,24 +2808,18 @@
     {
       "id": "P3_R53",
       "label": "problematic",
-      "status": "not_found",
-      "summary": "No matching record in Crossref, DataCite or OpenAlex. The reference may be fabricated.",
-      "match": null,
+      "status": "mismatch",
+      "summary": "The arXiv ID 2107.13586 belongs to a different work (“Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing”).",
+      "match": {
+        "source": "datacite",
+        "id": "10.48550/arxiv.2107.13586",
+        "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing"
+      },
       "checks": [
         {
-          "field": "title",
+          "field": "identifier",
           "result": "mismatch",
-          "detail": "38% of the record title appears in the citation: “Few-Shot Data Completion for New Tasks in Sparse Crowdsensing”"
-        },
-        {
-          "field": "authors",
-          "result": "mismatch",
-          "detail": "Record lists 6 author(s); not in the citation: Xu; first name differs for Wang (cited “Alex”, record “En”); Zhang (cited “Zhilin”, record “Mijia”); Song (cited “Daniel”, record “Zixuan”)."
-        },
-        {
-          "field": "year",
-          "result": "mismatch",
-          "detail": "Citation says 2021, record says 2024."
+          "detail": "arXiv ID 2107.13586 resolves to “Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing” (2021)."
         }
       ],
       "source_errors": []
@@ -3030,7 +3018,7 @@
         {
           "field": "authors",
           "result": "mismatch",
-          "detail": "Record lists 14 author(s); not in the citation: Lavril, Izacard."
+          "detail": "Record lists 14 author(s); not in the citation: Lavril, Izacard, Martinet."
         },
         {
           "field": "year",
@@ -3043,20 +3031,10 @@
     {
       "id": "P3_R60",
       "label": "verified",
-      "status": "verified",
-      "summary": "Found on GitHub: meta-llama/llama3.",
-      "match": {
-        "source": "github",
-        "id": "meta-llama/llama3",
-        "title": "meta-llama/llama3 — The official Meta Llama 3 GitHub site"
-      },
-      "checks": [
-        {
-          "field": "identifier",
-          "result": "match",
-          "detail": "https://github.com/meta-llama/llama3 exists."
-        }
-      ],
+      "status": "unverifiable",
+      "summary": "Looks like a web page, standard, or other non-indexed resource; check the link by hand.",
+      "match": null,
+      "checks": [],
       "source_errors": []
     },
     {
